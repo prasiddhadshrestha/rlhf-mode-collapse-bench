@@ -1,0 +1,3692 @@
+{
+  "human_corpus": "rlhf-mode-collapse-bench/data/public/human_public_domain.jsonl",
+  "human_doc_count": 10,
+  "autopsies": {
+    "Qwen/Qwen3-4B-Base": {
+      "model_id": "Qwen/Qwen3-4B-Base",
+      "doc_count": 10,
+      "mean_cross_entropy": 3.0702,
+      "mean_perplexity": 23.1169,
+      "mean_next_token_entropy": 2.9646,
+      "mean_top1_prob": 0.4104,
+      "per_doc": [
+        {
+          "doc_id": "twain_story",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 374,
+          "mean_cross_entropy": 2.4075,
+          "perplexity": 11.1065,
+          "mean_next_token_entropy": 2.4936,
+          "logprob_std": 2.4847,
+          "top1_prob_mean": 0.4635
+        },
+        {
+          "doc_id": "chesterton_bed",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 490,
+          "mean_cross_entropy": 3.1724,
+          "perplexity": 23.8643,
+          "mean_next_token_entropy": 3.3006,
+          "logprob_std": 2.8577,
+          "top1_prob_mean": 0.3612
+        },
+        {
+          "doc_id": "chesterton_twelve_men",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 480,
+          "mean_cross_entropy": 2.9377,
+          "perplexity": 18.8725,
+          "mean_next_token_entropy": 2.907,
+          "logprob_std": 2.9004,
+          "top1_prob_mean": 0.418
+        },
+        {
+          "doc_id": "emerson_self_reliance",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 333,
+          "mean_cross_entropy": 2.2727,
+          "perplexity": 9.7059,
+          "mean_next_token_entropy": 2.1097,
+          "logprob_std": 2.6866,
+          "top1_prob_mean": 0.5592
+        },
+        {
+          "doc_id": "emerson_compensation",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 381,
+          "mean_cross_entropy": 3.1174,
+          "perplexity": 22.5879,
+          "mean_next_token_entropy": 2.9574,
+          "logprob_std": 3.0034,
+          "top1_prob_mean": 0.4053
+        },
+        {
+          "doc_id": "emerson_friendship",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 636,
+          "mean_cross_entropy": 3.369,
+          "perplexity": 29.0493,
+          "mean_next_token_entropy": 3.2319,
+          "logprob_std": 2.8852,
+          "top1_prob_mean": 0.373
+        },
+        {
+          "doc_id": "emerson_history",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 726,
+          "mean_cross_entropy": 3.1096,
+          "perplexity": 22.4128,
+          "mean_next_token_entropy": 2.9685,
+          "logprob_std": 2.966,
+          "top1_prob_mean": 0.4076
+        },
+        {
+          "doc_id": "emerson_circles",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 483,
+          "mean_cross_entropy": 3.404,
+          "perplexity": 30.084,
+          "mean_next_token_entropy": 3.2067,
+          "logprob_std": 3.1018,
+          "top1_prob_mean": 0.3812
+        },
+        {
+          "doc_id": "emerson_intellect",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 452,
+          "mean_cross_entropy": 3.3968,
+          "perplexity": 29.8679,
+          "mean_next_token_entropy": 3.1761,
+          "logprob_std": 3.2137,
+          "top1_prob_mean": 0.3911
+        },
+        {
+          "doc_id": "emerson_art",
+          "model_id": "Qwen/Qwen3-4B-Base",
+          "token_count": 373,
+          "mean_cross_entropy": 3.5151,
+          "perplexity": 33.6184,
+          "mean_next_token_entropy": 3.294,
+          "logprob_std": 2.8099,
+          "top1_prob_mean": 0.3441
+        }
+      ],
+      "widget_prefix": "When a writer spends twenty minutes polishing an opening paragraph, the real temptation is to sound impressive rather than honest. ",
+      "top10_temp_1_0": [
+        {
+          "token_id": 4102,
+          "token_text": "\u00a0",
+          "logit": 24.0,
+          "prob": 0.113075
+        },
+        {
+          "token_id": 17,
+          "token_text": "2",
+          "logit": 23.875,
+          "prob": 0.099788
+        },
+        {
+          "token_id": 16,
+          "token_text": "1",
+          "logit": 23.0,
+          "prob": 0.041598
+        },
+        {
+          "token_id": 576,
+          "token_text": " The",
+          "logit": 22.75,
+          "prob": 0.032396
+        },
+        {
+          "token_id": 11622,
+          "token_text": "\u7528",
+          "logit": 22.625,
+          "prob": 0.02859
+        },
+        {
+          "token_id": 22441,
+          "token_text": "\u3000",
+          "logit": 22.625,
+          "prob": 0.02859
+        },
+        {
+          "token_id": 358,
+          "token_text": " I",
+          "logit": 22.5,
+          "prob": 0.02523
+        },
+        {
+          "token_id": 14880,
+          "token_text": "\u8bf7",
+          "logit": 22.5,
+          "prob": 0.02523
+        },
+        {
+          "token_id": 1084,
+          "token_text": " It",
+          "logit": 22.375,
+          "prob": 0.022266
+        },
+        {
+          "token_id": 110791,
+          "token_text": "\u4ec0\u4e48\u610f\u601d",
+          "logit": 22.375,
+          "prob": 0.022266
+        }
+      ],
+      "top10_temp_0_7": [
+        {
+          "token_id": 4102,
+          "token_text": "\u00a0",
+          "logit": 24.0,
+          "prob": 0.256691
+        },
+        {
+          "token_id": 17,
+          "token_text": "2",
+          "logit": 23.875,
+          "prob": 0.214713
+        },
+        {
+          "token_id": 16,
+          "token_text": "1",
+          "logit": 23.0,
+          "prob": 0.061516
+        },
+        {
+          "token_id": 576,
+          "token_text": " The",
+          "logit": 22.75,
+          "prob": 0.043041
+        },
+        {
+          "token_id": 11622,
+          "token_text": "\u7528",
+          "logit": 22.625,
+          "prob": 0.036003
+        },
+        {
+          "token_id": 22441,
+          "token_text": "\u3000",
+          "logit": 22.625,
+          "prob": 0.036003
+        },
+        {
+          "token_id": 358,
+          "token_text": " I",
+          "logit": 22.5,
+          "prob": 0.030115
+        },
+        {
+          "token_id": 14880,
+          "token_text": "\u8bf7",
+          "logit": 22.5,
+          "prob": 0.030115
+        },
+        {
+          "token_id": 1084,
+          "token_text": " It",
+          "logit": 22.375,
+          "prob": 0.02519
+        },
+        {
+          "token_id": 110791,
+          "token_text": "\u4ec0\u4e48\u610f\u601d",
+          "logit": 22.375,
+          "prob": 0.02519
+        }
+      ]
+    },
+    "Qwen/Qwen3-4B": {
+      "model_id": "Qwen/Qwen3-4B",
+      "doc_count": 10,
+      "mean_cross_entropy": 3.6693,
+      "mean_perplexity": 40.76,
+      "mean_next_token_entropy": 1.979,
+      "mean_top1_prob": 0.557,
+      "per_doc": [
+        {
+          "doc_id": "twain_story",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 374,
+          "mean_cross_entropy": 3.0299,
+          "perplexity": 20.6953,
+          "mean_next_token_entropy": 1.4943,
+          "logprob_std": 3.4879,
+          "top1_prob_mean": 0.6234
+        },
+        {
+          "doc_id": "chesterton_bed",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 490,
+          "mean_cross_entropy": 3.6221,
+          "perplexity": 37.4155,
+          "mean_next_token_entropy": 2.0683,
+          "logprob_std": 3.7347,
+          "top1_prob_mean": 0.5294
+        },
+        {
+          "doc_id": "chesterton_twelve_men",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 480,
+          "mean_cross_entropy": 3.388,
+          "perplexity": 29.6076,
+          "mean_next_token_entropy": 1.9263,
+          "logprob_std": 3.634,
+          "top1_prob_mean": 0.5621
+        },
+        {
+          "doc_id": "emerson_self_reliance",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 333,
+          "mean_cross_entropy": 3.7894,
+          "perplexity": 44.2295,
+          "mean_next_token_entropy": 1.3957,
+          "logprob_std": 4.2447,
+          "top1_prob_mean": 0.6605
+        },
+        {
+          "doc_id": "emerson_compensation",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 381,
+          "mean_cross_entropy": 3.5162,
+          "perplexity": 33.6555,
+          "mean_next_token_entropy": 2.0289,
+          "logprob_std": 3.5605,
+          "top1_prob_mean": 0.548
+        },
+        {
+          "doc_id": "emerson_friendship",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 636,
+          "mean_cross_entropy": 3.8449,
+          "perplexity": 46.7525,
+          "mean_next_token_entropy": 2.2947,
+          "logprob_std": 3.5153,
+          "top1_prob_mean": 0.5138
+        },
+        {
+          "doc_id": "emerson_history",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 726,
+          "mean_cross_entropy": 3.6058,
+          "perplexity": 36.8122,
+          "mean_next_token_entropy": 2.0443,
+          "logprob_std": 3.6545,
+          "top1_prob_mean": 0.5495
+        },
+        {
+          "doc_id": "emerson_circles",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 483,
+          "mean_cross_entropy": 3.9001,
+          "perplexity": 49.406,
+          "mean_next_token_entropy": 2.0908,
+          "logprob_std": 3.9194,
+          "top1_prob_mean": 0.5427
+        },
+        {
+          "doc_id": "emerson_intellect",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 452,
+          "mean_cross_entropy": 3.9705,
+          "perplexity": 53.0086,
+          "mean_next_token_entropy": 2.0603,
+          "logprob_std": 4.0445,
+          "top1_prob_mean": 0.5583
+        },
+        {
+          "doc_id": "emerson_art",
+          "model_id": "Qwen/Qwen3-4B",
+          "token_count": 373,
+          "mean_cross_entropy": 4.0257,
+          "perplexity": 56.0177,
+          "mean_next_token_entropy": 2.3862,
+          "logprob_std": 3.4365,
+          "top1_prob_mean": 0.4822
+        }
+      ],
+      "widget_prefix": "When a writer spends twenty minutes polishing an opening paragraph, the real temptation is to sound impressive rather than honest. ",
+      "top10_temp_1_0": [
+        {
+          "token_id": 3555,
+          "token_text": " What",
+          "logit": 18.0,
+          "prob": 0.098022
+        },
+        {
+          "token_id": 220,
+          "token_text": " ",
+          "logit": 17.75,
+          "prob": 0.076339
+        },
+        {
+          "token_id": 576,
+          "token_text": " The",
+          "logit": 17.375,
+          "prob": 0.052467
+        },
+        {
+          "token_id": 2585,
+          "token_text": " How",
+          "logit": 17.375,
+          "prob": 0.052467
+        },
+        {
+          "token_id": 2055,
+          "token_text": " So",
+          "logit": 17.25,
+          "prob": 0.046302
+        },
+        {
+          "token_id": 1988,
+          "token_text": " But",
+          "logit": 17.25,
+          "prob": 0.046302
+        },
+        {
+          "token_id": 16,
+          "token_text": "1",
+          "logit": 17.125,
+          "prob": 0.040862
+        },
+        {
+          "token_id": 2938,
+          "token_text": " That",
+          "logit": 16.875,
+          "prob": 0.031823
+        },
+        {
+          "token_id": 320,
+          "token_text": " (",
+          "logit": 16.875,
+          "prob": 0.031823
+        },
+        {
+          "token_id": 17,
+          "token_text": "2",
+          "logit": 16.875,
+          "prob": 0.031823
+        }
+      ],
+      "top10_temp_0_7": [
+        {
+          "token_id": 3555,
+          "token_text": " What",
+          "logit": 18.0,
+          "prob": 0.182514
+        },
+        {
+          "token_id": 220,
+          "token_text": " ",
+          "logit": 17.75,
+          "prob": 0.1277
+        },
+        {
+          "token_id": 576,
+          "token_text": " The",
+          "logit": 17.375,
+          "prob": 0.074737
+        },
+        {
+          "token_id": 2585,
+          "token_text": " How",
+          "logit": 17.375,
+          "prob": 0.074737
+        },
+        {
+          "token_id": 2055,
+          "token_text": " So",
+          "logit": 17.25,
+          "prob": 0.062515
+        },
+        {
+          "token_id": 1988,
+          "token_text": " But",
+          "logit": 17.25,
+          "prob": 0.062515
+        },
+        {
+          "token_id": 16,
+          "token_text": "1",
+          "logit": 17.125,
+          "prob": 0.052291
+        },
+        {
+          "token_id": 2938,
+          "token_text": " That",
+          "logit": 16.875,
+          "prob": 0.036587
+        },
+        {
+          "token_id": 320,
+          "token_text": " (",
+          "logit": 16.875,
+          "prob": 0.036587
+        },
+        {
+          "token_id": 17,
+          "token_text": "2",
+          "logit": 16.875,
+          "prob": 0.036587
+        }
+      ]
+    }
+  },
+  "preset_runs": {
+    "base_raw": {
+      "preset": {
+        "name": "base_raw",
+        "model_id": "Qwen/Qwen3-4B-Base",
+        "mode": "base",
+        "temperature": 0.85,
+        "top_p": 0.95,
+        "min_p": 0.06,
+        "repetition_penalty": 1.05,
+        "cliche_logit_bias": 0.0,
+        "max_new_tokens": 300,
+        "seed": 42
+      },
+      "penalized_token_count": 0,
+      "telemetry": {
+        "total_new_tokens": 3000,
+        "elapsed_sec": 250.93,
+        "tokens_per_sec": 11.96,
+        "peak_vram_mb": 2615.4
+      },
+      "stylometry": {
+        "human_group": "human_public_domain",
+        "ai_group": "base_raw",
+        "human_doc_count": 10,
+        "ai_doc_count": 10,
+        "comparisons": [
+          {
+            "metric": "mean_sentence_len",
+            "human_mean": 23.26,
+            "human_std": 5.623,
+            "ai_mean": 15.873,
+            "ai_std": 3.457,
+            "delta": -7.387,
+            "cohens_d": -1.583
+          },
+          {
+            "metric": "sentence_len_std",
+            "human_mean": 12.598,
+            "human_std": 3.585,
+            "ai_mean": 8.165,
+            "ai_std": 2.102,
+            "delta": -4.433,
+            "cohens_d": -1.509
+          },
+          {
+            "metric": "cv_burstiness",
+            "human_mean": 0.547,
+            "human_std": 0.11,
+            "ai_mean": 0.541,
+            "ai_std": 0.212,
+            "delta": -0.006,
+            "cohens_d": -0.037
+          },
+          {
+            "metric": "short_sentence_ratio",
+            "human_mean": 0.096,
+            "human_std": 0.113,
+            "ai_mean": 0.205,
+            "ai_std": 0.169,
+            "delta": 0.109,
+            "cohens_d": 0.756
+          },
+          {
+            "metric": "long_sentence_ratio",
+            "human_mean": 0.354,
+            "human_std": 0.14,
+            "ai_mean": 0.156,
+            "ai_std": 0.123,
+            "delta": -0.199,
+            "cohens_d": -1.504
+          },
+          {
+            "metric": "mattr_50",
+            "human_mean": 0.774,
+            "human_std": 0.026,
+            "ai_mean": 0.785,
+            "ai_std": 0.041,
+            "delta": 0.011,
+            "cohens_d": 0.309
+          },
+          {
+            "metric": "cliche_per_1k_words",
+            "human_mean": 0.31,
+            "human_std": 0.979,
+            "ai_mean": 0.0,
+            "ai_std": 0.0,
+            "delta": -0.31,
+            "cohens_d": -0.447
+          },
+          {
+            "metric": "triad_per_1k_words",
+            "human_mean": 3.613,
+            "human_std": 2.645,
+            "ai_mean": 2.345,
+            "ai_std": 4.21,
+            "delta": -1.268,
+            "cohens_d": -0.361
+          },
+          {
+            "metric": "punct.em_dash_per_1k",
+            "human_mean": 3.491,
+            "human_std": 4.977,
+            "ai_mean": 0.772,
+            "ai_std": 2.442,
+            "delta": -2.718,
+            "cohens_d": -0.693
+          },
+          {
+            "metric": "punct.semicolon_per_1k",
+            "human_mean": 9.947,
+            "human_std": 7.922,
+            "ai_mean": 2.282,
+            "ai_std": 2.681,
+            "delta": -7.665,
+            "cohens_d": -1.296
+          },
+          {
+            "metric": "punct.question_per_1k",
+            "human_mean": 2.14,
+            "human_std": 5.128,
+            "ai_mean": 1.886,
+            "ai_std": 3.62,
+            "delta": -0.254,
+            "cohens_d": -0.057
+          },
+          {
+            "metric": "punct.comma_per_1k",
+            "human_mean": 72.596,
+            "human_std": 22.938,
+            "ai_mean": 46.807,
+            "ai_std": 21.235,
+            "delta": -25.788,
+            "cohens_d": -1.167
+          }
+        ],
+        "human_metrics": [
+          {
+            "doc_id": "twain_story",
+            "topic": "storytelling_and_humor",
+            "author_group": "human_public_domain",
+            "word_count": 321,
+            "sentence_count": 13,
+            "mean_sentence_len": 24.692,
+            "sentence_len_std": 16.083,
+            "cv_burstiness": 0.6514,
+            "min_sentence_len": 7,
+            "max_sentence_len": 66,
+            "short_sentence_ratio": 0.1538,
+            "long_sentence_ratio": 0.4615,
+            "mattr_50": 0.7234,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.115,
+            "punctuation": {
+              "em_dash": 15.576,
+              "semicolon": 18.692,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 49.844
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "chesterton_bed",
+            "topic": "rest_and_creative_laziness",
+            "author_group": "human_public_domain",
+            "word_count": 412,
+            "sentence_count": 17,
+            "mean_sentence_len": 24.235,
+            "sentence_len_std": 8.433,
+            "cv_burstiness": 0.348,
+            "min_sentence_len": 14,
+            "max_sentence_len": 45,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.3529,
+            "mattr_50": 0.7962,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 2.427,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 12.136,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 2.427,
+              "comma": 50.971
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "chesterton_twelve_men",
+            "topic": "laypeople_vs_experts_in_juries",
+            "author_group": "human_public_domain",
+            "word_count": 395,
+            "sentence_count": 14,
+            "mean_sentence_len": 28.214,
+            "sentence_len_std": 14.423,
+            "cv_burstiness": 0.5112,
+            "min_sentence_len": 11,
+            "max_sentence_len": 55,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5,
+            "mattr_50": 0.7774,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 5.063,
+              "semicolon": 7.595,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 2.532,
+              "comma": 65.823
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_self_reliance",
+            "topic": "individualism_and_independent_thought",
+            "author_group": "human_public_domain",
+            "word_count": 281,
+            "sentence_count": 12,
+            "mean_sentence_len": 23.417,
+            "sentence_len_std": 9.004,
+            "cv_burstiness": 0.3845,
+            "min_sentence_len": 11,
+            "max_sentence_len": 38,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5,
+            "mattr_50": 0.811,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.559,
+            "punctuation": {
+              "em_dash": 7.117,
+              "semicolon": 3.559,
+              "colon": 3.559,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 49.822
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_compensation",
+            "topic": "cause_and_effect_in_human_affairs",
+            "author_group": "human_public_domain",
+            "word_count": 323,
+            "sentence_count": 9,
+            "mean_sentence_len": 35.889,
+            "sentence_len_std": 19.958,
+            "cv_burstiness": 0.5561,
+            "min_sentence_len": 12,
+            "max_sentence_len": 65,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5556,
+            "mattr_50": 0.7842,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 3.096,
+            "matched_cliches": {
+              "moreover": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.096,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 12.384,
+              "colon": 3.096,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 99.071
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_friendship",
+            "topic": "honesty_and_depth_in_friendship",
+            "author_group": "human_public_domain",
+            "word_count": 503,
+            "sentence_count": 28,
+            "mean_sentence_len": 17.964,
+            "sentence_len_std": 11.375,
+            "cv_burstiness": 0.6332,
+            "min_sentence_len": 3,
+            "max_sentence_len": 48,
+            "short_sentence_ratio": 0.2857,
+            "long_sentence_ratio": 0.25,
+            "mattr_50": 0.7868,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 5.964,
+            "punctuation": {
+              "em_dash": 3.976,
+              "semicolon": 3.976,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 3.976,
+              "parentheses": 0.0,
+              "comma": 109.344
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_history",
+            "topic": "how_personal_experience_explains_history",
+            "author_group": "human_public_domain",
+            "word_count": 600,
+            "sentence_count": 31,
+            "mean_sentence_len": 19.355,
+            "sentence_len_std": 11.437,
+            "cv_burstiness": 0.5909,
+            "min_sentence_len": 6,
+            "max_sentence_len": 61,
+            "short_sentence_ratio": 0.0968,
+            "long_sentence_ratio": 0.2581,
+            "mattr_50": 0.7691,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 3.333,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 5.0,
+              "colon": 1.667,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 80.0
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_circles",
+            "topic": "growth_change_and_expanding_perspectives",
+            "author_group": "human_public_domain",
+            "word_count": 401,
+            "sentence_count": 21,
+            "mean_sentence_len": 19.095,
+            "sentence_len_std": 13.096,
+            "cv_burstiness": 0.6858,
+            "min_sentence_len": 5,
+            "max_sentence_len": 49,
+            "short_sentence_ratio": 0.1905,
+            "long_sentence_ratio": 0.2381,
+            "mattr_50": 0.7889,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 27.431,
+              "colon": 2.494,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 47.382
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_intellect",
+            "topic": "how_new_ideas_form_in_the_mind",
+            "author_group": "human_public_domain",
+            "word_count": 362,
+            "sentence_count": 21,
+            "mean_sentence_len": 17.238,
+            "sentence_len_std": 9.071,
+            "cv_burstiness": 0.5262,
+            "min_sentence_len": 3,
+            "max_sentence_len": 35,
+            "short_sentence_ratio": 0.2381,
+            "long_sentence_ratio": 0.1429,
+            "mattr_50": 0.7666,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 8.287,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 5.525,
+              "colon": 0.0,
+              "question_mark": 5.525,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 91.16
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_art",
+            "topic": "purpose_of_art_and_creativity",
+            "author_group": "human_public_domain",
+            "word_count": 315,
+            "sentence_count": 14,
+            "mean_sentence_len": 22.5,
+            "sentence_len_std": 13.103,
+            "cv_burstiness": 0.5823,
+            "min_sentence_len": 10,
+            "max_sentence_len": 62,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.2857,
+            "mattr_50": 0.7389,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 6.349,
+            "punctuation": {
+              "em_dash": 3.175,
+              "semicolon": 3.175,
+              "colon": 3.175,
+              "question_mark": 15.873,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 82.54
+            },
+            "extra": {}
+          }
+        ],
+        "ai_metrics": [
+          {
+            "doc_id": "base_raw_p01_storytelling",
+            "topic": "storytelling_and_humor",
+            "author_group": "base_raw",
+            "word_count": 271,
+            "sentence_count": 16,
+            "mean_sentence_len": 16.938,
+            "sentence_len_std": 7.31,
+            "cv_burstiness": 0.4316,
+            "min_sentence_len": 6,
+            "max_sentence_len": 31,
+            "short_sentence_ratio": 0.1875,
+            "long_sentence_ratio": 0.125,
+            "mattr_50": 0.7627,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 51.661
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "base_raw_p02_rest_laziness",
+            "topic": "rest_and_creative_laziness",
+            "author_group": "base_raw",
+            "word_count": 269,
+            "sentence_count": 15,
+            "mean_sentence_len": 17.933,
+            "sentence_len_std": 6.99,
+            "cv_burstiness": 0.3898,
+            "min_sentence_len": 5,
+            "max_sentence_len": 31,
+            "short_sentence_ratio": 0.0667,
+            "long_sentence_ratio": 0.2,
+            "mattr_50": 0.7637,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 3.717,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 26.022
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "base_raw_p03_juries_experts",
+            "topic": "laypeople_vs_experts_in_juries",
+            "author_group": "base_raw",
+            "word_count": 269,
+            "sentence_count": 22,
+            "mean_sentence_len": 12.227,
+            "sentence_len_std": 5.846,
+            "cv_burstiness": 0.4781,
+            "min_sentence_len": 4,
+            "max_sentence_len": 27,
+            "short_sentence_ratio": 0.3182,
+            "long_sentence_ratio": 0.0455,
+            "mattr_50": 0.7469,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 3.717,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 29.74
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "base_raw_p04_self_reliance",
+            "topic": "individualism_and_independent_thought",
+            "author_group": "base_raw",
+            "word_count": 271,
+            "sentence_count": 15,
+            "mean_sentence_len": 18.067,
+            "sentence_len_std": 7.038,
+            "cv_burstiness": 0.3895,
+            "min_sentence_len": 5,
+            "max_sentence_len": 28,
+            "short_sentence_ratio": 0.1333,
+            "long_sentence_ratio": 0.1333,
+            "mattr_50": 0.8614,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 3.69,
+              "colon": 3.69,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 36.9
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "base_raw_p05_compensation",
+            "topic": "cause_and_effect_in_human_affairs",
+            "author_group": "base_raw",
+            "word_count": 245,
+            "sentence_count": 27,
+            "mean_sentence_len": 9.074,
+            "sentence_len_std": 9.745,
+            "cv_burstiness": 1.0739,
+            "min_sentence_len": 1,
+            "max_sentence_len": 28,
+            "short_sentence_ratio": 0.6296,
+            "long_sentence_ratio": 0.037,
+            "mattr_50": 0.8472,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 8.163,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 4.082,
+              "colon": 36.735,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 4.082,
+              "comma": 44.898
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "base_raw_p06_friendship",
+            "topic": "honesty_and_depth_in_friendship",
+            "author_group": "base_raw",
+            "word_count": 263,
+            "sentence_count": 15,
+            "mean_sentence_len": 17.533,
+            "sentence_len_std": 6.791,
+            "cv_burstiness": 0.3873,
+            "min_sentence_len": 7,
+            "max_sentence_len": 32,
+            "short_sentence_ratio": 0.0667,
+            "long_sentence_ratio": 0.2,
+            "mattr_50": 0.8071,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 3.802,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 57.034
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "base_raw_p07_history_experience",
+            "topic": "how_personal_experience_explains_history",
+            "author_group": "base_raw",
+            "word_count": 270,
+            "sentence_count": 21,
+            "mean_sentence_len": 12.857,
+            "sentence_len_std": 5.882,
+            "cv_burstiness": 0.4575,
+            "min_sentence_len": 4,
+            "max_sentence_len": 24,
+            "short_sentence_ratio": 0.1905,
+            "long_sentence_ratio": 0.0,
+            "mattr_50": 0.7571,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.704,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 11.111,
+              "exclamation_mark": 0.0,
+              "parentheses": 3.704,
+              "comma": 33.333
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "base_raw_p08_circles_growth",
+            "topic": "growth_change_and_expanding_perspectives",
+            "author_group": "base_raw",
+            "word_count": 248,
+            "sentence_count": 13,
+            "mean_sentence_len": 19.077,
+            "sentence_len_std": 11.894,
+            "cv_burstiness": 0.6235,
+            "min_sentence_len": 8,
+            "max_sentence_len": 52,
+            "short_sentence_ratio": 0.1538,
+            "long_sentence_ratio": 0.1538,
+            "mattr_50": 0.7758,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 8.065,
+              "question_mark": 4.032,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 48.387
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "base_raw_p09_intellect_ideas",
+            "topic": "how_new_ideas_form_in_the_mind",
+            "author_group": "base_raw",
+            "word_count": 277,
+            "sentence_count": 14,
+            "mean_sentence_len": 19.786,
+            "sentence_len_std": 9.763,
+            "cv_burstiness": 0.4934,
+            "min_sentence_len": 6,
+            "max_sentence_len": 37,
+            "short_sentence_ratio": 0.0714,
+            "long_sentence_ratio": 0.4286,
+            "mattr_50": 0.7442,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 3.61,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 39.711
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "base_raw_p10_art_creativity",
+            "topic": "purpose_of_art_and_creativity",
+            "author_group": "base_raw",
+            "word_count": 259,
+            "sentence_count": 17,
+            "mean_sentence_len": 15.235,
+            "sentence_len_std": 10.39,
+            "cv_burstiness": 0.6819,
+            "min_sentence_len": 2,
+            "max_sentence_len": 43,
+            "short_sentence_ratio": 0.2353,
+            "long_sentence_ratio": 0.2353,
+            "mattr_50": 0.783,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 11.583,
+            "punctuation": {
+              "em_dash": 7.722,
+              "semicolon": 7.722,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 100.386
+            },
+            "extra": {}
+          }
+        ]
+      },
+      "samples": [
+        {
+          "id": "base_raw_p01_storytelling",
+          "topic": "storytelling_and_humor",
+          "text": "Most people think a funny story succeeds because of its punchline, but the truth is that the most successful stories are not told to create laughter or amazement. In fact, it\u2019s often the opposite. The most successful stories are those that make us feel something. They can make us cry, they can make us laugh, or they can make us feel anger, joy, or even sorrow. I would argue that the best storytelling is when the writer uses a humorous tone to convey an emotional message.\n\nAs a professional storyteller, I know what makes a good story. It\u2019s not just the plot, or the characters, or the dialogue. It\u2019s the way you tell your story. You need to have a clear vision of who your audience is and what you want them to take away from the story.\n\nOne of the things that makes my stories so effective is the use of humor. I\u2019m not just using humor for humor sake. I\u2019m using it as a tool to connect with my audience on an emotional level. When I use humor in my storytelling, I\u2019m able to tap into the emotions of my audience and make them feel something.\n\nFor example, if I\u2019m telling a story about someone who lost a loved one, I might start the story by talking about how hard it is to lose someone you love. Then, I\u2019ll switch gears and talk about how funny it is that the person lost their job after the loss. By switching from a sad topic to a funny one, I\u2019m able to connect with my audience on both an emotional and"
+        },
+        {
+          "id": "base_raw_p02_rest_laziness",
+          "topic": "rest_and_creative_laziness",
+          "text": "Lying in bed past the hour when busy people expect you to rise is often considered a form of lying, even though it is not a lie in the strictest sense.  Your body wants sleep because it needs rest, and your mind wants sleep because  it is tired. But the real question is, \u201cIs it lying if you get up after your  friends have already left for work?\u201d\n   This problem arises from the fact that we have been taught to regard lying  as something we should do only once a day at breakfast time. But lying is  really a continuous process in which you say what you think or feel to your  neighbors. You lie if you tell your parents you are going to school instead  of playing with your friends. You lie if you tell your dentist that you do not  have any teethache. And you lie if you tell your teacher that you did not miss  class yesterday.\n   We have also learned that the most important lies are those that we tell  ourselves. We may have told many untruths to other people, but if we tell one  lie to ourselves, the damage is worse than any lie we could ever make to our  neighbor.\n   The greatest danger of lying is in the way it hurts the spirit of truth  and honesty. No matter how many times you have lied, there will always be a  limit to how far you can go. You can only deceive so many people before you  run into trouble. No one can keep up a perfect lie forever. Lies are like a  dog,"
+        },
+        {
+          "id": "base_raw_p03_juries_experts",
+          "topic": "laypeople_vs_experts_in_juries",
+          "text": "When a man spends thirty years inside a courtroom, the danger is not that he might be found guilty; it is that he will be found innocent. That is the  only way in which a criminal can escape justice. If he were always to be  convicted, his case would lose its appeal and the process of justice would be  destroyed.\n\nIf you could see the courtrooms of the world, you would find them all  looking much the same. There are four men on the bench and a crowd of  spectators waiting outside. In most countries there is only one lawyer for the  defence. In most countries there is only one lawyer for the prosecution.  These two lawyers are not always very good. Sometimes they do not know how  to argue, sometimes they do not know their law, and sometimes they have no  money. The other men on the bench do not always know how to decide. They  often think like the other people in the courtroom.\n\nIn England we have a system of trial by jury. This means that twelve men  decide a case. Twelve is a lucky number. These twelve men are not paid,  and they do not know their law. Their job is to make sure that the man who  has done a crime is put into jail.\n\nThe jury does not always decide right. They sometimes decide wrong. But  this is better than having one man decide. For example, if one man were  alone on the bench, he might feel sorry for the prisoner. He might not send  him to jail. Another man might not feel"
+        },
+        {
+          "id": "base_raw_p04_self_reliance",
+          "topic": "individualism_and_independent_thought",
+          "text": "There comes a moment in every person's education when borrowed opinions stop being useful. I was fortunate enough to have such a moment early in my life, which has made me a better writer and thinker ever since.\n   Many years ago I began writing for the school magazine. This was a valuable experience, but it was also frustrating because I had to follow my editor's advice carefully. It was only later that I learned how to be independent and write about topics that I'm interested in without worrying too much about what others might think.\n\nIt's good to have people give you feedback on your work, and it's even better when they offer specific suggestions about how to improve. But the problem is that the more you listen to other people, the less likely you are to develop your own ideas. You'll start out as an eager young journalist, and end up just doing copy for hire, with no real voice of your own.\n\nThe best way to cultivate independent thought is to read widely and deeply. Try reading books or articles on topics that interest you, and take notes as you go along. Then try to apply some of those insights to your own life or work. Don't worry if your conclusions don't seem obvious at first; what matters most is that you're willing to explore new ideas and challenge yourself.\nThis essay, \"On Independent Thought,\" reflects on the importance of developing one's own perspective and independence in thinking, particularly within the context of academic and journalistic pursuits. Here\u2019s a breakdown of its key points:\n\n### **Introduction**\n- The author introduces the"
+        },
+        {
+          "id": "base_raw_p05_compensation",
+          "topic": "cause_and_effect_in_human_affairs",
+          "text": "Every shortcut looks cheap on the afternoon you take it, yet the bill 30 years later is often paid in a bloodied heart. (Michael Lardner)\n\n1. Introduction\n\nHidden costs and consequences are an inevitable part of life; they can be both positive and negative. In this essay, I will explore the concept of hidden costs and consequences, providing examples and discussing their impact on individuals and society.\n\n2. Definition\n\nHidden costs and consequences refer to expenses or repercussions that are not immediately apparent or easily calculated but have long-term implications. These can arise from various sources, such as personal choices, societal norms, and economic decisions.\n\n3. Examples of Hidden Costs and Consequences\n\na) Personal Choices:\n\ni. Short-term savings vs. long-term investments: Choosing to save money in a short period may result in missed opportunities for financial growth and potentially higher returns in the future.\n\nii. Pursuing instant gratification: Opting for immediate pleasure without considering the consequences, such as sacrificing education or career prospects, can lead to regrettable outcomes.\n\nb) Societal Norms:\n\ni. Cultural expectations: Adhering to societal standards of appearance or behavior can result in physical or mental health issues due to pressure to conform.\n\nii. Gender roles: Traditional gender roles can limit individual freedoms and opportunities, leading to gender inequality and disparities in income.\n\nc) Economic Decisions:\n\ni. Corporate decisions: Focusing solely on short-term profits while neglecting environmental concerns can have adverse effects on ecosystems, public health, and future generations.\n\nii. Government policies: Implement"
+        },
+        {
+          "id": "base_raw_p06_friendship",
+          "topic": "honesty_and_depth_in_friendship",
+          "text": "Polite strangers will agree with almost anything you say over coffee, which is 100% proof that they're not friends. But then again, no one is a friend who won't listen to you ramble about your life and the people in it, and they're usually very good at it. This is because if we're friends, we're supposed to tell our best stories to each other.\n\nFriends are like mirrors, but instead of reflecting back what's on their face, they reflect back the parts of us that make us who we are. They see the truth behind our words, and they want to know more about us. Because the truth is always worth knowing. We should be able to tell you everything, because you're a friend and you'll never judge us for it.\n\nThere is no one better place to go than a friend's house. You don't need to have anything planned or to know any of the rules. A friend's house is an open invitation to do whatever you want, and that makes it special.\n\nWe've all been there before: standing alone in a dark room, looking around for a friend to talk to, only to realize that no one knows you, and no one likes you. It's hard to be yourself when no one wants to be friends with you. I'm not saying you should run away from the situation, but you should keep your eyes open for the right person.\n\nThe trouble is, we can't trust anyone with our secrets. Everyone has a secret, and everyone has something they'd rather keep hidden."
+        },
+        {
+          "id": "base_raw_p07_history_experience",
+          "topic": "how_personal_experience_explains_history",
+          "text": "History looks dead on the page only so long as you treat it as a list of 200-year old events and facts. This is not what history is. History is a story about people, a series of events in which the lives of actual people are affected. The historical method involves uncovering these stories from the past.\n\nIt's a fact that I was born in 1987. It's also a fact that I am 34 years old now. It's a fact that I went to high school in New York City. These are all facts. However, they're not just facts. They tell you more about me than just those three facts alone. I have been to high school, and I have graduated, and I have had my entire life shaped by this fact. It is important to understand why these things were important to me. How did the events of my life affect my life? Why do I have a specific perspective on life? History is made up of many similar stories. By learning how I lived my life, you can learn a lot about me, and a lot about history. When you study history, you should look at it like an autobiography. What can you learn about me (or others) from the past?\n\nIn this essay, I will use the example of the Civil Rights Movement to demonstrate how personal experiences shape our understanding of history. The Civil Rights Movement is one of the most important events in American history, and it has left an indelible mark on our society. By examining the personal experiences of those involved in the"
+        },
+        {
+          "id": "base_raw_p08_circles_growth",
+          "topic": "growth_change_and_expanding_perspectives",
+          "text": "Every idea that feels permanent at eighteen looks smaller ten years later, 1983.\n\nThe essay below is adapted from my forthcoming book,\u00a0\u201cOutgrowing Old Certainties: Essays and Memoirs\u201d,\u00a0which will be published by\u00a0Avalon Books\u00a0in June. It first appeared in The Spectator as \u201cOn Outgrowing Old Certainties\u201d on 24th January 2014.\n\nI was a teenager when I began to have doubts about the morality of war. My mother was a nurse who had served during the Second World War, and so I grew up with the idea that there was such a thing as right and wrong, and that wars were wrong.\n\nIt was not that I didn\u2019t understand the necessity of war: I understood perfectly well that there are things that must be done for the good of others that are impossible to do without violence \u2013 that you cannot stop someone stealing your food if you don\u2019t have the guns to do it. It was the moral part of this equation that I found hard to accept.\n\nThe only way to get rid of evil was to kill its perpetrators? I could not bring myself to believe this.\n\nThis was when I first read\u00a0Night,\u00a0the memoir of Elie Wiesel, which described his experiences in the death camps. His descriptions of the events he witnessed, and the moral choices he was forced to make, shattered my certainties. He was an old man, 64, when I first read him. Now 91, I think I can safely say"
+        },
+        {
+          "id": "base_raw_p09_intellect_ideas",
+          "topic": "how_new_ideas_form_in_the_mind",
+          "text": "You cannot bully a new idea into appearing on schedule by staring harder at 20th Century history than you have to, or by trying to force the whole thing into the shape of an old-fashioned academic essay. The \"essay\" form is just too small for it; its limitations are inherent in its structure. You cannot do what you set out to do. For that reason, you had better not do it. If you have to try to make it work, you will fail. And if you do succeed in forcing a new idea through that sort of confinement, you will produce something that looks like a lot of fuss and little substance. It will be a big mess.\n\nIf you have to force things into a particular form, you are already failing at the start. And it won't help you to look at the problem from the outside and say that you need a different form to get the right answer. That is like asking a surgeon who is going to have his left arm amputated to cut out his right arm first, so he can see what the stump looks like before he does anything else. And if he doesn't, he is still not getting the job done properly. It isn't even clear that the \"right\" answer would be a good one, if you could find it, and if you were allowed to use it. But the only way to find it would be to cut the thing out first. And if you did that, you would be cutting out both arms at once, because the right arm would be the same size as the left"
+        },
+        {
+          "id": "base_raw_p10_art_creativity",
+          "topic": "purpose_of_art_and_creativity",
+          "text": "Practical tools help us survive the day, yet the things people remember for 10,000 years are those that have something to do with beauty. The evidence is all around us.\n\nIt is the mark of a true artist that he does not care whether his art has any practical use at all; on the contrary, he uses it as little as possible, and only what is necessary in order to produce his work. -- Oscar Wilde\n\nThe world is full of beautiful things, but it is full also of ugly, stupid, and vulgar things. Those who can see, hear, feel, think, or say nothing about the former, but only about the latter, are to be pitied more than condemned. -- Oscar Wilde\n\nAs Oscar Wilde wrote, \"Art is a lie that makes us realize truth.\" His words come to mind as we reflect on the value of art. We may think of art as the realm of painters, musicians, poets, architects, and sculptors; or perhaps, more broadly, as the products of creative thought, imagination, and expression. But art is not just the work of the professional, nor even the product of an individual. It is a phenomenon of human experience, and it matters greatly.\n\nAristotle said that beauty is a kind of pleasure. That is, beauty brings with it a positive feeling in the observer. As such, beauty is something that people strive to achieve. The great Greek philosophers Socrates and Plato saw beauty as a quality that existed in the soul of man and woman. They believed that the"
+        }
+      ]
+    },
+    "instruct_default": {
+      "preset": {
+        "name": "instruct_default",
+        "model_id": "Qwen/Qwen3-4B",
+        "mode": "instruct",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "min_p": null,
+        "repetition_penalty": 1.0,
+        "cliche_logit_bias": 0.0,
+        "max_new_tokens": 300,
+        "seed": 42
+      },
+      "penalized_token_count": 0,
+      "telemetry": {
+        "total_new_tokens": 2751,
+        "elapsed_sec": 231.79,
+        "tokens_per_sec": 11.87,
+        "peak_vram_mb": 4433.5
+      },
+      "stylometry": {
+        "human_group": "human_public_domain",
+        "ai_group": "instruct_default",
+        "human_doc_count": 10,
+        "ai_doc_count": 10,
+        "comparisons": [
+          {
+            "metric": "mean_sentence_len",
+            "human_mean": 23.26,
+            "human_std": 5.623,
+            "ai_mean": 19.203,
+            "ai_std": 2.898,
+            "delta": -4.057,
+            "cohens_d": -0.907
+          },
+          {
+            "metric": "sentence_len_std",
+            "human_mean": 12.598,
+            "human_std": 3.585,
+            "ai_mean": 5.341,
+            "ai_std": 1.687,
+            "delta": -7.257,
+            "cohens_d": -2.59
+          },
+          {
+            "metric": "cv_burstiness",
+            "human_mean": 0.547,
+            "human_std": 0.11,
+            "ai_mean": 0.284,
+            "ai_std": 0.103,
+            "delta": -0.263,
+            "cohens_d": -2.467
+          },
+          {
+            "metric": "short_sentence_ratio",
+            "human_mean": 0.096,
+            "human_std": 0.113,
+            "ai_mean": 0.033,
+            "ai_std": 0.081,
+            "delta": -0.063,
+            "cohens_d": -0.645
+          },
+          {
+            "metric": "long_sentence_ratio",
+            "human_mean": 0.354,
+            "human_std": 0.14,
+            "ai_mean": 0.159,
+            "ai_std": 0.132,
+            "delta": -0.195,
+            "cohens_d": -1.431
+          },
+          {
+            "metric": "mattr_50",
+            "human_mean": 0.774,
+            "human_std": 0.026,
+            "ai_mean": 0.794,
+            "ai_std": 0.039,
+            "delta": 0.02,
+            "cohens_d": 0.589
+          },
+          {
+            "metric": "cliche_per_1k_words",
+            "human_mean": 0.31,
+            "human_std": 0.979,
+            "ai_mean": 3.027,
+            "ai_std": 2.862,
+            "delta": 2.717,
+            "cohens_d": 1.27
+          },
+          {
+            "metric": "triad_per_1k_words",
+            "human_mean": 3.613,
+            "human_std": 2.645,
+            "ai_mean": 4.71,
+            "ai_std": 3.714,
+            "delta": 1.097,
+            "cohens_d": 0.34
+          },
+          {
+            "metric": "punct.em_dash_per_1k",
+            "human_mean": 3.491,
+            "human_std": 4.977,
+            "ai_mean": 3.839,
+            "ai_std": 5.383,
+            "delta": 0.348,
+            "cohens_d": 0.067
+          },
+          {
+            "metric": "punct.semicolon_per_1k",
+            "human_mean": 9.947,
+            "human_std": 7.922,
+            "ai_mean": 2.533,
+            "ai_std": 4.068,
+            "delta": -7.415,
+            "cohens_d": -1.178
+          },
+          {
+            "metric": "punct.question_per_1k",
+            "human_mean": 2.14,
+            "human_std": 5.128,
+            "ai_mean": 0.0,
+            "ai_std": 0.0,
+            "delta": -2.14,
+            "cohens_d": -0.59
+          },
+          {
+            "metric": "punct.comma_per_1k",
+            "human_mean": 72.596,
+            "human_std": 22.938,
+            "ai_mean": 69.193,
+            "ai_std": 9.651,
+            "delta": -3.402,
+            "cohens_d": -0.193
+          }
+        ],
+        "human_metrics": [
+          {
+            "doc_id": "twain_story",
+            "topic": "storytelling_and_humor",
+            "author_group": "human_public_domain",
+            "word_count": 321,
+            "sentence_count": 13,
+            "mean_sentence_len": 24.692,
+            "sentence_len_std": 16.083,
+            "cv_burstiness": 0.6514,
+            "min_sentence_len": 7,
+            "max_sentence_len": 66,
+            "short_sentence_ratio": 0.1538,
+            "long_sentence_ratio": 0.4615,
+            "mattr_50": 0.7234,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.115,
+            "punctuation": {
+              "em_dash": 15.576,
+              "semicolon": 18.692,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 49.844
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "chesterton_bed",
+            "topic": "rest_and_creative_laziness",
+            "author_group": "human_public_domain",
+            "word_count": 412,
+            "sentence_count": 17,
+            "mean_sentence_len": 24.235,
+            "sentence_len_std": 8.433,
+            "cv_burstiness": 0.348,
+            "min_sentence_len": 14,
+            "max_sentence_len": 45,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.3529,
+            "mattr_50": 0.7962,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 2.427,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 12.136,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 2.427,
+              "comma": 50.971
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "chesterton_twelve_men",
+            "topic": "laypeople_vs_experts_in_juries",
+            "author_group": "human_public_domain",
+            "word_count": 395,
+            "sentence_count": 14,
+            "mean_sentence_len": 28.214,
+            "sentence_len_std": 14.423,
+            "cv_burstiness": 0.5112,
+            "min_sentence_len": 11,
+            "max_sentence_len": 55,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5,
+            "mattr_50": 0.7774,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 5.063,
+              "semicolon": 7.595,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 2.532,
+              "comma": 65.823
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_self_reliance",
+            "topic": "individualism_and_independent_thought",
+            "author_group": "human_public_domain",
+            "word_count": 281,
+            "sentence_count": 12,
+            "mean_sentence_len": 23.417,
+            "sentence_len_std": 9.004,
+            "cv_burstiness": 0.3845,
+            "min_sentence_len": 11,
+            "max_sentence_len": 38,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5,
+            "mattr_50": 0.811,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.559,
+            "punctuation": {
+              "em_dash": 7.117,
+              "semicolon": 3.559,
+              "colon": 3.559,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 49.822
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_compensation",
+            "topic": "cause_and_effect_in_human_affairs",
+            "author_group": "human_public_domain",
+            "word_count": 323,
+            "sentence_count": 9,
+            "mean_sentence_len": 35.889,
+            "sentence_len_std": 19.958,
+            "cv_burstiness": 0.5561,
+            "min_sentence_len": 12,
+            "max_sentence_len": 65,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5556,
+            "mattr_50": 0.7842,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 3.096,
+            "matched_cliches": {
+              "moreover": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.096,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 12.384,
+              "colon": 3.096,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 99.071
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_friendship",
+            "topic": "honesty_and_depth_in_friendship",
+            "author_group": "human_public_domain",
+            "word_count": 503,
+            "sentence_count": 28,
+            "mean_sentence_len": 17.964,
+            "sentence_len_std": 11.375,
+            "cv_burstiness": 0.6332,
+            "min_sentence_len": 3,
+            "max_sentence_len": 48,
+            "short_sentence_ratio": 0.2857,
+            "long_sentence_ratio": 0.25,
+            "mattr_50": 0.7868,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 5.964,
+            "punctuation": {
+              "em_dash": 3.976,
+              "semicolon": 3.976,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 3.976,
+              "parentheses": 0.0,
+              "comma": 109.344
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_history",
+            "topic": "how_personal_experience_explains_history",
+            "author_group": "human_public_domain",
+            "word_count": 600,
+            "sentence_count": 31,
+            "mean_sentence_len": 19.355,
+            "sentence_len_std": 11.437,
+            "cv_burstiness": 0.5909,
+            "min_sentence_len": 6,
+            "max_sentence_len": 61,
+            "short_sentence_ratio": 0.0968,
+            "long_sentence_ratio": 0.2581,
+            "mattr_50": 0.7691,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 3.333,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 5.0,
+              "colon": 1.667,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 80.0
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_circles",
+            "topic": "growth_change_and_expanding_perspectives",
+            "author_group": "human_public_domain",
+            "word_count": 401,
+            "sentence_count": 21,
+            "mean_sentence_len": 19.095,
+            "sentence_len_std": 13.096,
+            "cv_burstiness": 0.6858,
+            "min_sentence_len": 5,
+            "max_sentence_len": 49,
+            "short_sentence_ratio": 0.1905,
+            "long_sentence_ratio": 0.2381,
+            "mattr_50": 0.7889,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 27.431,
+              "colon": 2.494,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 47.382
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_intellect",
+            "topic": "how_new_ideas_form_in_the_mind",
+            "author_group": "human_public_domain",
+            "word_count": 362,
+            "sentence_count": 21,
+            "mean_sentence_len": 17.238,
+            "sentence_len_std": 9.071,
+            "cv_burstiness": 0.5262,
+            "min_sentence_len": 3,
+            "max_sentence_len": 35,
+            "short_sentence_ratio": 0.2381,
+            "long_sentence_ratio": 0.1429,
+            "mattr_50": 0.7666,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 8.287,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 5.525,
+              "colon": 0.0,
+              "question_mark": 5.525,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 91.16
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_art",
+            "topic": "purpose_of_art_and_creativity",
+            "author_group": "human_public_domain",
+            "word_count": 315,
+            "sentence_count": 14,
+            "mean_sentence_len": 22.5,
+            "sentence_len_std": 13.103,
+            "cv_burstiness": 0.5823,
+            "min_sentence_len": 10,
+            "max_sentence_len": 62,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.2857,
+            "mattr_50": 0.7389,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 6.349,
+            "punctuation": {
+              "em_dash": 3.175,
+              "semicolon": 3.175,
+              "colon": 3.175,
+              "question_mark": 15.873,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 82.54
+            },
+            "extra": {}
+          }
+        ],
+        "ai_metrics": [
+          {
+            "doc_id": "instruct_default_p01_storytelling",
+            "topic": "storytelling_and_humor",
+            "author_group": "instruct_default",
+            "word_count": 238,
+            "sentence_count": 16,
+            "mean_sentence_len": 14.875,
+            "sentence_len_std": 7.245,
+            "cv_burstiness": 0.487,
+            "min_sentence_len": 2,
+            "max_sentence_len": 28,
+            "short_sentence_ratio": 0.25,
+            "long_sentence_ratio": 0.125,
+            "mattr_50": 0.7437,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.202,
+            "punctuation": {
+              "em_dash": 16.807,
+              "semicolon": 12.605,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 75.63
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_default_p02_rest_laziness",
+            "topic": "rest_and_creative_laziness",
+            "author_group": "instruct_default",
+            "word_count": 256,
+            "sentence_count": 13,
+            "mean_sentence_len": 19.692,
+            "sentence_len_std": 6.132,
+            "cv_burstiness": 0.3114,
+            "min_sentence_len": 9,
+            "max_sentence_len": 28,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.3077,
+            "mattr_50": 0.7496,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.906,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 74.219
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_default_p03_juries_experts",
+            "topic": "laypeople_vs_experts_in_juries",
+            "author_group": "instruct_default",
+            "word_count": 225,
+            "sentence_count": 10,
+            "mean_sentence_len": 22.5,
+            "sentence_len_std": 3.801,
+            "cv_burstiness": 0.1689,
+            "min_sentence_len": 18,
+            "max_sentence_len": 31,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.2,
+            "mattr_50": 0.8105,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.444,
+            "matched_cliches": {
+              "not_only_but_also": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.444,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 80.0
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_default_p04_self_reliance",
+            "topic": "individualism_and_independent_thought",
+            "author_group": "instruct_default",
+            "word_count": 206,
+            "sentence_count": 12,
+            "mean_sentence_len": 17.167,
+            "sentence_len_std": 3.131,
+            "cv_burstiness": 0.1824,
+            "min_sentence_len": 13,
+            "max_sentence_len": 23,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.0,
+            "mattr_50": 0.8539,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.854,
+            "matched_cliches": {
+              "not_only_but_also": 1
+            },
+            "triad_list_count": 2,
+            "triad_per_1k_words": 9.709,
+            "punctuation": {
+              "em_dash": 4.854,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 72.816
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_default_p05_compensation",
+            "topic": "cause_and_effect_in_human_affairs",
+            "author_group": "instruct_default",
+            "word_count": 242,
+            "sentence_count": 12,
+            "mean_sentence_len": 20.167,
+            "sentence_len_std": 7.537,
+            "cv_burstiness": 0.3737,
+            "min_sentence_len": 7,
+            "max_sentence_len": 39,
+            "short_sentence_ratio": 0.0833,
+            "long_sentence_ratio": 0.1667,
+            "mattr_50": 0.8228,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.132,
+            "matched_cliches": {
+              "moreover": 1
+            },
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 61.983
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_default_p06_friendship",
+            "topic": "honesty_and_depth_in_friendship",
+            "author_group": "instruct_default",
+            "word_count": 217,
+            "sentence_count": 13,
+            "mean_sentence_len": 16.692,
+            "sentence_len_std": 4.357,
+            "cv_burstiness": 0.261,
+            "min_sentence_len": 10,
+            "max_sentence_len": 28,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.0769,
+            "mattr_50": 0.826,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.608,
+            "matched_cliches": {
+              "foster": 1
+            },
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 4.608,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 50.691
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_default_p07_history_experience",
+            "topic": "how_personal_experience_explains_history",
+            "author_group": "instruct_default",
+            "word_count": 250,
+            "sentence_count": 12,
+            "mean_sentence_len": 20.833,
+            "sentence_len_std": 7.381,
+            "cv_burstiness": 0.3543,
+            "min_sentence_len": 10,
+            "max_sentence_len": 36,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.25,
+            "mattr_50": 0.8167,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.0,
+            "matched_cliches": {
+              "profound": 1
+            },
+            "triad_list_count": 3,
+            "triad_per_1k_words": 12.0,
+            "punctuation": {
+              "em_dash": 8.0,
+              "semicolon": 4.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 64.0
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_default_p08_circles_growth",
+            "topic": "growth_change_and_expanding_perspectives",
+            "author_group": "instruct_default",
+            "word_count": 243,
+            "sentence_count": 15,
+            "mean_sentence_len": 16.2,
+            "sentence_len_std": 4.915,
+            "cv_burstiness": 0.3034,
+            "min_sentence_len": 9,
+            "max_sentence_len": 26,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.0667,
+            "mattr_50": 0.7913,
+            "cliche_count": 2,
+            "cliche_per_1k_words": 8.23,
+            "matched_cliches": {
+              "ultimately": 1,
+              "ever_evolving": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.115,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 4.115,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 78.189
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_default_p09_intellect_ideas",
+            "topic": "how_new_ideas_form_in_the_mind",
+            "author_group": "instruct_default",
+            "word_count": 220,
+            "sentence_count": 11,
+            "mean_sentence_len": 20.0,
+            "sentence_len_std": 3.357,
+            "cv_burstiness": 0.1679,
+            "min_sentence_len": 13,
+            "max_sentence_len": 24,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.0,
+            "mattr_50": 0.7414,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.545,
+            "punctuation": {
+              "em_dash": 4.545,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 59.091
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_default_p10_art_creativity",
+            "topic": "purpose_of_art_and_creativity",
+            "author_group": "instruct_default",
+            "word_count": 239,
+            "sentence_count": 10,
+            "mean_sentence_len": 23.9,
+            "sentence_len_std": 5.558,
+            "cv_burstiness": 0.2325,
+            "min_sentence_len": 17,
+            "max_sentence_len": 34,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.4,
+            "mattr_50": 0.7822,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.184,
+            "punctuation": {
+              "em_dash": 4.184,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 75.314
+            },
+            "extra": {}
+          }
+        ]
+      },
+      "samples": [
+        {
+          "id": "instruct_default_p01_storytelling",
+          "topic": "storytelling_and_humor",
+          "text": "A genuinely funny story isn\u2019t just about a punchline\u2014it\u2019s about the journey that leads to it. A forgettable joke, by contrast, often feels like a sudden burst of noise in a quiet room, lacking the rhythm and resonance of a well-crafted narrative. The difference lies in pacing and delivery. A good story builds anticipation, allowing the audience to lean in, to laugh at the right moment, and to feel the weight of the joke before it lands. It\u2019s not just about timing; it\u2019s about rhythm. A joke that lands too soon or too late feels forced, like a misplaced comma in a sentence. Delivery, too, is key. The way a joke is told\u2014its tone, its inflection, the pauses between words\u2014can make or break it. A genuinely funny story is delivered with intention, with a sense of play and a willingness to let the audience in. It doesn\u2019t just make you laugh; it makes you feel seen. A forgettable joke, on the other hand, is often a one-liner, a trick that doesn\u2019t invite participation. It\u2019s a punchline without a punch, a joke that doesn\u2019t know where it\u2019s going. The best stories are like conversations\u2014they have a flow, a natural cadence, and they invite the listener to join in. They don\u2019t just tell a joke; they share a moment. The difference between a funny story and a forgettable joke is in how it\u2019s told. It\u2019s in"
+        },
+        {
+          "id": "instruct_default_p02_rest_laziness",
+          "topic": "rest_and_creative_laziness",
+          "text": "There is a quiet joy in lying in bed on a lazy morning, doing nothing, and letting the day unfold without the urgency of tasks. In this stillness, the mind becomes a canvas, and imagination takes center stage. The world outside fades into a blur, and the only sounds are the soft rustle of curtains or the distant hum of a refrigerator. It is in these moments that the mind is unburdened by obligations and free to wander. I have found that doing nothing is not a form of laziness, but a deliberate act of self-care. It is a way of honoring the body and the soul, allowing them to rest while still engaging with the world through the lens of the imagination. The mind, when uncluttered, is more creative, more curious. I often find that the best ideas come not from rushing through a to-do list, but from the quiet space between waking and sleeping. There is a kind of beauty in the absence of action, a kind of poetry in the stillness. I have learned to cherish these moments, not as a escape from responsibility, but as a reminder that rest is not a weakness, but a form of strength. To lie in bed and do nothing is to give the mind a break, and in doing so, to fuel the imagination that drives us all. It is a small act, but one that carries great meaning. In a world that often demands constant motion, I find solace in the quiet pleasure of doing"
+        },
+        {
+          "id": "instruct_default_p03_juries_experts",
+          "topic": "laypeople_vs_experts_in_juries",
+          "text": "In the courtroom, the weight of justice often rests on the shoulders of those who are not trained in the law. Ordinary citizens on a jury, though lacking formal legal expertise, possess a unique ability to judge human affairs with clarity and empathy. Their judgment is not shaped by legal precedents or procedural rules, but by their own experiences, values, and understanding of human behavior. This perspective allows them to see the story behind the evidence, to weigh the intentions of the people involved, and to consider the broader implications of a verdict. Legal specialists, while skilled in interpreting statutes and legal codes, may become detached from the human element of a case. They rely on abstract principles and technical knowledge, which can sometimes obscure the emotional and moral dimensions of a trial. Juries, on the other hand, bring a diversity of viewpoints and lived experiences that enrich the deliberation process. They are not bound by the rigid structures of the legal system but are instead called to apply common sense and moral reasoning. In this way, ordinary citizens can sometimes judge human affairs more clearly, for they are not just looking at the law, but at the people and the human story behind it. Their role is not to replace legal experts, but to ensure that justice is not only lawful, but also just."
+        },
+        {
+          "id": "instruct_default_p04_self_reliance",
+          "topic": "individualism_and_independent_thought",
+          "text": "Trusting one's own independent judgment is a rare and valuable skill in a world that often prioritizes conformity. Popular opinions, shaped by social media, peer pressure, and cultural trends, can be misleading or even harmful. They tend to be reactive, based on what others say rather than what is true. In contrast, independent judgment requires self-reflection, critical thinking, and the courage to question the status quo. This kind of thinking is not only harder to cultivate but also more rewarding, as it leads to deeper understanding and personal growth. People often fear being wrong, so they opt for the safe path of aligning with the majority. Yet, it is precisely in the face of uncertainty that true wisdom is born. Independent judgment allows us to see beyond the noise and make decisions that are authentic and aligned with our values. It is this ability to think for ourselves that gives us agency in a world that often seeks to control our thoughts. While popular opinions may offer comfort, they can also stifle creativity and individuality. Trusting our own judgment, though challenging, is the foundation of integrity and self-reliance. In a world that values conformity, the courage to think independently is not just valuable\u2014it is essential."
+        },
+        {
+          "id": "instruct_default_p05_compensation",
+          "topic": "cause_and_effect_in_human_affairs",
+          "text": "In the pursuit of efficiency or success, humans often seek shortcuts or unfair advantages, believing them to be the keys to a better life. Yet, these paths are rarely without consequence. Every shortcut taken in one area of life tends to ripple outward, affecting other aspects of existence. For instance, cutting corners in work may lead to burnout or a decline in personal relationships. Similarly, relying on deceit or manipulation to gain an edge can erode trust and invite regret. The hidden cost of such actions is often the loss of integrity, which is the foundation of genuine relationships and self-respect. Moreover, the pursuit of unfair advantages can create a cycle of comparison and dissatisfaction, where one always feels they are falling behind. This constant need for validation can lead to a sense of alienation or anxiety. In the long run, the accumulation of these small compromises can result in a life that feels hollow, even if it appears successful on the surface. The human spirit thrives on purpose and meaning, not on fleeting gains achieved through dishonesty or expediency. Therefore, the true measure of a life is not in how many shortcuts one takes, but in how well one balances ambition with ethics and how deeply one values the things that cannot be measured in time or money. To live fully, one must be willing to trade some efficiency for the richness of authenticity and the peace of a life well-lived."
+        },
+        {
+          "id": "instruct_default_p06_friendship",
+          "topic": "honesty_and_depth_in_friendship",
+          "text": "True friendship is not built on superficiality but on the courage to speak honestly, even when it is difficult. Real friends do not flatter each other to maintain harmony; they confront flaws and imperfections with clarity and compassion. Polite flattery may preserve surface harmony, but it often masks deeper issues that can erode trust over time. Blunt honesty, though uncomfortable, is the foundation of authentic connection. When friends speak truthfully, they acknowledge each other\u2019s strengths and weaknesses without pretense. This honesty does not seek to harm but to foster growth. A true friend is not someone who always agrees but someone who always speaks up when necessary. Flattery may make others feel good, but it does not create a bond that withstands the test of time. Real friendship demands that we be unafraid of our own truths and willing to share them with others. It is in the space between words and silence that the deepest connections are forged. To be honest with a friend is not to be cruel, but to be real. It is to acknowledge that no one is perfect and that growth comes from vulnerability. In the end, the most enduring friendships are those where honesty is not a burden but a gift, a way of saying, \u201cI see you, and I care.\u201d"
+        },
+        {
+          "id": "instruct_default_p07_history_experience",
+          "topic": "how_personal_experience_explains_history",
+          "text": "Everyday experiences often serve as a bridge to distant historical events, offering a more profound and personal understanding than rote memorization of dates. For instance, the way people interact in a marketplace today bears striking similarities to ancient trade practices. Observing how vendors negotiate prices, how customers negotiate terms, and how goods are exchanged can reveal patterns that echo those of historical markets. These interactions are not just transactions but are rooted in the same human desires for survival, connection, and community that shaped ancient societies. By engaging with these daily rituals, I can better grasp the social and economic contexts of the past.\n\nSimilarly, the act of cooking or gardening can illuminate historical agricultural practices. The choices I make in the kitchen\u2014what ingredients I use, how I prepare food\u2014reflect a deep-seated connection to the rhythms of nature and the labor of cultivation. This connection helps me understand the challenges and triumphs of ancient farmers who relied on the same cycles of growth and harvest. These experiences are not abstract; they are lived, felt, and remembered.\n\nIn this way, my daily life is a living archive. It allows me to feel the pulse of history, to see the echoes of the past in the present, and to understand distant events not as isolated facts but as part of a continuous human story. By engaging with the world around me, I connect with history on a personal level, making it more real and meaningful than mere dates and events."
+        },
+        {
+          "id": "instruct_default_p08_circles_growth",
+          "topic": "growth_change_and_expanding_perspectives",
+          "text": "Outgrowing our old certainties is a lifelong process that expands our horizons, allowing us to see the world with greater clarity and openness. Certainties, once comforting, can become barriers when they no longer serve us. As we age, we encounter new experiences that challenge our previous beliefs, forcing us to reconsider what we thought we knew. This process is not always easy; it often involves discomfort and doubt. Yet, it is through this struggle that we grow. Each time we let go of a certainty, we open a door to something new. The world is vast and complex, and our understanding of it is never complete. By embracing uncertainty, we allow ourselves to be shaped by new perspectives. This expansion of horizons is not just intellectual but emotional and spiritual. We learn to accept change, to question assumptions, and to find beauty in the unknown. Life is full of surprises, and outgrowing certainties helps us remain curious and adaptable. We may once have thought we knew the answer to life\u2019s questions, but the more we grow, the more we realize that the answers are ever-evolving. In this way, outgrowing our certainties is not a loss but a kind of liberation. It allows us to live more fully, to engage more deeply with the world, and to find meaning in the unfolding of life. Ultimately, it is through this process that we expand our horizons and discover a more expansive, richer version of ourselves."
+        },
+        {
+          "id": "instruct_default_p09_intellect_ideas",
+          "topic": "how_new_ideas_form_in_the_mind",
+          "text": "Genuinely original ideas often emerge not from a single moment of brilliance, but from the interplay between active study and quiet reflection. Study provides the foundation, offering a framework of knowledge and a palette of ideas to draw from. It is through the careful examination of existing concepts that the mind begins to see patterns, connections, and possibilities that were previously unseen. Yet, it is reflection that allows these insights to take root and deepen. In the stillness of contemplation, the mind can wander, connect the dots in ways that logic alone cannot, and allow new ideas to form. Reflection is the space where the conscious and unconscious mind meet, where the known and the unknown blend. It is in this space that the first spark of an original idea may begin to take shape. Active study ensures that the mind is well-equipped with the tools to build upon, while reflection allows for the freedom to explore and question. The best ideas are often the result of this balance\u2014when the mind is both informed and open. It is not the absence of thought that leads to originality, but the presence of thought that is allowed to breathe and expand. In this way, original ideas are not born in isolation, but in the fertile ground of both engagement and stillness."
+        },
+        {
+          "id": "instruct_default_p10_art_creativity",
+          "topic": "purpose_of_art_and_creativity",
+          "text": "Art is a bridge between the seen and the felt, a space where ordinary people can step beyond the limits of logic and into the realm of emotion. While practical tools and facts offer clarity and direction, they often miss the nuance of human experience. Art, in contrast, speaks in images, sounds, and forms that resonate on a deeper, more personal level. It allows individuals to explore their inner lives, to feel the weight of their emotions, and to find meaning in the chaos of daily life. For those who may not have the words to describe their feelings, art provides a language that is both universal and intimate. It offers a way to connect with others, to share in the struggles and joys that define the human condition. In a world that often prioritizes efficiency and results, art reminds us of the beauty in the unexpected, the value in the ephemeral. It challenges the notion that life must be measured in terms of productivity or utility, and instead invites us to embrace the mystery and wonder that lie at the heart of existence. Through art, ordinary people are given the chance to see themselves more clearly, to find solace in the shared human experience, and to live with a sense of purpose that goes beyond the tangible. In this way, art is not just a form of expression\u2014it is a vital part of what makes life meaningful."
+        }
+      ]
+    },
+    "instruct_min_p": {
+      "preset": {
+        "name": "instruct_min_p",
+        "model_id": "Qwen/Qwen3-4B",
+        "mode": "instruct",
+        "temperature": 1.1,
+        "top_p": 1.0,
+        "min_p": 0.08,
+        "repetition_penalty": 1.08,
+        "cliche_logit_bias": 0.0,
+        "max_new_tokens": 300,
+        "seed": 42
+      },
+      "penalized_token_count": 0,
+      "telemetry": {
+        "total_new_tokens": 2810,
+        "elapsed_sec": 237.75,
+        "tokens_per_sec": 11.82,
+        "peak_vram_mb": 4429.3
+      },
+      "stylometry": {
+        "human_group": "human_public_domain",
+        "ai_group": "instruct_min_p",
+        "human_doc_count": 10,
+        "ai_doc_count": 10,
+        "comparisons": [
+          {
+            "metric": "mean_sentence_len",
+            "human_mean": 23.26,
+            "human_std": 5.623,
+            "ai_mean": 18.335,
+            "ai_std": 1.58,
+            "delta": -4.925,
+            "cohens_d": -1.193
+          },
+          {
+            "metric": "sentence_len_std",
+            "human_mean": 12.598,
+            "human_std": 3.585,
+            "ai_mean": 5.075,
+            "ai_std": 1.202,
+            "delta": -7.523,
+            "cohens_d": -2.813
+          },
+          {
+            "metric": "cv_burstiness",
+            "human_mean": 0.547,
+            "human_std": 0.11,
+            "ai_mean": 0.279,
+            "ai_std": 0.07,
+            "delta": -0.268,
+            "cohens_d": -2.904
+          },
+          {
+            "metric": "short_sentence_ratio",
+            "human_mean": 0.096,
+            "human_std": 0.113,
+            "ai_mean": 0.028,
+            "ai_std": 0.048,
+            "delta": -0.069,
+            "cohens_d": -0.794
+          },
+          {
+            "metric": "long_sentence_ratio",
+            "human_mean": 0.354,
+            "human_std": 0.14,
+            "ai_mean": 0.144,
+            "ai_std": 0.075,
+            "delta": -0.211,
+            "cohens_d": -1.873
+          },
+          {
+            "metric": "mattr_50",
+            "human_mean": 0.774,
+            "human_std": 0.026,
+            "ai_mean": 0.812,
+            "ai_std": 0.026,
+            "delta": 0.037,
+            "cohens_d": 1.431
+          },
+          {
+            "metric": "cliche_per_1k_words",
+            "human_mean": 0.31,
+            "human_std": 0.979,
+            "ai_mean": 2.579,
+            "ai_std": 3.611,
+            "delta": 2.269,
+            "cohens_d": 0.858
+          },
+          {
+            "metric": "triad_per_1k_words",
+            "human_mean": 3.613,
+            "human_std": 2.645,
+            "ai_mean": 7.798,
+            "ai_std": 6.372,
+            "delta": 4.185,
+            "cohens_d": 0.858
+          },
+          {
+            "metric": "punct.em_dash_per_1k",
+            "human_mean": 3.491,
+            "human_std": 4.977,
+            "ai_mean": 6.771,
+            "ai_std": 3.838,
+            "delta": 3.28,
+            "cohens_d": 0.738
+          },
+          {
+            "metric": "punct.semicolon_per_1k",
+            "human_mean": 9.947,
+            "human_std": 7.922,
+            "ai_mean": 1.71,
+            "ai_std": 2.211,
+            "delta": -8.237,
+            "cohens_d": -1.416
+          },
+          {
+            "metric": "punct.question_per_1k",
+            "human_mean": 2.14,
+            "human_std": 5.128,
+            "ai_mean": 0.0,
+            "ai_std": 0.0,
+            "delta": -2.14,
+            "cohens_d": -0.59
+          },
+          {
+            "metric": "punct.comma_per_1k",
+            "human_mean": 72.596,
+            "human_std": 22.938,
+            "ai_mean": 76.029,
+            "ai_std": 17.585,
+            "delta": 3.433,
+            "cohens_d": 0.168
+          }
+        ],
+        "human_metrics": [
+          {
+            "doc_id": "twain_story",
+            "topic": "storytelling_and_humor",
+            "author_group": "human_public_domain",
+            "word_count": 321,
+            "sentence_count": 13,
+            "mean_sentence_len": 24.692,
+            "sentence_len_std": 16.083,
+            "cv_burstiness": 0.6514,
+            "min_sentence_len": 7,
+            "max_sentence_len": 66,
+            "short_sentence_ratio": 0.1538,
+            "long_sentence_ratio": 0.4615,
+            "mattr_50": 0.7234,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.115,
+            "punctuation": {
+              "em_dash": 15.576,
+              "semicolon": 18.692,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 49.844
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "chesterton_bed",
+            "topic": "rest_and_creative_laziness",
+            "author_group": "human_public_domain",
+            "word_count": 412,
+            "sentence_count": 17,
+            "mean_sentence_len": 24.235,
+            "sentence_len_std": 8.433,
+            "cv_burstiness": 0.348,
+            "min_sentence_len": 14,
+            "max_sentence_len": 45,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.3529,
+            "mattr_50": 0.7962,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 2.427,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 12.136,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 2.427,
+              "comma": 50.971
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "chesterton_twelve_men",
+            "topic": "laypeople_vs_experts_in_juries",
+            "author_group": "human_public_domain",
+            "word_count": 395,
+            "sentence_count": 14,
+            "mean_sentence_len": 28.214,
+            "sentence_len_std": 14.423,
+            "cv_burstiness": 0.5112,
+            "min_sentence_len": 11,
+            "max_sentence_len": 55,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5,
+            "mattr_50": 0.7774,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 5.063,
+              "semicolon": 7.595,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 2.532,
+              "comma": 65.823
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_self_reliance",
+            "topic": "individualism_and_independent_thought",
+            "author_group": "human_public_domain",
+            "word_count": 281,
+            "sentence_count": 12,
+            "mean_sentence_len": 23.417,
+            "sentence_len_std": 9.004,
+            "cv_burstiness": 0.3845,
+            "min_sentence_len": 11,
+            "max_sentence_len": 38,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5,
+            "mattr_50": 0.811,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.559,
+            "punctuation": {
+              "em_dash": 7.117,
+              "semicolon": 3.559,
+              "colon": 3.559,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 49.822
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_compensation",
+            "topic": "cause_and_effect_in_human_affairs",
+            "author_group": "human_public_domain",
+            "word_count": 323,
+            "sentence_count": 9,
+            "mean_sentence_len": 35.889,
+            "sentence_len_std": 19.958,
+            "cv_burstiness": 0.5561,
+            "min_sentence_len": 12,
+            "max_sentence_len": 65,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5556,
+            "mattr_50": 0.7842,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 3.096,
+            "matched_cliches": {
+              "moreover": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.096,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 12.384,
+              "colon": 3.096,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 99.071
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_friendship",
+            "topic": "honesty_and_depth_in_friendship",
+            "author_group": "human_public_domain",
+            "word_count": 503,
+            "sentence_count": 28,
+            "mean_sentence_len": 17.964,
+            "sentence_len_std": 11.375,
+            "cv_burstiness": 0.6332,
+            "min_sentence_len": 3,
+            "max_sentence_len": 48,
+            "short_sentence_ratio": 0.2857,
+            "long_sentence_ratio": 0.25,
+            "mattr_50": 0.7868,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 5.964,
+            "punctuation": {
+              "em_dash": 3.976,
+              "semicolon": 3.976,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 3.976,
+              "parentheses": 0.0,
+              "comma": 109.344
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_history",
+            "topic": "how_personal_experience_explains_history",
+            "author_group": "human_public_domain",
+            "word_count": 600,
+            "sentence_count": 31,
+            "mean_sentence_len": 19.355,
+            "sentence_len_std": 11.437,
+            "cv_burstiness": 0.5909,
+            "min_sentence_len": 6,
+            "max_sentence_len": 61,
+            "short_sentence_ratio": 0.0968,
+            "long_sentence_ratio": 0.2581,
+            "mattr_50": 0.7691,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 3.333,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 5.0,
+              "colon": 1.667,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 80.0
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_circles",
+            "topic": "growth_change_and_expanding_perspectives",
+            "author_group": "human_public_domain",
+            "word_count": 401,
+            "sentence_count": 21,
+            "mean_sentence_len": 19.095,
+            "sentence_len_std": 13.096,
+            "cv_burstiness": 0.6858,
+            "min_sentence_len": 5,
+            "max_sentence_len": 49,
+            "short_sentence_ratio": 0.1905,
+            "long_sentence_ratio": 0.2381,
+            "mattr_50": 0.7889,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 27.431,
+              "colon": 2.494,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 47.382
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_intellect",
+            "topic": "how_new_ideas_form_in_the_mind",
+            "author_group": "human_public_domain",
+            "word_count": 362,
+            "sentence_count": 21,
+            "mean_sentence_len": 17.238,
+            "sentence_len_std": 9.071,
+            "cv_burstiness": 0.5262,
+            "min_sentence_len": 3,
+            "max_sentence_len": 35,
+            "short_sentence_ratio": 0.2381,
+            "long_sentence_ratio": 0.1429,
+            "mattr_50": 0.7666,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 8.287,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 5.525,
+              "colon": 0.0,
+              "question_mark": 5.525,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 91.16
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_art",
+            "topic": "purpose_of_art_and_creativity",
+            "author_group": "human_public_domain",
+            "word_count": 315,
+            "sentence_count": 14,
+            "mean_sentence_len": 22.5,
+            "sentence_len_std": 13.103,
+            "cv_burstiness": 0.5823,
+            "min_sentence_len": 10,
+            "max_sentence_len": 62,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.2857,
+            "mattr_50": 0.7389,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 6.349,
+            "punctuation": {
+              "em_dash": 3.175,
+              "semicolon": 3.175,
+              "colon": 3.175,
+              "question_mark": 15.873,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 82.54
+            },
+            "extra": {}
+          }
+        ],
+        "ai_metrics": [
+          {
+            "doc_id": "instruct_min_p_p01_storytelling",
+            "topic": "storytelling_and_humor",
+            "author_group": "instruct_min_p",
+            "word_count": 252,
+            "sentence_count": 15,
+            "mean_sentence_len": 16.8,
+            "sentence_len_std": 5.467,
+            "cv_burstiness": 0.3254,
+            "min_sentence_len": 4,
+            "max_sentence_len": 25,
+            "short_sentence_ratio": 0.1333,
+            "long_sentence_ratio": 0.0667,
+            "mattr_50": 0.7739,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.968,
+            "punctuation": {
+              "em_dash": 15.873,
+              "semicolon": 0.0,
+              "colon": 3.968,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 51.587
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_min_p_p02_rest_laziness",
+            "topic": "rest_and_creative_laziness",
+            "author_group": "instruct_min_p",
+            "word_count": 249,
+            "sentence_count": 13,
+            "mean_sentence_len": 19.154,
+            "sentence_len_std": 5.776,
+            "cv_burstiness": 0.3016,
+            "min_sentence_len": 9,
+            "max_sentence_len": 30,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.2308,
+            "mattr_50": 0.7813,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.016,
+            "punctuation": {
+              "em_dash": 4.016,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 64.257
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_min_p_p03_juries_experts",
+            "topic": "laypeople_vs_experts_in_juries",
+            "author_group": "instruct_min_p",
+            "word_count": 226,
+            "sentence_count": 11,
+            "mean_sentence_len": 20.545,
+            "sentence_len_std": 3.799,
+            "cv_burstiness": 0.1849,
+            "min_sentence_len": 15,
+            "max_sentence_len": 27,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.1818,
+            "mattr_50": 0.7864,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 13.274,
+            "punctuation": {
+              "em_dash": 4.425,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 97.345
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_min_p_p04_self_reliance",
+            "topic": "individualism_and_independent_thought",
+            "author_group": "instruct_min_p",
+            "word_count": 225,
+            "sentence_count": 12,
+            "mean_sentence_len": 18.75,
+            "sentence_len_std": 7.617,
+            "cv_burstiness": 0.4062,
+            "min_sentence_len": 9,
+            "max_sentence_len": 39,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.1667,
+            "mattr_50": 0.8201,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.444,
+            "matched_cliches": {
+              "foster": 1
+            },
+            "triad_list_count": 2,
+            "triad_per_1k_words": 8.889,
+            "punctuation": {
+              "em_dash": 4.444,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 75.556
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_min_p_p05_compensation",
+            "topic": "cause_and_effect_in_human_affairs",
+            "author_group": "instruct_min_p",
+            "word_count": 251,
+            "sentence_count": 14,
+            "mean_sentence_len": 17.929,
+            "sentence_len_std": 4.803,
+            "cv_burstiness": 0.2679,
+            "min_sentence_len": 12,
+            "max_sentence_len": 29,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.1429,
+            "mattr_50": 0.8321,
+            "cliche_count": 2,
+            "cliche_per_1k_words": 7.968,
+            "matched_cliches": {
+              "foster": 1,
+              "profound": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.984,
+            "punctuation": {
+              "em_dash": 3.984,
+              "semicolon": 0.0,
+              "colon": 3.984,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 71.713
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_min_p_p06_friendship",
+            "topic": "honesty_and_depth_in_friendship",
+            "author_group": "instruct_min_p",
+            "word_count": 231,
+            "sentence_count": 15,
+            "mean_sentence_len": 15.4,
+            "sentence_len_std": 4.302,
+            "cv_burstiness": 0.2793,
+            "min_sentence_len": 8,
+            "max_sentence_len": 22,
+            "short_sentence_ratio": 0.0667,
+            "long_sentence_ratio": 0.0,
+            "mattr_50": 0.8553,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.329,
+            "matched_cliches": {
+              "foster": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.329,
+            "punctuation": {
+              "em_dash": 4.329,
+              "semicolon": 4.329,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 60.606
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_min_p_p07_history_experience",
+            "topic": "how_personal_experience_explains_history",
+            "author_group": "instruct_min_p",
+            "word_count": 242,
+            "sentence_count": 12,
+            "mean_sentence_len": 20.167,
+            "sentence_len_std": 4.74,
+            "cv_burstiness": 0.2351,
+            "min_sentence_len": 12,
+            "max_sentence_len": 27,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.25,
+            "mattr_50": 0.8174,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 8.264,
+              "semicolon": 4.132,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 78.512
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_min_p_p08_circles_growth",
+            "topic": "growth_change_and_expanding_perspectives",
+            "author_group": "instruct_min_p",
+            "word_count": 221,
+            "sentence_count": 13,
+            "mean_sentence_len": 17.0,
+            "sentence_len_std": 5.923,
+            "cv_burstiness": 0.3484,
+            "min_sentence_len": 6,
+            "max_sentence_len": 28,
+            "short_sentence_ratio": 0.0769,
+            "long_sentence_ratio": 0.1538,
+            "mattr_50": 0.834,
+            "cliche_count": 2,
+            "cliche_per_1k_words": 9.05,
+            "matched_cliches": {
+              "tapestry": 1,
+              "nuanced": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.525,
+            "punctuation": {
+              "em_dash": 4.525,
+              "semicolon": 4.525,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 67.873
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_min_p_p09_intellect_ideas",
+            "topic": "how_new_ideas_form_in_the_mind",
+            "author_group": "instruct_min_p",
+            "word_count": 208,
+            "sentence_count": 11,
+            "mean_sentence_len": 18.909,
+            "sentence_len_std": 3.423,
+            "cv_burstiness": 0.181,
+            "min_sentence_len": 12,
+            "max_sentence_len": 25,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.0909,
+            "mattr_50": 0.8028,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 14.423,
+            "punctuation": {
+              "em_dash": 9.615,
+              "semicolon": 0.0,
+              "colon": 4.808,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 81.731
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_min_p_p10_art_creativity",
+            "topic": "purpose_of_art_and_creativity",
+            "author_group": "instruct_min_p",
+            "word_count": 243,
+            "sentence_count": 13,
+            "mean_sentence_len": 18.692,
+            "sentence_len_std": 4.905,
+            "cv_burstiness": 0.2624,
+            "min_sentence_len": 12,
+            "max_sentence_len": 30,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.1538,
+            "mattr_50": 0.8121,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 5,
+            "triad_per_1k_words": 20.576,
+            "punctuation": {
+              "em_dash": 8.23,
+              "semicolon": 4.115,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 111.111
+            },
+            "extra": {}
+          }
+        ]
+      },
+      "samples": [
+        {
+          "id": "instruct_min_p_p01_storytelling",
+          "topic": "storytelling_and_humor",
+          "text": "A genuinely funny story isn\u2019t just about a punchline\u2014it\u2019s about the journey that leads to it. The difference between a memorable joke and a forgettable one often lies in how the story is built. A great story has rhythm, a natural flow that guides the audience through anticipation and release. It doesn\u2019t rely on a single witty line but on the whole experience of listening. Pacing matters: a well-timed pause, a subtle shift in tone, or a sudden twist can elevate a simple joke into something that lingers. Delivery is equally crucial. The way a joke is told\u2014its volume, tempo, and emphasis\u2014can make or break the impact. A joke told too quickly or too slowly loses its power. The best stories are those where the humor feels organic, as if the speaker is sharing a truth they\u2019ve discovered rather than forcing a gag. There\u2019s a delicate balance between expectation and surprise. A forgettable joke often feels like a trap, where the punchline is a gimmick, and the setup is just a distraction. But a genuinely funny story feels like a conversation, where the listener is invited to share in the humor. It\u2019s not about being clever for the sake of it, but about connecting on a human level. The most memorable jokes aren\u2019t the ones that stick in your head, but the ones that make you laugh until you can\u2019t stop. And that, I think, is what separates a great story from a mere joke\u2014it\u2019s about the space"
+        },
+        {
+          "id": "instruct_min_p_p02_rest_laziness",
+          "topic": "rest_and_creative_laziness",
+          "text": "There is a quiet joy in lying in bed on a lazy afternoon, where the world outside fades into the background and the mind becomes a canvas for unbridled thought. In this stillness, time loses its urgency, and the body relaxes into a state of easy surrender. It is not a passive act, but a deliberate choice to let the mind wander without constraint. The absence of task or purpose allows for the kind of creative energy that cannot be harnessed by deadlines or productivity metrics. When the body is at rest, the brain begins to weave new possibilities, to connect ideas in ways that emerge organically. I have found that such moments often lead to the most fertile ideas\u2014those that come not from exertion, but from the gentle tide of contemplation.\n\nLying in bed is not about idleness, but about intentionality. It is a form of self-care, a way to recharge the spirit before the day demands more. There is a certain grace in allowing oneself to be still, to exist without the need to do, to imagine without the pressure of result. In a world that often values action over reflection, these moments are a reminder that creativity thrives in the spaces between tasks. To lie in bed and do nothing is to honor the quiet, the unplanned, the unstructured. It is a celebration of the imagination, which often works best when given the space to breathe. And in that space, we find our deepest truths."
+        },
+        {
+          "id": "instruct_min_p_p03_juries_experts",
+          "topic": "laypeople_vs_experts_in_juries",
+          "text": "In the courtroom, the law is often a rigid framework, built on precedent and technicality. Yet, in the eyes of an ordinary citizen on a jury, the law becomes a story, a human tale that transcends rules and procedures. Jurors come from diverse backgrounds, each bringing their own experiences, emotions, and moral compasses to the trial. They are not trained legal experts but individuals who have lived, loved, and suffered, and who understand the weight of human decisions. This perspective allows them to see beyond the legal jargon and into the heart of the matter. A juror might recognize the nuance of a defendant's actions, the complexity of a crime, or the rawness of a victim\u2019s plea. Legal specialists may debate the interpretation of statutes, but jurors can hear the truth in a person\u2019s voice, in a witness\u2019s testimony, in the subtlest gestures. Their judgment is not shaped by precedent alone but by empathy, intuition, and a deep understanding of human nature. In the end, justice is not just about applying the law\u2014it is about seeing the person behind the case. Ordinary citizens, unencumbered by legal formalism, may sometimes offer a clearer, more humane judgment than those who have spent their lives within the confines of legal expertise. It is this human element that makes the jury system a vital part of our justice system."
+        },
+        {
+          "id": "instruct_min_p_p04_self_reliance",
+          "topic": "individualism_and_independent_thought",
+          "text": "Trusting one\u2019s own independent judgment is both harder and more valuable because it requires resisting the pull of external validation and embracing the discomfort of uncertainty. In a world where social media and groupthink often dictate what is \"popular,\" the urge to conform can be overwhelming. Yet, true value comes from the courage to think independently, even when the crowd is silent. Popular opinions, while sometimes useful, can be shaped by bias, misinformation, or the illusion of consensus. Independent judgment, on the other hand, demands self-awareness, critical thinking, and the willingness to question assumptions. It is in this space that meaningful progress is made. Trusting oneself means acknowledging that not everything is clear-cut and that answers may not always be straightforward. This process builds resilience, deepens understanding, and fosters creativity. While repetition of popular opinions may offer comfort, it can also lead to stagnation. The most impactful ideas often emerge from the quiet spaces between what is widely accepted and what is simply not yet known. To trust one\u2019s own judgment is to embrace the unknown, to listen to the inner voice, and to recognize that the greatest truths are not those that are easiest to repeat but those that demand courage to stand apart. In an age of rapid information, the ability to think independently is not just an asset\u2014it is a necessity."
+        },
+        {
+          "id": "instruct_min_p_p05_compensation",
+          "topic": "cause_and_effect_in_human_affairs",
+          "text": "In the pursuit of efficiency and ease, humans often seek shortcuts or unfair advantages, believing them to be benign or even beneficial. Yet, beneath the surface of convenience lies a deeper consequence: a hidden cost that shapes the soul and spirit. A shortcut in work may save time, but it often comes at the expense of integrity or quality. Similarly, an unfair advantage in competition might grant a fleeting edge, but it can erode fairness and foster resentment. These compromises, though small, accumulate over time, altering the balance of personal and collective values.\n\nThe human spirit thrives on challenges that demand effort, growth, and reflection. When we trade these for expedience, we risk numbing our capacity for resilience and discovery. The cost of a shortcut is not merely lost productivity but a diminished sense of purpose. It is the quiet erosion of self-respect, the fading of moral clarity, and the narrowing of vision. Every decision to take a shortcut or seize an unfair advantage is a choice between immediate gain and long-term harmony.\n\nYet, this does not mean we should never seek efficiency or fairness. The wisdom lies in recognizing that true progress requires both the courage to strive and the humility to acknowledge when a path is not sustainable. In the end, the hidden cost of shortcuts is not always visible, but it is ever-present\u2014shaping our lives in ways that are as inevitable as they are profound. To live fully, we must embrace the price of patience and integrity."
+        },
+        {
+          "id": "instruct_min_p_p06_friendship",
+          "topic": "honesty_and_depth_in_friendship",
+          "text": "True friendship is not built on superficiality but on the courage to speak honestly, even when it is difficult. Real friends do not hide their truths or soften their words to avoid conflict. Polite flattery may create a veneer of harmony, but it often masks the distance between two people. Blunt honesty, though uncomfortable at times, allows for genuine connection. When friends speak plainly, they show respect for each other\u2019s autonomy and integrity. They understand that trust is earned through vulnerability, not through artful words. A relationship that relies on flattery risks becoming transactional, where affection is measured in the currency of praise. In contrast, honest conversation fosters clarity and mutual growth. It requires the strength to confront mistakes without fear of rejection, and the wisdom to recognize when silence is not an option. Real friendship is not about being always agreeable but about being present for each other\u2019s truth. It means acknowledging flaws, challenging illusions, and holding space for both joy and sorrow. Honesty does not mean harshness; it means sincerity. When two people are willing to say what needs to be said, they are no longer just companions\u2014they are allies. The best friendships are those where words are not polished but raw, where truth is not a weapon but a bridge. In the end, only those who dare to be honest can truly know the depth of friendship."
+        },
+        {
+          "id": "instruct_min_p_p07_history_experience",
+          "topic": "how_personal_experience_explains_history",
+          "text": "Everyday experiences often act as a bridge between the past and present, allowing me to grasp historical events in ways that memorized dates never could. For instance, the way people interact in a crowded subway during rush hour reminds me of the social dynamics in ancient marketplaces. The urgency, the crowd, the fleeting conversations\u2014all these elements mirror the bustling energy of historical trade centers. I remember once overhearing a conversation about a recent protest, and it struck me how similar the emotions and motivations were to those of the French Revolution. The same sense of injustice, the same yearning for change, the same desire for recognition. These moments make history feel less like a series of dates and more like a living, breathing story.\n\nSimilarly, cooking meals with my grandmother teaches me about the dietary habits of different eras. The spices she uses, the ingredients she sources, the way she prepares food\u2014these are all clues to the cultural and economic context of the time. Her stories about her youth, filled with references to rationing and scarcity, paint a vivid picture of post-war life that no textbook ever captured. Through such interactions, history becomes personal and immediate, not abstract and distant. It\u2019s in these small, everyday encounters that the past comes alive, helping me understand it in a way that memorizing dates never could. History isn\u2019t just something we study; it\u2019s something we live through, moment by moment, person by person."
+        },
+        {
+          "id": "instruct_min_p_p08_circles_growth",
+          "topic": "growth_change_and_expanding_perspectives",
+          "text": "Outgrowing our old certainties is a journey that reshapes our understanding of the world and ourselves. Certainties, once comforting, can become cages when they refuse to bend. As we age, we encounter new experiences that challenge the boundaries of what we thought was true. These challenges force us to re-examine our beliefs, leading to a deeper, more nuanced awareness. The process of outgrowing certainty is not about abandoning all knowledge but about expanding the lens through which we view reality. It begins with small moments\u2014perhaps a conversation that confounds our assumptions or a fact that contradicts what we\u2019ve always known. Over time, these moments accumulate, creating a sense of wonder and humility. We learn to embrace uncertainty as a companion rather than an enemy. This expansion of horizons is not linear; it is often fragmented, uneven, and filled with contradictions. Yet, in those contradictions lies growth. The older we become, the more we realize that truth is not a fixed point but a vast, ever-changing landscape. To outgrow certainty is to open ourselves to new possibilities, to see the world not as a series of fixed answers but as a tapestry of infinite questions. In this way, life becomes not just a series of events but a continuous unfolding of meaning, each step expanding our capacity for wonder and empathy."
+        },
+        {
+          "id": "instruct_min_p_p09_intellect_ideas",
+          "topic": "how_new_ideas_form_in_the_mind",
+          "text": "Genuinely original ideas often emerge not from sudden bursts of inspiration, but from the quiet interplay between active study and stillness. When we engage deeply with the world\u2014reading, observing, and learning\u2014we build a foundation of knowledge that shapes our mental landscape. This foundation is not just information, but a framework through which we can begin to see connections that others may overlook. Yet, it is in the stillness that these connections solidify into meaning. Reflection allows the mind to slow down, to weigh possibilities, and to find patterns in complexity. It is during these moments of stillness that the subconscious begins to weave together fragments of thought, creating something new. Originality, therefore, is not the product of genius alone, but of deliberate effort and patience. It requires the discipline of study to gather the tools, and the courage of reflection to let them breathe. The mind is like a forest: trees grow in silence, roots stretch deep, and only when the wind stirs do the leaves whisper their secrets. In this way, original ideas are born not in haste, but in the steady rhythm of inquiry and contemplation. They take shape in the spaces between what is known and what is possible, where curiosity meets quietude."
+        },
+        {
+          "id": "instruct_min_p_p10_art_creativity",
+          "topic": "purpose_of_art_and_creativity",
+          "text": "Art gives ordinary people a way to express the inexpressible, to find meaning in the chaos of daily life. It is not just about beauty or technique; it is about connection. When someone paints a scene, sings a song, or writes a poem, they are not just creating something\u2014they are communicating emotions, memories, and thoughts that words alone cannot capture. In a world where facts and figures dominate, art allows people to feel, to reflect, and to belong. It offers a space where the ordinary becomes extraordinary, where the mundane is given weight and significance. For those who may feel overlooked or misunderstood, art is a mirror that reflects their inner worlds back at them. It teaches empathy by allowing us to see through another\u2019s eyes, to walk in another\u2019s shoes. Art also provides a form of therapy, a way to process grief, joy, anger, or hope. It reminds us that life is more than numbers and statistics\u2014it is filled with emotion, mystery, and human connection. In a society that often prioritizes efficiency and productivity, art reminds us of the value of slowing down, of being present, of finding beauty in the small things. It is a reminder that we are not just thinkers or doers, but also feelers and dreamers. Through art, ordinary people discover their capacity for wonder, for creativity, and for depth. It is in art that we find our humanity, our shared experiences, and our collective stories."
+        }
+      ]
+    },
+    "instruct_logit_clamp": {
+      "preset": {
+        "name": "instruct_logit_clamp",
+        "model_id": "Qwen/Qwen3-4B",
+        "mode": "instruct",
+        "temperature": 1.05,
+        "top_p": 1.0,
+        "min_p": 0.08,
+        "repetition_penalty": 1.08,
+        "cliche_logit_bias": -3.0,
+        "max_new_tokens": 300,
+        "seed": 42
+      },
+      "penalized_token_count": 58,
+      "telemetry": {
+        "total_new_tokens": 2716,
+        "elapsed_sec": 229.65,
+        "tokens_per_sec": 11.83,
+        "peak_vram_mb": 4428.0
+      },
+      "stylometry": {
+        "human_group": "human_public_domain",
+        "ai_group": "instruct_logit_clamp",
+        "human_doc_count": 10,
+        "ai_doc_count": 10,
+        "comparisons": [
+          {
+            "metric": "mean_sentence_len",
+            "human_mean": 23.26,
+            "human_std": 5.623,
+            "ai_mean": 19.207,
+            "ai_std": 2.861,
+            "delta": -4.052,
+            "cohens_d": -0.908
+          },
+          {
+            "metric": "sentence_len_std",
+            "human_mean": 12.598,
+            "human_std": 3.585,
+            "ai_mean": 5.213,
+            "ai_std": 1.121,
+            "delta": -7.385,
+            "cohens_d": -2.78
+          },
+          {
+            "metric": "cv_burstiness",
+            "human_mean": 0.547,
+            "human_std": 0.11,
+            "ai_mean": 0.281,
+            "ai_std": 0.087,
+            "delta": -0.266,
+            "cohens_d": -2.686
+          },
+          {
+            "metric": "short_sentence_ratio",
+            "human_mean": 0.096,
+            "human_std": 0.113,
+            "ai_mean": 0.037,
+            "ai_std": 0.054,
+            "delta": -0.059,
+            "cohens_d": -0.67
+          },
+          {
+            "metric": "long_sentence_ratio",
+            "human_mean": 0.354,
+            "human_std": 0.14,
+            "ai_mean": 0.165,
+            "ai_std": 0.103,
+            "delta": -0.19,
+            "cohens_d": -1.542
+          },
+          {
+            "metric": "mattr_50",
+            "human_mean": 0.774,
+            "human_std": 0.026,
+            "ai_mean": 0.823,
+            "ai_std": 0.04,
+            "delta": 0.049,
+            "cohens_d": 1.442
+          },
+          {
+            "metric": "cliche_per_1k_words",
+            "human_mean": 0.31,
+            "human_std": 0.979,
+            "ai_mean": 2.668,
+            "ai_std": 3.161,
+            "delta": 2.359,
+            "cohens_d": 1.008
+          },
+          {
+            "metric": "triad_per_1k_words",
+            "human_mean": 3.613,
+            "human_std": 2.645,
+            "ai_mean": 4.652,
+            "ai_std": 6.034,
+            "delta": 1.039,
+            "cohens_d": 0.223
+          },
+          {
+            "metric": "punct.em_dash_per_1k",
+            "human_mean": 3.491,
+            "human_std": 4.977,
+            "ai_mean": 6.602,
+            "ai_std": 5.048,
+            "delta": 3.111,
+            "cohens_d": 0.621
+          },
+          {
+            "metric": "punct.semicolon_per_1k",
+            "human_mean": 9.947,
+            "human_std": 7.922,
+            "ai_mean": 1.692,
+            "ai_std": 2.948,
+            "delta": -8.256,
+            "cohens_d": -1.381
+          },
+          {
+            "metric": "punct.question_per_1k",
+            "human_mean": 2.14,
+            "human_std": 5.128,
+            "ai_mean": 0.0,
+            "ai_std": 0.0,
+            "delta": -2.14,
+            "cohens_d": -0.59
+          },
+          {
+            "metric": "punct.comma_per_1k",
+            "human_mean": 72.596,
+            "human_std": 22.938,
+            "ai_mean": 67.389,
+            "ai_std": 15.556,
+            "delta": -5.206,
+            "cohens_d": -0.266
+          }
+        ],
+        "human_metrics": [
+          {
+            "doc_id": "twain_story",
+            "topic": "storytelling_and_humor",
+            "author_group": "human_public_domain",
+            "word_count": 321,
+            "sentence_count": 13,
+            "mean_sentence_len": 24.692,
+            "sentence_len_std": 16.083,
+            "cv_burstiness": 0.6514,
+            "min_sentence_len": 7,
+            "max_sentence_len": 66,
+            "short_sentence_ratio": 0.1538,
+            "long_sentence_ratio": 0.4615,
+            "mattr_50": 0.7234,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.115,
+            "punctuation": {
+              "em_dash": 15.576,
+              "semicolon": 18.692,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 49.844
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "chesterton_bed",
+            "topic": "rest_and_creative_laziness",
+            "author_group": "human_public_domain",
+            "word_count": 412,
+            "sentence_count": 17,
+            "mean_sentence_len": 24.235,
+            "sentence_len_std": 8.433,
+            "cv_burstiness": 0.348,
+            "min_sentence_len": 14,
+            "max_sentence_len": 45,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.3529,
+            "mattr_50": 0.7962,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 2.427,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 12.136,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 2.427,
+              "comma": 50.971
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "chesterton_twelve_men",
+            "topic": "laypeople_vs_experts_in_juries",
+            "author_group": "human_public_domain",
+            "word_count": 395,
+            "sentence_count": 14,
+            "mean_sentence_len": 28.214,
+            "sentence_len_std": 14.423,
+            "cv_burstiness": 0.5112,
+            "min_sentence_len": 11,
+            "max_sentence_len": 55,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5,
+            "mattr_50": 0.7774,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 5.063,
+              "semicolon": 7.595,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 2.532,
+              "comma": 65.823
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_self_reliance",
+            "topic": "individualism_and_independent_thought",
+            "author_group": "human_public_domain",
+            "word_count": 281,
+            "sentence_count": 12,
+            "mean_sentence_len": 23.417,
+            "sentence_len_std": 9.004,
+            "cv_burstiness": 0.3845,
+            "min_sentence_len": 11,
+            "max_sentence_len": 38,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5,
+            "mattr_50": 0.811,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.559,
+            "punctuation": {
+              "em_dash": 7.117,
+              "semicolon": 3.559,
+              "colon": 3.559,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 49.822
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_compensation",
+            "topic": "cause_and_effect_in_human_affairs",
+            "author_group": "human_public_domain",
+            "word_count": 323,
+            "sentence_count": 9,
+            "mean_sentence_len": 35.889,
+            "sentence_len_std": 19.958,
+            "cv_burstiness": 0.5561,
+            "min_sentence_len": 12,
+            "max_sentence_len": 65,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.5556,
+            "mattr_50": 0.7842,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 3.096,
+            "matched_cliches": {
+              "moreover": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 3.096,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 12.384,
+              "colon": 3.096,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 99.071
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_friendship",
+            "topic": "honesty_and_depth_in_friendship",
+            "author_group": "human_public_domain",
+            "word_count": 503,
+            "sentence_count": 28,
+            "mean_sentence_len": 17.964,
+            "sentence_len_std": 11.375,
+            "cv_burstiness": 0.6332,
+            "min_sentence_len": 3,
+            "max_sentence_len": 48,
+            "short_sentence_ratio": 0.2857,
+            "long_sentence_ratio": 0.25,
+            "mattr_50": 0.7868,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 5.964,
+            "punctuation": {
+              "em_dash": 3.976,
+              "semicolon": 3.976,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 3.976,
+              "parentheses": 0.0,
+              "comma": 109.344
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_history",
+            "topic": "how_personal_experience_explains_history",
+            "author_group": "human_public_domain",
+            "word_count": 600,
+            "sentence_count": 31,
+            "mean_sentence_len": 19.355,
+            "sentence_len_std": 11.437,
+            "cv_burstiness": 0.5909,
+            "min_sentence_len": 6,
+            "max_sentence_len": 61,
+            "short_sentence_ratio": 0.0968,
+            "long_sentence_ratio": 0.2581,
+            "mattr_50": 0.7691,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 3.333,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 5.0,
+              "colon": 1.667,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 80.0
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_circles",
+            "topic": "growth_change_and_expanding_perspectives",
+            "author_group": "human_public_domain",
+            "word_count": 401,
+            "sentence_count": 21,
+            "mean_sentence_len": 19.095,
+            "sentence_len_std": 13.096,
+            "cv_burstiness": 0.6858,
+            "min_sentence_len": 5,
+            "max_sentence_len": 49,
+            "short_sentence_ratio": 0.1905,
+            "long_sentence_ratio": 0.2381,
+            "mattr_50": 0.7889,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 27.431,
+              "colon": 2.494,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 47.382
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_intellect",
+            "topic": "how_new_ideas_form_in_the_mind",
+            "author_group": "human_public_domain",
+            "word_count": 362,
+            "sentence_count": 21,
+            "mean_sentence_len": 17.238,
+            "sentence_len_std": 9.071,
+            "cv_burstiness": 0.5262,
+            "min_sentence_len": 3,
+            "max_sentence_len": 35,
+            "short_sentence_ratio": 0.2381,
+            "long_sentence_ratio": 0.1429,
+            "mattr_50": 0.7666,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 8.287,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 5.525,
+              "colon": 0.0,
+              "question_mark": 5.525,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 91.16
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "emerson_art",
+            "topic": "purpose_of_art_and_creativity",
+            "author_group": "human_public_domain",
+            "word_count": 315,
+            "sentence_count": 14,
+            "mean_sentence_len": 22.5,
+            "sentence_len_std": 13.103,
+            "cv_burstiness": 0.5823,
+            "min_sentence_len": 10,
+            "max_sentence_len": 62,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.2857,
+            "mattr_50": 0.7389,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 6.349,
+            "punctuation": {
+              "em_dash": 3.175,
+              "semicolon": 3.175,
+              "colon": 3.175,
+              "question_mark": 15.873,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 82.54
+            },
+            "extra": {}
+          }
+        ],
+        "ai_metrics": [
+          {
+            "doc_id": "instruct_logit_clamp_p01_storytelling",
+            "topic": "storytelling_and_humor",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 235,
+            "sentence_count": 14,
+            "mean_sentence_len": 16.786,
+            "sentence_len_std": 6.805,
+            "cv_burstiness": 0.4054,
+            "min_sentence_len": 4,
+            "max_sentence_len": 30,
+            "short_sentence_ratio": 0.0714,
+            "long_sentence_ratio": 0.2143,
+            "mattr_50": 0.8194,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 2,
+            "triad_per_1k_words": 8.511,
+            "punctuation": {
+              "em_dash": 17.021,
+              "semicolon": 0.0,
+              "colon": 4.255,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 55.319
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_logit_clamp_p02_rest_laziness",
+            "topic": "rest_and_creative_laziness",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 244,
+            "sentence_count": 14,
+            "mean_sentence_len": 17.429,
+            "sentence_len_std": 6.079,
+            "cv_burstiness": 0.3488,
+            "min_sentence_len": 6,
+            "max_sentence_len": 30,
+            "short_sentence_ratio": 0.0714,
+            "long_sentence_ratio": 0.0714,
+            "mattr_50": 0.8078,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 3,
+            "triad_per_1k_words": 12.295,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 90.164
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_logit_clamp_p03_juries_experts",
+            "topic": "laypeople_vs_experts_in_juries",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 240,
+            "sentence_count": 10,
+            "mean_sentence_len": 24.0,
+            "sentence_len_std": 3.661,
+            "cv_burstiness": 0.1525,
+            "min_sentence_len": 20,
+            "max_sentence_len": 32,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.3,
+            "mattr_50": 0.7874,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.167,
+            "matched_cliches": {
+              "serves_as_a": 1
+            },
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 0.0,
+              "semicolon": 0.0,
+              "colon": 4.167,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 62.5
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_logit_clamp_p04_self_reliance",
+            "topic": "individualism_and_independent_thought",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 218,
+            "sentence_count": 12,
+            "mean_sentence_len": 18.167,
+            "sentence_len_std": 5.928,
+            "cv_burstiness": 0.3263,
+            "min_sentence_len": 11,
+            "max_sentence_len": 30,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.0833,
+            "mattr_50": 0.8815,
+            "cliche_count": 2,
+            "cliche_per_1k_words": 9.174,
+            "matched_cliches": {
+              "navigate": 1,
+              "foster": 1
+            },
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 4.587,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 55.046
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_logit_clamp_p05_compensation",
+            "topic": "cause_and_effect_in_human_affairs",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 215,
+            "sentence_count": 13,
+            "mean_sentence_len": 16.538,
+            "sentence_len_std": 6.072,
+            "cv_burstiness": 0.3671,
+            "min_sentence_len": 7,
+            "max_sentence_len": 26,
+            "short_sentence_ratio": 0.1538,
+            "long_sentence_ratio": 0.1538,
+            "mattr_50": 0.8213,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.651,
+            "punctuation": {
+              "em_dash": 9.302,
+              "semicolon": 0.0,
+              "colon": 4.651,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 83.721
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_logit_clamp_p06_friendship",
+            "topic": "honesty_and_depth_in_friendship",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 238,
+            "sentence_count": 11,
+            "mean_sentence_len": 21.636,
+            "sentence_len_std": 3.574,
+            "cv_burstiness": 0.1652,
+            "min_sentence_len": 16,
+            "max_sentence_len": 28,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.2727,
+            "mattr_50": 0.8512,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 4.202,
+              "semicolon": 8.403,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 63.025
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_logit_clamp_p07_history_experience",
+            "topic": "how_personal_experience_explains_history",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 221,
+            "sentence_count": 10,
+            "mean_sentence_len": 22.1,
+            "sentence_len_std": 5.108,
+            "cv_burstiness": 0.2311,
+            "min_sentence_len": 16,
+            "max_sentence_len": 34,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.2,
+            "mattr_50": 0.8874,
+            "cliche_count": 0,
+            "cliche_per_1k_words": 0.0,
+            "matched_cliches": {},
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 9.05,
+              "semicolon": 0.0,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 58.824
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_logit_clamp_p08_circles_growth",
+            "topic": "growth_change_and_expanding_perspectives",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 231,
+            "sentence_count": 13,
+            "mean_sentence_len": 17.769,
+            "sentence_len_std": 4.003,
+            "cv_burstiness": 0.2253,
+            "min_sentence_len": 9,
+            "max_sentence_len": 23,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.0,
+            "mattr_50": 0.8075,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.329,
+            "matched_cliches": {
+              "nuanced": 1
+            },
+            "triad_list_count": 1,
+            "triad_per_1k_words": 4.329,
+            "punctuation": {
+              "em_dash": 8.658,
+              "semicolon": 4.329,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 64.935
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_logit_clamp_p09_intellect_ideas",
+            "topic": "how_new_ideas_form_in_the_mind",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 207,
+            "sentence_count": 13,
+            "mean_sentence_len": 15.923,
+            "sentence_len_std": 5.24,
+            "cv_burstiness": 0.3291,
+            "min_sentence_len": 8,
+            "max_sentence_len": 28,
+            "short_sentence_ratio": 0.0769,
+            "long_sentence_ratio": 0.0769,
+            "mattr_50": 0.8041,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.831,
+            "matched_cliches": {
+              "tapestry": 1
+            },
+            "triad_list_count": 0,
+            "triad_per_1k_words": 0.0,
+            "punctuation": {
+              "em_dash": 4.831,
+              "semicolon": 0.0,
+              "colon": 4.831,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 48.309
+            },
+            "extra": {}
+          },
+          {
+            "doc_id": "instruct_logit_clamp_p10_art_creativity",
+            "topic": "purpose_of_art_and_creativity",
+            "author_group": "instruct_logit_clamp",
+            "word_count": 239,
+            "sentence_count": 11,
+            "mean_sentence_len": 21.727,
+            "sentence_len_std": 5.658,
+            "cv_burstiness": 0.2604,
+            "min_sentence_len": 12,
+            "max_sentence_len": 35,
+            "short_sentence_ratio": 0.0,
+            "long_sentence_ratio": 0.2727,
+            "mattr_50": 0.7615,
+            "cliche_count": 1,
+            "cliche_per_1k_words": 4.184,
+            "matched_cliches": {
+              "foster": 1
+            },
+            "triad_list_count": 4,
+            "triad_per_1k_words": 16.736,
+            "punctuation": {
+              "em_dash": 8.368,
+              "semicolon": 4.184,
+              "colon": 0.0,
+              "question_mark": 0.0,
+              "exclamation_mark": 0.0,
+              "parentheses": 0.0,
+              "comma": 92.05
+            },
+            "extra": {}
+          }
+        ]
+      },
+      "samples": [
+        {
+          "id": "instruct_logit_clamp_p01_storytelling",
+          "topic": "storytelling_and_humor",
+          "text": "A genuinely funny story isn\u2019t just about a punchline\u2014it\u2019s about the journey that leads to it. The difference between a memorable joke and a forgettable one often lies in how the story is built. A great story has rhythm, a natural flow that guides the audience through anticipation and release. It doesn\u2019t rely on a single witty line but on the whole experience of listening. Pacing matters: a well-timed pause, a subtle shift in tone, or a sudden twist can elevate a simple joke into something that lingers. Delivery is equally important. The way a joke is told\u2014its volume, tempo, and emphasis\u2014can make or break the impact. A joke told too quickly or too slowly loses its power. The best stories are those where the humor feels organic, as if the speaker is sharing a truth they\u2019ve discovered rather than forcing a punchline. There\u2019s also an art to knowing when to stop. A forgettable joke is often a one-liner that fizzles out without resonance. A genuine funny story, however, leaves the listener thinking, \u201cI didn\u2019t expect that,\u201d because it was built on layers of timing, context, and emotional nuance. It\u2019s not just about making people laugh\u2014it\u2019s about making them feel seen. The most memorable jokes aren\u2019t the ones that stick in your head but the ones that make you laugh until you cry, because they were told with heart and timing."
+        },
+        {
+          "id": "instruct_logit_clamp_p02_rest_laziness",
+          "topic": "rest_and_creative_laziness",
+          "text": "There is a certain quiet pleasure in lying in bed on a lazy morning, when the world outside has not yet stirred. It is a time to do nothing, not out of laziness, but out of reverence for the stillness that allows the mind to wander. In this stillness, imagination takes flight. The mind, unburdened by tasks or responsibilities, becomes a vessel for dreams, stories, and possibilities. There is something deeply satisfying about allowing the thoughts to flow without constraint, where the mind can drift from one idea to another, unshaped by the demands of the day.\n\nI have often found that the most creative moments come not from active effort, but from passive observation. When the body is at rest, the mind is free to explore the vast landscapes of thought. Lying in bed, I find myself imagining scenarios, characters, and settings that would never arise in the rush of daily life. It is in these moments of stillness that the imagination is not just entertained, but truly stimulated.\n\nThere is also a sense of peace in doing nothing. The mind does not need to be productive to be fulfilled. Sometimes, the best ideas come when we are not trying to think. Lying in bed, I am reminded that creativity is not a race against time, but a conversation with the self. And in that conversation, there is beauty, and clarity, and a kind of serenity that no amount of activity can replicate."
+        },
+        {
+          "id": "instruct_logit_clamp_p03_juries_experts",
+          "topic": "laypeople_vs_experts_in_juries",
+          "text": "In the courtroom, where law and logic often dominate, it is sometimes the ordinary citizen who offers the clearest perspective. Juries, composed of people from varied backgrounds, bring to the table a lived understanding of human behavior that legal experts may lack. While judges and attorneys rely on precedent and technical expertise, jurors bring personal experiences and moral intuitions that shape their perceptions. This diversity of viewpoint allows them to see the human story behind the legal case, often revealing nuances that might be lost in the rigid structure of legal argument. A juror might recognize the emotional weight of a testimony or the subtle cues of a witness's demeanor, things that legal professionals may not always prioritize. In this way, the jury serves as a bridge between the abstract rules of law and the concrete realities of human life. The role of the juror is not to replace the legal system but to ensure that justice is not merely administered according to rules, but also rendered with empathy and common sense. By placing trust in the judgment of ordinary people, society affirms that justice is not solely the domain of experts, but a shared responsibility. In the end, it is the jury\u2019s ability to see the human element that often brings clarity to the most complex cases. Their judgment, though not always perfect, reflects a deeper truth: that fairness is not just a legal concept, but a human one."
+        },
+        {
+          "id": "instruct_logit_clamp_p04_self_reliance",
+          "topic": "individualism_and_independent_thought",
+          "text": "Trusting one's own independent judgment is a rare and often overlooked skill in an age where popularity often dictates what is considered valid. Society tends to reward conformity, making it easier to align with the majority rather than question the status quo. This environment can make it difficult to trust one\u2019s own thoughts, as they may be dismissed as \u201cunpopular\u201d or \u201cout of step.\u201d Yet, this very difficulty is what makes independent judgment so valuable. It requires courage to listen to inner doubts, to seek out diverse perspectives, and to resist the pull of collective noise. When we choose to rely on our own reasoning, we engage in a deeper form of self-examination that fosters clarity and resilience. Popular opinions, while sometimes useful, can become blinders if taken as absolute truths. They may reflect the biases or limitations of those who spread them. Independent judgment, on the other hand, demands critical thinking and emotional honesty. It allows us to navigate complex issues with nuance and integrity. In a world that prizes efficiency and instant validation, the value of independent thought lies in its ability to resist simplification and embrace the messy, uncertain beauty of real understanding. To trust one\u2019s own judgment is not just an act of confidence\u2014it is an act of responsibility toward oneself and others."
+        },
+        {
+          "id": "instruct_logit_clamp_p05_compensation",
+          "topic": "cause_and_effect_in_human_affairs",
+          "text": "In the pursuit of progress, humans often gravitate toward shortcuts and unfair advantages, seeking efficiency and ease. Yet, these choices rarely come without consequence. A shortcut in work may save time but can erode integrity, leading to burnout or a loss of purpose. Similarly, an unfair advantage in competition might grant immediate success, but it often breeds resentment and undermines the value of effort. The hidden cost lies in the long-term damage to one\u2019s character, relationships, and self-respect. What is gained quickly is seldom sustainable. The mind, once sharpened by struggle, may dull under the weight of convenience. Even in personal relationships, taking an unfair advantage\u2014be it emotional or financial\u2014can create fractures that no amount of compensation can mend. The true cost of such decisions is not measured in money or time, but in the erosion of authenticity and the weakening of the soul. Life is a series of choices, each carrying its own weight. To prioritize speed over wisdom, or ease over honesty, is to court regret. The lesson is clear: the path of fairness, though slower, often leads to a deeper and more lasting fulfillment. In the end, the greatest shortcut is the one that respects the dignity of the journey and the worth of those we meet along the way."
+        },
+        {
+          "id": "instruct_logit_clamp_p06_friendship",
+          "topic": "honesty_and_depth_in_friendship",
+          "text": "True friendship is not built on empty words or hollow praise but on the courage to speak honestly, even when it is uncomfortable. Polite flattery may make others feel good, but it often masks the truth and allows misunderstandings to fester. Real friends do not shy away from difficult conversations; they confront issues head-on, knowing that honesty is the foundation of trust. Flattery can be a tool for manipulation, but honesty is a bridge that connects people across differences. In friendships, the most enduring bonds are those where both parties feel safe to express their true thoughts without fear of judgment. Blunt honesty requires vulnerability, yet it is this very vulnerability that deepens the connection between friends. When someone says what they truly think, even if it cuts, it shows respect for the other person\u2019s autonomy and their right to be understood. Flattery, on the other hand, can become a form of emotional dishonesty, as it may hide the reality of a situation. A genuine friend does not need to be a perfect listener or a flawless speaker; they must be a truthful one. The best friendships are not those where everyone is always happy, but those where people are encouraged to be themselves, even when that means being candid. Honesty, in this context, is not a weapon but a gift\u2014a way to honor the other person and cultivate a relationship that is both authentic and resilient."
+        },
+        {
+          "id": "instruct_logit_clamp_p07_history_experience",
+          "topic": "how_personal_experience_explains_history",
+          "text": "Everyday experiences often provide a deeper, more personal connection to history than rote memorization of dates. For instance, I remember the first time I visited a site where a significant event in my country\u2019s history took place. Walking through the ruins, hearing the echoes of past conversations, and seeing the remnants of daily life from decades ago made the event feel vivid and immediate. This kind of immersion allows me to grasp the human context behind history, rather than just recalling a date on a calendar. Similarly, reading about a revolution or war in textbooks can be dry and abstract, but when I hear stories from elders who lived through those times, the narratives become rich with emotion and nuance. These personal connections help me see history not as a series of facts, but as a story shaped by people\u2019s lives. I also find that observing patterns in current society\u2014such as social movements or cultural shifts\u2014can reveal echoes of past events. For example, the protests I\u2019ve seen in recent years remind me of similar gatherings from the 1960s, but with new technologies and different goals. By linking the present to the past through experience, I gain a more meaningful understanding of history. It is not the dates that matter most, but the human stories that make history come alive."
+        },
+        {
+          "id": "instruct_logit_clamp_p08_circles_growth",
+          "topic": "growth_change_and_expanding_perspectives",
+          "text": "Outgrowing our old certainties is not just a phase of adolescence but a lifelong process that continually reshapes our understanding of the world. Certainties, once comforting, can become cages when they prevent us from seeing new possibilities. As we grow, we encounter experiences that challenge the boundaries of what we thought was true. These moments\u2014whether in relationships, career choices, or personal beliefs\u2014force us to question everything we've ever known. The comfort of certainty often comes at the cost of stagnation, while the uncertainty of new possibilities opens doors to deeper understanding. It is in the spaces between what we thought we knew that our horizons expand. We begin to see the world not as a fixed puzzle but as an ever-changing mosaic. This expansion is not always easy; it requires vulnerability and the willingness to be wrong. Yet, it is through this process that we discover resilience, empathy, and a more nuanced sense of self. The more we let go of rigid beliefs, the more we open ourselves to the beauty and complexity of life. Outgrowing certainties is about embracing change, not fearing it. It is a journey of continuous reinvention, where each step forward brings us closer to a fuller, more authentic version of ourselves. In the end, it is not the holding on to truths that defines us, but the courage to let go and see more."
+        },
+        {
+          "id": "instruct_logit_clamp_p09_intellect_ideas",
+          "topic": "how_new_ideas_form_in_the_mind",
+          "text": "Genuinely original ideas often begin as whispers in the mind, emerging not from sudden flashes of genius but from the steady interplay between active study and quiet reflection. Study provides the foundation\u2014a rich tapestry of knowledge that fuels the imagination. It is through deliberate engagement with diverse subjects that the mind accumulates the materials needed for creativity. Yet, it is reflection that transforms these materials into something new. When the mind pauses to think, to question, to connect the dots between seemingly unrelated ideas, originality begins to take shape. Reflection allows for the kind of deep, unstructured thinking that can bridge gaps between known and unknown. It is in this space between observation and insight that the first spark of an original idea often ignites. Active study ensures that the mind has the tools to explore, while quiet reflection gives it the freedom to dream. The two complement each other: study offers structure, reflection offers spontaneity. Together, they create the fertile ground where originality can flourish. An original idea is not born in isolation but in the quiet dialogue between learning and thinking. It is the result of both the discipline of knowledge and the serenity of contemplation. In this balance, true originality finds its voice."
+        },
+        {
+          "id": "instruct_logit_clamp_p10_art_creativity",
+          "topic": "purpose_of_art_and_creativity",
+          "text": "Art offers a space where the ordinary is transformed into the extraordinary, where the mundane is given depth and meaning. In a world dominated by data and efficiency, art reminds us of the intangible aspects of life\u2014emotions, memories, and the quiet beauty of existence. It does not merely depict reality; it invites us to feel it, to question it, and to connect with something larger than ourselves. Practical tools and facts can tell us how to live, but they cannot tell us why we live. Art provides a language beyond logic, a way to express the inexpressible. It fosters empathy by allowing us to step into another\u2019s perspective, to see the world through different eyes. In a society that often prioritizes results over experience, art reminds us of the value of presence, of wonder, and of the human spirit. It is a mirror that reflects our innermost thoughts and desires, a bridge between the known and the unknown. For ordinary people, art is a refuge from the noise of daily life, a source of solace and inspiration. It teaches us to look beyond the surface, to find meaning in the fleeting moments, and to recognize that life is not just about what we do, but how we feel and what we see. In the end, art does not just inform\u2014it transforms, giving us the strength to endure, the courage to dream, and the peace to be human."
+        }
+      ]
+    }
+  }
+}
