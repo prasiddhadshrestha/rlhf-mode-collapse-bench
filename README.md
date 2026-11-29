@@ -91,6 +91,6 @@ uv run stylebench inspect path/to/essay.txt
 | Module | Scope | Status |
 | :--- | :--- | :--- |
 | **Module 1** | Pure-Python stylometry engine (`burstiness`, `MATTR-50`, cliches, triads, punctuation, Cohen's $d$), CLI, privacy firewall, CI | **Complete** |
-| **Module 2** | `Qwen3-4B-Base` vs. `Qwen3-4B-Instruct` token log-probs, Perplexity, and zero-training decoding (`Temperature`, `Min-P`, `Logit Bias`) | Queued |
+| **Module 2** | `Qwen/Qwen3-4B-Base` vs. `Qwen/Qwen3-4B` (`enable_thinking=False`) Perplexity, Entropy, and zero-training decoding (`Temperature`, `Min-P`, `Logit Bias`) | **Code Ready (Run on Free T4 GPU)** |
 | **Module 3** | Memory Ladder shootout: Context Prompting vs. `ByteDance-Seed/In-Place-TTT` vs. `QLoRA` SFT + `DPO` (with KL leash, VRAM, `tok/s`, dollar cost) | Queued |
 | **Module 4** | Final v0.1.0 MIT release, full failure analysis, and JSON export for interactive next-token slider visualization | Queued |
