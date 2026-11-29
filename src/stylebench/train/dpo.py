@@ -146,8 +146,10 @@ def train_qlora_dpo(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Hardware native bf16 requires Ampere+ (CUDA compute capability >= 8.0); T4 is 7.5.
+    # On T4, run 4-bit NF4 weights with pure fp32 compute (bf16=False, fp16=False) to bypass
+    # PyTorch fp16 GradScaler and bfloat16 kernel incompatibilities completely (~7.5 GB VRAM).
     use_bf16 = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8
-    compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
+    compute_dtype = torch.bfloat16 if use_bf16 else torch.float32
 
     bnb_config = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -190,14 +192,13 @@ def train_qlora_dpo(
     )
     model = get_peft_model(model, lora_config)
 
-    # On non-bf16 GPUs (e.g. T4), guarantee zero residual bfloat16 tensors exist
-    # and keep all trainable LoRA weights in fp32 so PyTorch fp16 GradScaler works cleanly.
     if not use_bf16:
         for param in model.parameters():
-            if param.requires_grad:
+            if param.dtype == torch.bfloat16:
                 param.data = param.data.to(torch.float32)
-            elif param.dtype == torch.bfloat16:
-                param.data = param.data.to(torch.float16)
+        for buf in model.buffers():
+            if buf.dtype == torch.bfloat16:
+                buf.data = buf.data.to(torch.float32)
 
     train_dataset = Dataset.from_list(
         [{"prompt": p["prompt"], "chosen": p["chosen"], "rejected": p["rejected"]} for p in pairs]
@@ -211,7 +212,7 @@ def train_qlora_dpo(
         "per_device_train_batch_size": cfg.per_device_train_batch_size,
         "gradient_accumulation_steps": cfg.gradient_accumulation_steps,
         "bf16": use_bf16,
-        "fp16": not use_bf16,
+        "fp16": False,
         "gradient_checkpointing": True,
         "gradient_checkpointing_kwargs": {"use_reentrant": False},
         "logging_steps": 1,
