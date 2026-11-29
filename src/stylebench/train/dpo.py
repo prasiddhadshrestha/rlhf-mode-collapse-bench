@@ -138,7 +138,7 @@ def train_qlora_dpo(
     """Train a 4-bit QLoRA adapter with TRL DPOTrainer + KL leash (`beta`) + RPO anchor."""
     import torch
     from datasets import Dataset
-    from peft import LoraConfig, prepare_model_for_kbit_training
+    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
     from trl import DPOConfig, DPOTrainer
 
@@ -162,7 +162,7 @@ def train_qlora_dpo(
     model = AutoModelForCausalLM.from_pretrained(
         cfg.model_id,
         quantization_config=bnb_config,
-        dtype=compute_dtype,
+        torch_dtype=compute_dtype,
         device_map="auto",
     )
     model = prepare_model_for_kbit_training(
@@ -188,6 +188,16 @@ def train_qlora_dpo(
             "down_proj",
         ],
     )
+    model = get_peft_model(model, lora_config)
+
+    # On non-bf16 GPUs (e.g. T4), guarantee zero residual bfloat16 tensors exist
+    # and keep all trainable LoRA weights in fp32 so PyTorch fp16 GradScaler works cleanly.
+    if not use_bf16:
+        for param in model.parameters():
+            if param.requires_grad:
+                param.data = param.data.to(torch.float32)
+            elif param.dtype == torch.bfloat16:
+                param.data = param.data.to(torch.float16)
 
     train_dataset = Dataset.from_list(
         [{"prompt": p["prompt"], "chosen": p["chosen"], "rejected": p["rejected"]} for p in pairs]
@@ -223,7 +233,6 @@ def train_qlora_dpo(
         model=model,
         args=dpo_args,
         processing_class=tokenizer,
-        peft_config=lora_config,
         train_dataset=train_dataset,
     )
 
