@@ -117,7 +117,11 @@ class InPlaceTTTAdapter:
         if hasattr(self.model, "config"):
             self.model.config.use_cache = False
         if hasattr(self.model, "gradient_checkpointing_enable"):
-            self.model.gradient_checkpointing_enable()
+            self.model.gradient_checkpointing_enable(
+                gradient_checkpointing_kwargs={"use_reentrant": False}
+            )
+        if hasattr(self.model, "enable_input_require_grads"):
+            self.model.enable_input_require_grads()
         self.model.train()
         losses: list[float] = []
 
@@ -132,6 +136,8 @@ class InPlaceTTTAdapter:
                 optimizer.step()
                 losses.append(round(float(loss.detach().item()), 4))
         finally:
+            if hasattr(self.model, "disable_input_require_grads"):
+                self.model.disable_input_require_grads()
             if hasattr(self.model, "gradient_checkpointing_disable"):
                 self.model.gradient_checkpointing_disable()
             self.model.eval()

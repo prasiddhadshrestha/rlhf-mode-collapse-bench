@@ -199,6 +199,7 @@ def train_qlora_dpo(
         bf16=use_bf16,
         fp16=not use_bf16,
         gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
         logging_steps=1,
         save_strategy="no",
         report_to="none",

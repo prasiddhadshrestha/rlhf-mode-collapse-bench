@@ -224,10 +224,10 @@ def run_memory_ladder_shootout(
     # Phase A: Load Qwen3-4B in native bf16 for Baseline, Context Prompting, TTT, & On-Policy Gen
     model, tokenizer = _load_bf16_model(model_id)
     try:
-        tiers["instruct_baseline_bf16"] = _evaluate_tier(
+        tiers["instruct_baseline"] = _evaluate_tier(
             model,
             tokenizer,
-            tier_name="instruct_baseline_bf16",
+            tier_name="instruct_baseline",
             human_heldout=human_heldout,
         )
 
