@@ -97,5 +97,5 @@ To reproduce the live `Qwen3-4B` GPU benchmarks on Google Colab (`L4`/`T4`) or K
 | :--- | :--- | :--- |
 | **Module 1** | Pure-Python stylometry engine (`burstiness`, `MATTR-50`, cliches, triads, punctuation, Cohen's $d$), CLI, privacy firewall, CI | **Complete** |
 | **Module 2** | `Qwen/Qwen3-4B-Base` vs. `Qwen/Qwen3-4B` (`enable_thinking=False`) Perplexity, Entropy, and zero-training decoding (`Temperature`, `Min-P`, `Logit Bias`) | **Complete (Verified on NVIDIA L4)** |
-| **Module 3** | Memory Ladder shootout: Context Prompting vs. `ByteDance-Seed/In-Place-TTT` vs. `QLoRA` SFT + `DPO` (with KL leash, reasoning retention, VRAM, `tok/s`, dollar cost) | Queued |
+| **Module 3** | Memory Ladder shootout: Context Prompting vs. First-Principles `In-Place-TTT` (`mlp.down_proj`) vs. `QLoRA` + On-Policy `DPO` (IQ guard, VRAM, `tok/s`) | **Code Ready (Run on Colab Pro L4)** |
 | **Module 4** | Final `v0.1.0` public MIT release, full failure analysis, and interactive next-token slider widget telemetry for `prasiddha.dev` | Queued |
