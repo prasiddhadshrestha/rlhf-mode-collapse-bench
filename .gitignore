@@ -1,0 +1,38 @@
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Model weights, checkpoints & heavy ML outputs
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.gguf
+outputs/
+checkpoints/
+wandb/
+
+# STRICT FIREWALL: Private local writing & copyrighted external corpora
+# Never commit personal drafts or redistributed copyrighted author essays.
+data/private/
+data/external/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
