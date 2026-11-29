@@ -138,7 +138,7 @@ def train_qlora_dpo(
     """Train a 4-bit QLoRA adapter with TRL DPOTrainer + KL leash (`beta`) + RPO anchor."""
     import torch
     from datasets import Dataset
-    from peft import LoraConfig
+    from peft import LoraConfig, prepare_model_for_kbit_training
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
     from trl import DPOConfig, DPOTrainer
 
@@ -162,7 +162,13 @@ def train_qlora_dpo(
     model = AutoModelForCausalLM.from_pretrained(
         cfg.model_id,
         quantization_config=bnb_config,
+        dtype=compute_dtype,
         device_map="auto",
+    )
+    model = prepare_model_for_kbit_training(
+        model,
+        use_gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
     )
     model.config.use_cache = False
 
