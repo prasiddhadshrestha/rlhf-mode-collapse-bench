@@ -1,10 +1,9 @@
 # rlhf-mode-collapse-bench (`stylebench`)
 
-Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylometric mode collapse** in small language models (`Qwen/Qwen3-4B-Base` vs. `Qwen/Qwen3-4B`) across decoding physics, test-time fast weights (`In-Place-TTT`), and adapter/preference tuning (`QLoRA` + `DPO`).
+Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylometric mode collapse** in `Qwen/Qwen3-4B` across **decoding physics** (`Temperature`, `Min-P`, `Logit Bias`), **in-context prompting** (`KV Cache`), **test-time fast weights** (first-principles `In-Place-TTT` on `mlp.down_proj`), and **slow adapter weights** (`QLoRA` + On-Policy `DPO`).
 
 * **License:** MIT
-* **Current Milestone:** Modules 1 & 2 Complete (Pure-Python Stylometry Engine + Live `Qwen3-4B` GPU Entropy & Decoding Physics Benchmark)
-* **Next Milestone:** Module 3 (`QLoRA` SFT + `DPO` vs. `ByteDance-Seed/In-Place-TTT` Weight-Level Adaptation)
+* **Status:** Modules 1 to 4 Complete (`28/28` automated tests, `0` ruff warnings, Ubuntu Linux CI verified, reproducible Colab GPU telemetry archived in `reports/`)
 
 ---
 
@@ -12,31 +11,38 @@ Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylo
 
 ```mermaid
 flowchart LR
-    DATA["Paired Corpora (Pre-1928 Public Domain + Matched Prompts)"] --> PROBE["probe/ (Qwen3-4B-Base vs. Qwen3-4B, 4-bit NF4)"]
-    PROBE --> TOK["tokenizer.py (Abbrev & Quote-Safe Split)"]
-    TOK --> MET["metrics.py (Burstiness, O(N) MATTR-50, Cliches, Triads)"]
-    MET --> CMP["benchmark.py (Cohen's d & Telemetry Tables)"]
-    CMP --> REP["reports/ (Verified JSON & Markdown Artifacts)"]
+    DATA["Disjoint Public-Domain Corpora (10 Held-Out + 20 Train)"] --> PROBE["probe/ (Qwen3-4B Base vs. Instruct & Decoding Physics)"]
+    DATA --> TRAIN["train/ (Context KV, In-Place-TTT mlp.down_proj, QLoRA+DPO)"]
+    PROBE --> RULER["stylebench Ruler (Burstiness, O(N) MATTR-50, Cliches, Cohen's d)"]
+    TRAIN --> RULER
+    TRAIN --> IQ["reasoning_eval.py (Math & Logic Forgetting Guard)"]
+    RULER & IQ --> REP["reports/ (Verified JSON & Markdown Telemetry)"]
 ```
 
 ---
 
-## Verified Empirical Results: Module 2 (`Qwen3-4B` on NVIDIA L4, 4-bit NF4)
+## Executive Summary of Empirical Findings
 
-Full telemetry archived in [`reports/module2_qwen3_results.md`](reports/module2_qwen3_results.md) and [`reports/module2_qwen3_results.json`](reports/module2_qwen3_results.json).
+1. **Direct Proof of RLHF Mode Collapse (Module 2, NVIDIA L4):** Post-training alignment on `Qwen3-4B` stripped **33.2%** of next-token Shannon entropy (`2.9646 -> 1.9790 nats`), raised top-1 token confidence (`41.0% -> 55.7%`), and increased Perplexity on verbatim human essays by **76.3%** (`23.12 -> 40.76`).
+2. **Decoding Physics Hit a Hard Wall at `cv_burstiness ~= 0.28` (Module 2, NVIDIA L4):** Pre-RLHF `Qwen3-4B-Base` naturally matched human cadence (`0.541` vs. `0.547`, `0.00` cliches). RLHF cut burstiness in half (`0.284`), and neither high-temperature `Min-P` (`0.279`) nor `-3.0` Logit Bias across 58 cliche BPE tokens (`0.281`) recovered sentence-length variance.
+3. **Few-Shot Context Prompting Beat Small-N Weight Updates on the Memory Ladder (Module 3, NVIDIA T4):** At small adaptation scale (`2` style references / `20` DPO pairs), `context_prompting_kv` was the only tier that decisively broke the `0.28` ceiling (`0.273 -> 0.362`, `+32.6%`), cut RLHF cliches by **79.7%** (`3.84 -> 0.78 / 1k`), took `0s` adaptation, and kept `100%` (`8/8` non-truncated) reasoning accuracy.
+4. **Honest Failure Modes Caught in Weight-Level Tiers:** Naive 8-step `In-Place-TTT` without meta-pretrained initialization memorized the 510-token chunk (`loss 3.74 -> 0.0855`, held-out PPL `36.94 -> 63.36`), while small-N (`n=20`) `QLoRA + On-Policy DPO` saturated in 2 steps (`0.693 -> 0.000`). Both weight-update tiers lost 2 of 8 clean reasoning questions (`8/8 -> 6/8`), though `QLoRA + DPO` was the only weight intervention that raised next-token entropy (`1.9714 -> 2.0961`).
 
-### 1. Direct Proof of RLHF Entropy Collapse on Authentic Human Prose (`n=10`)
-Evaluating 10 verbatim pre-1928 public-domain essays (Mark Twain, G.K. Chesterton, Ralph Waldo Emerson; Wikisource revision IDs logged in `data/public/human_public_domain.jsonl`):
+---
+
+## Verified Benchmark Tables
+
+All raw JSON telemetry and generated essays are archived in [`reports/`](reports/). Every `Qwen/Qwen3-4B` run sets `enable_thinking=False` to disable hidden `<think>` chains and isolate essay prose.
+
+### Table 1: RLHF Probability & Entropy Autopsy on Public-Domain Human Prose (`n=10`, NVIDIA L4)
+Evaluated on 10 verbatim pre-1928 public-domain essays (Mark Twain, G.K. Chesterton, Ralph Waldo Emerson; Wikisource revision IDs logged in `data/public/human_public_domain.jsonl`).
 
 | Model | Mean Cross-Entropy | Mean Perplexity | Next-Token Entropy (nats) | Mean Top-1 Prob |
 | :--- | ---: | ---: | ---: | ---: |
 | `Qwen/Qwen3-4B-Base` (pre-RLHF) | 3.0702 | **23.12** | **2.9646** | 0.4104 |
 | `Qwen/Qwen3-4B` (post-RLHF) | 3.6693 | **40.76** (`+76.3%`) | **1.9790** (`-33.2%`) | 0.5570 (`+35.7%`) |
 
-Post-training alignment stripped **33.2%** of next-token Shannon entropy, pushed top-1 confidence from `41.0%` to `55.7%`, and increased surprise (Perplexity) on human literature by **76.3%**.
-
-### 2. Zero-Training Decoding Physics Shootout (`n=10` Matched Topics per Preset)
-Every `Qwen/Qwen3-4B` run uses `enable_thinking=False` to disable hidden `<think>` reasoning blocks and isolate pure essay prose.
+### Table 2: Zero-Training Decoding Physics Shootout (`n=10` Matched Topics, NVIDIA L4, 4-bit NF4)
 
 | Group / Preset | `cv_burstiness` | `cliche / 1k` | `triad / 1k` | `mattr_50` | `tok/s` | Peak VRAM (MB) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -46,11 +52,29 @@ Every `Qwen/Qwen3-4B` run uses `enable_thinking=False` to disable hidden `<think
 | `instruct_min_p` (`T=1.1, min_p=0.08`) | **0.279** | 2.58 | 7.80 | 0.812 | 11.8 | 4,429 |
 | `instruct_logit_clamp` (`-3.0` on 58 tokens) | **0.281** | 2.67 | 4.65 | 0.823 | 11.8 | 4,428 |
 
-### Key Empirical Findings (Including What Failed)
-1. **Pre-RLHF Base Matches Human Cadence:** `Qwen3-4B-Base` naturally produced `0.541` sentence-length burstiness (nearly identical to `0.547` in Twain/Chesterton/Emerson) with `0.00` RLHF cliches.
-2. **Decoding Physics Hit a Hard Wall at `cv_burstiness ~= 0.28` (Negative Result):** RLHF cut burstiness in half (`0.541` -> `0.284`, `-47.5%`). Neither high-temperature `Min-P` (`0.279`) nor subtracting `-3.0` logit bias across 58 cliche BPE tokens (`0.281`) recovered natural sentence-length variance. Inspecting raw completions confirmed both `instruct_default` and `instruct_logit_clamp` still opened with identical RLHF antithesis templates (*"isn't just about X ... it's about Y"*).
-3. **`MATTR-50` "Thesaurus Spraying" Replicated on Live Weights:** Contrary to naive intuition that AI has lower vocabulary variety, local 50-word diversity rose monotonically under RLHF and sampling pressure (`0.774` Human -> `0.785` Base -> `0.794` Default -> `0.812` Min-P -> `0.823` Logit Clamp). Human essayists deliberately repeat concrete anchor nouns for rhythm; RLHF prose cycles abstract synonyms to avoid repetition.
-4. **Scientific Implication for Module 3:** Because inference-time decoding levers only perturb token selection at the final `W_U` / Softmax layer while RLHF rhythm collapse is encoded deeper in the weights, breaking past the `0.28` burstiness ceiling requires weight-level interventions (`QLoRA + DPO` or `In-Place-TTT`).
+*Notable discovery ("Thesaurus Spraying"):* Contrary to naive intuition, local 50-word vocabulary variety (`mattr_50`) rose monotonically under RLHF and sampling pressure (`0.774 -> 0.823`). Human essayists repeat concrete anchor nouns for rhythmic clarity, whereas RLHF prose cycles abstract synonyms to avoid local repetition.
+
+### Table 3: Memory Ladder Shootout on Held-Out Prompts (`n=10`, NVIDIA T4 High-RAM)
+All 20 `train_human_disjoint.jsonl` training passages come from strictly disjoint pre-1928 works (verified by `tests/test_train.py`).
+
+| Tier | `cv_burstiness` | `cliche/1k` | `mattr_50` | Held-Out PPL | Entropy | IQ (Clean /8, Raw /10) | Adapt (s) | `tok/s` | Peak VRAM (MB) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `human_public_domain` (ref) | **0.547** | 0.31 | 0.774 | n/a | n/a | n/a | n/a | n/a | n/a |
+| `instruct_baseline` | 0.273 | 3.84 | 0.797 | 36.94 | 1.9714 | **8/8** (`8/10`) | 0.0 | 14.2 | 9,693 |
+| **`context_prompting_kv`** | **0.362** | **0.78** | **0.691** | 36.94 | 1.9714 | **8/8** (`8/10`) | **0.0** | 12.9 | 9,693 |
+| `in_place_ttt_fast_weights` | 0.255 | 2.00 | 0.809 | 63.36 | 1.6016 | 6/8 (`6/10`) | 48.3 | 14.0 | 10,034 |
+| `qlora_dpo_slow_weights` | 0.292 | 3.95 | 0.796 | 38.31 | **2.0961** | 6/8 (`6/10`) | 396.5 | 6.9 | 5,393 |
+
+---
+
+## What Failed, Why, & Honest Limitations
+
+1. **Why Decoding Physics Failed (`0.28` Hard Ceiling):** Sampling parameters (`Temperature`, `Min-P`, `Logit Bias`) only perturb token selection at the final `W_U` / Softmax layer. Inspecting live completions confirmed `instruct_default` and `instruct_logit_clamp` still opened with identical RLHF antithesis clauses (*"isn't just about X ... it's about Y"*), showing flat sentence cadence is encoded deeper in the transformer weights.
+2. **Why First-Principles `In-Place-TTT` Overfit (`PPL 36.94 -> 63.36`):** Taking 8 AdamW steps (`lr=1.5e-4`) across 7 sparse `mlp.down_proj` layers (`174.3M` fast params) drove inner NTP loss from `3.7443` down to `0.0855` on a 510-token chunk. Without ByteDance's meta-pretrained TTT initialization, raw inner-loop SGD memorizes the reference text rather than abstracting style, collapsing entropy (`1.97 -> 1.60`) and degrading reasoning (`8/8 -> 6/8`).
+3. **Why Small-N `QLoRA + On-Policy DPO` Saturated (`loss 0.693 -> 0.000` by Step 2):** With `n=20` strongly contrasted pairs (`1840s Emerson` vs. `Qwen3-4B` chatbot prose) and no general-reasoning replay mix, the DPO margin saturated immediately, degrading reasoning (`d/dx(x^3)` at `x=2` flipped `12 -> 8`; die probability flipped `2 -> 3`). Scaling to `n >= 200` modern pairs mixed 70/30 with general reasoning replay is the clean next experiment.
+4. **Evaluation Hygiene & Statistical Scope:**
+   * **Truncation Artifact Caught:** Two reasoning questions (`r02_rate`, `r08_word`) failed across *all* 4 tiers because `Qwen3-4B` emitted multi-line LaTeX steps that hit our `max_new_tokens=24` cap mid-equation. Both raw (`/10`) and clean non-truncated (`/8`) scores are reported transparently above.
+   * **Sample Size & Historical Prose:** `n=10` held-out prompts (1 seed) and pre-1928 essays provide clear directional signal (large Cohen's $d$) but not publication-grade multi-seed confidence intervals.
 
 ---
 
@@ -58,11 +82,11 @@ Every `Qwen/Qwen3-4B` run uses `enable_thinking=False` to disable hidden `<think
 
 | Decision | Chosen Design | Naive Alternative Rejected | Why |
 | :--- | :--- | :--- | :--- |
-| **Lexical Richness** | Sliding-window `MATTR-50` in $O(N)$ via `Counter` | Naive `unique / total` TTR | Naive TTR artificially drops as essay length grows; `MATTR-50` stays length-invariant across 200-word and 2,000-word texts. |
-| **Sentence Splitting** | Sentinel-protected regex with fixed-width lookbehinds | `text.split(".")` | Naive splitting shatters `Dr.`, `U.S.`, and `3.14` into fake fragments and eats closing quotes. |
-| **BPE Logit Bias Guard** | Penalize all 4 case/leading-space variants with `min_alpha_chars >= 4` | Penalizing raw first subword token IDs | Prevents penalizing common short prefixes (e.g., `"in"` inside `"intricate"`) that would corrupt normal grammar. |
-| **Dependency Split** | Zero runtime deps in core; `[ml]` extra for PyTorch/HF/bitsandbytes | Bundling PyTorch in base install | Local CPU unit tests (`24/24`) install and run in ~1 second; cloud GPU runners install `[ml]` cleanly. |
-| **Copyright & Privacy Firewall** | Pre-1928 US public-domain prose committed; `data/private/` & `data/external/` gitignored + tested | Committing copyrighted essays or personal drafts | Keeps the MIT repo legally clean while enabling local offline voice testing via `tests/test_firewall.py`. |
+| **Lexical Richness** | Sliding-window `MATTR-50` in $O(N)$ via `Counter` | Naive `unique / total` TTR | Naive TTR artificially drops as essay length grows; `MATTR-50` is length-invariant in linear time. |
+| **Sentence Splitting** | Sentinel-protected regex with fixed-width lookbehinds | `text.split(".")` | Prevents shattering `Dr.`, `U.S.`, and `3.14` into fake fragments or deleting closing quotes. |
+| **BPE Logit Bias Guard** | Penalize all 4 case/leading-space forms with `min_alpha_chars >= 4` | Penalizing raw first subword token IDs | Protects short subword prefixes (e.g., `"in"` inside `"intricate"`) from corrupting normal grammar. |
+| **Hardware Portability (`T4` vs. `L4`/`A100`)** | Gate native `bf16` on CUDA Compute Capability `>= 8.0`; use 4-bit NF4 + pure `fp32` compute + `paged_adamw_8bit` on `T4` (`7.5`) | Calling `torch.cuda.is_bf16_supported()` or `fp16=True` GradScaler | `is_bf16_supported()` returns `True` via software emulation on `T4`, crashing `trl` Ampere GEMM kernels; pure `fp32` on 4-bit NF4 bypasses `GradScaler` completely at `~4.4 GB` training VRAM. |
+| **Copyright & Privacy Firewall** | Pre-1928 public-domain prose committed; `data/private/` & `data/external/` gitignored + tested | Committing copyrighted essays or personal drafts | Keeps the MIT repo legally clean while enabling local offline voice benchmarking (`tests/test_firewall.py`). |
 
 ---
 
@@ -74,11 +98,11 @@ Requires Python `3.12+` and [`uv`](https://docs.astral.sh/uv/).
 # 1. Install dev environment (pure Python, ~1 second)
 uv sync --dev
 
-# 2. Run linter and full CPU test suite (24 tests, including privacy firewall & entropy math)
+# 2. Run linter and full CPU test suite (28 tests: tokenizer, metrics, entropy math, zero-leakage, firewall)
 uv run ruff check .
 uv run pytest -v
 
-# 3. Reproduce the Module 1 stylometry comparison table
+# 3. Reproduce the Module 1 stylometry baseline comparison table
 uv run stylebench compare \
   --human data/public/human_public_domain.jsonl \
   --ai data/public/ai_rlhf_baseline.jsonl
@@ -87,15 +111,6 @@ uv run stylebench compare \
 uv run stylebench inspect path/to/essay.txt
 ```
 
-To reproduce the live `Qwen3-4B` GPU benchmarks on Google Colab (`L4`/`T4`) or Kaggle (`T4 x2`), open [`notebooks/module2_qwen3_probe.ipynb`](notebooks/module2_qwen3_probe.ipynb).
-
----
-
-## Benchmark Roadmap
-
-| Module | Scope | Status |
-| :--- | :--- | :--- |
-| **Module 1** | Pure-Python stylometry engine (`burstiness`, `MATTR-50`, cliches, triads, punctuation, Cohen's $d$), CLI, privacy firewall, CI | **Complete** |
-| **Module 2** | `Qwen/Qwen3-4B-Base` vs. `Qwen/Qwen3-4B` (`enable_thinking=False`) Perplexity, Entropy, and zero-training decoding (`Temperature`, `Min-P`, `Logit Bias`) | **Complete (Verified on NVIDIA L4)** |
-| **Module 3** | Memory Ladder shootout: Context Prompting vs. First-Principles `In-Place-TTT` (`mlp.down_proj`) vs. `QLoRA` + On-Policy `DPO` (IQ guard, VRAM, `tok/s`) | **Code Ready (Run on Colab Pro L4)** |
-| **Module 4** | Final `v0.1.0` public MIT release, full failure analysis, and interactive next-token slider widget telemetry for `prasiddha.dev` | Queued |
+To reproduce the live GPU experiments on Google Colab (`T4` / `L4` / `A100`) or Kaggle (`T4 x2`):
+* **Module 2 (Base vs. Instruct Entropy & Decoding Physics):** [`notebooks/module2_qwen3_probe.ipynb`](notebooks/module2_qwen3_probe.ipynb)
+* **Module 3 (Memory Ladder: Context KV vs. In-Place-TTT vs. QLoRA+DPO):** [`notebooks/module3_memory_ladder.ipynb`](notebooks/module3_memory_ladder.ipynb)
