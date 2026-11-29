@@ -22,7 +22,7 @@ from stylebench.schemas import DocumentRecord
 
 WIDGET_PREFIX = (
     "When a writer spends twenty minutes polishing an opening paragraph, "
-    "the real temptation is to sound impressive rather than honest. "
+    "the real temptation is to sound impressive rather than honest."
 )
 
 
@@ -143,7 +143,8 @@ def run_decoding_preset(
     total_new_tokens = 0
     start_time = time.perf_counter()
 
-    for spec in prompts:
+    for idx, spec in enumerate(prompts, start=1):
+        print(f"[{preset.name}] ({idx}/{len(prompts)}) {spec.id}...", flush=True)
         prompt_text = _format_input_prompt(tokenizer, preset, spec)
         encoded = tokenizer(prompt_text, return_tensors="pt").to(device)
         prompt_len = encoded["input_ids"].shape[1]
