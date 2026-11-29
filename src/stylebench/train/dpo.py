@@ -186,25 +186,31 @@ def train_qlora_dpo(
         [{"prompt": p["prompt"], "chosen": p["chosen"], "rejected": p["rejected"]} for p in pairs]
     )
 
-    dpo_args = DPOConfig(
-        output_dir=str(output_dir),
-        beta=cfg.beta,
-        rpo_alpha=cfg.rpo_alpha,
-        learning_rate=cfg.learning_rate,
-        num_train_epochs=cfg.num_train_epochs,
-        per_device_train_batch_size=cfg.per_device_train_batch_size,
-        gradient_accumulation_steps=cfg.gradient_accumulation_steps,
-        max_length=cfg.max_length if use_bf16 else min(cfg.max_length, 640),
-        max_prompt_length=cfg.max_prompt_length,
-        bf16=use_bf16,
-        fp16=not use_bf16,
-        gradient_checkpointing=True,
-        gradient_checkpointing_kwargs={"use_reentrant": False},
-        logging_steps=1,
-        save_strategy="no",
-        report_to="none",
-        seed=cfg.seed,
-    )
+    dpo_kwargs: dict[str, Any] = {
+        "output_dir": str(output_dir),
+        "beta": cfg.beta,
+        "learning_rate": cfg.learning_rate,
+        "num_train_epochs": cfg.num_train_epochs,
+        "per_device_train_batch_size": cfg.per_device_train_batch_size,
+        "gradient_accumulation_steps": cfg.gradient_accumulation_steps,
+        "bf16": use_bf16,
+        "fp16": not use_bf16,
+        "gradient_checkpointing": True,
+        "gradient_checkpointing_kwargs": {"use_reentrant": False},
+        "logging_steps": 1,
+        "save_strategy": "no",
+        "report_to": "none",
+        "seed": cfg.seed,
+    }
+    valid_fields = getattr(DPOConfig, "__dataclass_fields__", {})
+    if "max_length" in valid_fields:
+        dpo_kwargs["max_length"] = cfg.max_length if use_bf16 else min(cfg.max_length, 640)
+    if "max_prompt_length" in valid_fields:
+        dpo_kwargs["max_prompt_length"] = cfg.max_prompt_length
+    if "rpo_alpha" in valid_fields:
+        dpo_kwargs["rpo_alpha"] = cfg.rpo_alpha
+
+    dpo_args = DPOConfig(**dpo_kwargs)
 
     trainer = DPOTrainer(
         model=model,

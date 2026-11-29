@@ -256,14 +256,28 @@ def run_memory_ladder_shootout(
         finally:
             ttt_adapter.restore()
 
-        # Build On-Policy DPO rejected completions from clean restored Qwen3-4B
-        dpo_pairs = build_on_policy_dpo_pairs(model, tokenizer, train_records)
+        # Reuse cached On-Policy DPO pairs if already generated on disk, else generate live.
         pairs_path = out_dir / "module3_dpo_pairs.jsonl"
-        with pairs_path.open("w", encoding="utf-8", newline="\n") as handle:
-            for pair in dpo_pairs:
-                handle.write(json.dumps(pair, ensure_ascii=True) + "\n")
+        if pairs_path.exists():
+            print(f"[on_policy_dpo_gen] Reusing cached pairs from {pairs_path}", flush=True)
+            dpo_pairs = [
+                json.loads(line)
+                for line in pairs_path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
+        else:
+            dpo_pairs = build_on_policy_dpo_pairs(model, tokenizer, train_records)
+            with pairs_path.open("w", encoding="utf-8", newline="\n") as handle:
+                for pair in dpo_pairs:
+                    handle.write(json.dumps(pair, ensure_ascii=True) + "\n")
     finally:
         _release_gpu(model)
+
+    # Checkpoint Phase A tiers to disk before starting Phase B QLoRA+DPO training.
+    (out_dir / "module3_phase_a_checkpoint.json").write_text(
+        json.dumps(tiers, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
     # Phase B: Train 4-bit QLoRA + On-Policy DPO and evaluate on the exact same 10 held-out prompts
     dpo_model, dpo_tok, dpo_stats = train_qlora_dpo(
