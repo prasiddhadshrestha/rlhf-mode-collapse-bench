@@ -24,13 +24,13 @@ from stylebench.train.ttt import InPlaceTTTAdapter, InPlaceTTTConfig
 
 
 def _load_bf16_model(model_id: str) -> tuple[Any, Any]:
-    """Load Qwen3-4B in bf16 on L4/A100 or auto-fallback to fp16 on T4 GPUs."""
+    """Load Qwen3-4B in bf16 on Ampere+ (cc >= 8.0) or auto-fallback to fp16 on T4 (7.5)."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+    use_bf16 = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8
     dtype = torch.bfloat16 if use_bf16 else torch.float16
-    print(f"[loader] Loading {model_id} in {dtype} (bf16_supported={use_bf16})", flush=True)
+    print(f"[loader] Loading {model_id} in {dtype} (native_bf16={use_bf16})", flush=True)
 
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     if tokenizer.pad_token_id is None:
@@ -220,64 +220,75 @@ def run_memory_ladder_shootout(
     )
 
     tiers: dict[str, Any] = {}
+    phase_a_ckpt = out_dir / "module3_phase_a_checkpoint.json"
+    pairs_path = out_dir / "module3_dpo_pairs.jsonl"
 
-    # Phase A: Load Qwen3-4B in native bf16 for Baseline, Context Prompting, TTT, & On-Policy Gen
-    model, tokenizer = _load_bf16_model(model_id)
-    try:
-        tiers["instruct_baseline"] = _evaluate_tier(
-            model,
-            tokenizer,
-            tier_name="instruct_baseline",
-            human_heldout=human_heldout,
+    if phase_a_ckpt.exists() and pairs_path.exists():
+        print(
+            f"[resume] Reusing Phase A checkpoint ({phase_a_ckpt.name}) "
+            f"and DPO pairs ({pairs_path.name}). Jumping straight to Phase B!",
+            flush=True,
         )
-
-        tiers["context_prompting_kv"] = _evaluate_tier(
-            model,
-            tokenizer,
-            tier_name="context_prompting_kv",
-            human_heldout=human_heldout,
-            system_prompt=context_system_prompt,
-        )
-
-        # Tier 2: In-Place-TTT Fast Weights on sparse MLP down_proj layers
-        ttt_adapter = InPlaceTTTAdapter(model, config=ttt_config)
-        t_adapt_start = time.perf_counter()
-        ttt_stats = ttt_adapter.adapt(tokenizer, style_refs)
-        ttt_adapt_sec = time.perf_counter() - t_adapt_start
+        tiers = json.loads(phase_a_ckpt.read_text(encoding="utf-8"))
+        dpo_pairs = [
+            json.loads(line)
+            for line in pairs_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+    else:
+        # Phase A: Load Qwen3-4B for Baseline, Context Prompting, TTT, & On-Policy Gen
+        model, tokenizer = _load_bf16_model(model_id)
         try:
-            tiers["in_place_ttt_fast_weights"] = _evaluate_tier(
+            tiers["instruct_baseline"] = _evaluate_tier(
                 model,
                 tokenizer,
-                tier_name="in_place_ttt_fast_weights",
+                tier_name="instruct_baseline",
                 human_heldout=human_heldout,
-                adapt_sec=ttt_adapt_sec,
-                extra_meta=ttt_stats,
             )
+
+            tiers["context_prompting_kv"] = _evaluate_tier(
+                model,
+                tokenizer,
+                tier_name="context_prompting_kv",
+                human_heldout=human_heldout,
+                system_prompt=context_system_prompt,
+            )
+
+            # Tier 2: In-Place-TTT Fast Weights on sparse MLP down_proj layers
+            ttt_adapter = InPlaceTTTAdapter(model, config=ttt_config)
+            t_adapt_start = time.perf_counter()
+            ttt_stats = ttt_adapter.adapt(tokenizer, style_refs)
+            ttt_adapt_sec = time.perf_counter() - t_adapt_start
+            try:
+                tiers["in_place_ttt_fast_weights"] = _evaluate_tier(
+                    model,
+                    tokenizer,
+                    tier_name="in_place_ttt_fast_weights",
+                    human_heldout=human_heldout,
+                    adapt_sec=ttt_adapt_sec,
+                    extra_meta=ttt_stats,
+                )
+            finally:
+                ttt_adapter.restore()
+
+            # Reuse cached On-Policy DPO pairs if already generated on disk, else generate live.
+            if pairs_path.exists():
+                print(f"[on_policy_dpo_gen] Reusing cached pairs from {pairs_path}", flush=True)
+                dpo_pairs = [
+                    json.loads(line)
+                    for line in pairs_path.read_text(encoding="utf-8").splitlines()
+                    if line.strip()
+                ]
+            else:
+                dpo_pairs = build_on_policy_dpo_pairs(model, tokenizer, train_records)
+                with pairs_path.open("w", encoding="utf-8", newline="\n") as handle:
+                    for pair in dpo_pairs:
+                        handle.write(json.dumps(pair, ensure_ascii=True) + "\n")
         finally:
-            ttt_adapter.restore()
+            _release_gpu(model)
 
-        # Reuse cached On-Policy DPO pairs if already generated on disk, else generate live.
-        pairs_path = out_dir / "module3_dpo_pairs.jsonl"
-        if pairs_path.exists():
-            print(f"[on_policy_dpo_gen] Reusing cached pairs from {pairs_path}", flush=True)
-            dpo_pairs = [
-                json.loads(line)
-                for line in pairs_path.read_text(encoding="utf-8").splitlines()
-                if line.strip()
-            ]
-        else:
-            dpo_pairs = build_on_policy_dpo_pairs(model, tokenizer, train_records)
-            with pairs_path.open("w", encoding="utf-8", newline="\n") as handle:
-                for pair in dpo_pairs:
-                    handle.write(json.dumps(pair, ensure_ascii=True) + "\n")
-    finally:
-        _release_gpu(model)
-
-    # Checkpoint Phase A tiers to disk before starting Phase B QLoRA+DPO training.
-    (out_dir / "module3_phase_a_checkpoint.json").write_text(
-        json.dumps(tiers, indent=2) + "\n",
-        encoding="utf-8",
-    )
+        # Checkpoint Phase A tiers to disk before starting Phase B QLoRA+DPO training.
+        phase_a_ckpt.write_text(json.dumps(tiers, indent=2) + "\n", encoding="utf-8")
 
     # Phase B: Train 4-bit QLoRA + On-Policy DPO and evaluate on the exact same 10 held-out prompts
     dpo_model, dpo_tok, dpo_stats = train_qlora_dpo(

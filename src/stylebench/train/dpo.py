@@ -145,7 +145,8 @@ def train_qlora_dpo(
     cfg = hparams or DPOHyperParams()
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+    # Hardware native bf16 requires Ampere+ (CUDA compute capability >= 8.0); T4 is 7.5.
+    use_bf16 = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8
     compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
 
     bnb_config = BitsAndBytesConfig(

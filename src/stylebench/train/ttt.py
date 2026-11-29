@@ -81,7 +81,7 @@ class InPlaceTTTAdapter:
 
         self.snapshot_weights()
         device = next(self.model.parameters()).device
-        use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+        use_bf16 = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8
         amp_dtype = torch.bfloat16 if use_bf16 else torch.float16
 
         # Freeze entire model except target MLP down_proj matrices.
