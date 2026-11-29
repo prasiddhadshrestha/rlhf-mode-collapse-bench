@@ -24,9 +24,13 @@ from stylebench.train.ttt import InPlaceTTTAdapter, InPlaceTTTConfig
 
 
 def _load_bf16_model(model_id: str) -> tuple[Any, Any]:
-    """Load Qwen3-4B in native bfloat16 (~8 GB VRAM, fits cleanly on 24 GB L4 GPU)."""
+    """Load Qwen3-4B in bf16 on L4/A100 or auto-fallback to fp16 on T4 GPUs."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+    dtype = torch.bfloat16 if use_bf16 else torch.float16
+    print(f"[loader] Loading {model_id} in {dtype} (bf16_supported={use_bf16})", flush=True)
 
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     if tokenizer.pad_token_id is None:
@@ -34,7 +38,7 @@ def _load_bf16_model(model_id: str) -> tuple[Any, Any]:
 
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
-        torch_dtype=torch.bfloat16,
+        torch_dtype=dtype,
         device_map="auto",
     )
     model.eval()

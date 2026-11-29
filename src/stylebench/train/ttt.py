@@ -81,23 +81,34 @@ class InPlaceTTTAdapter:
 
         self.snapshot_weights()
         device = next(self.model.parameters()).device
+        use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+        amp_dtype = torch.bfloat16 if use_bf16 else torch.float16
 
         # Freeze entire model except target MLP down_proj matrices.
         for param in self.model.parameters():
             param.requires_grad_(False)
 
+        orig_dtypes: dict[int, Any] = {}
         fast_params = []
         for idx in self.target_indices:
-            param = self._layers[idx].mlp.down_proj.weight
+            layer_proj = self._layers[idx].mlp.down_proj
+            orig_dtypes[idx] = layer_proj.weight.dtype
+            # Keep fp32 master weights on T4 (fp16) to avoid gradient underflow/NaN.
+            if not use_bf16 and layer_proj.weight.dtype == torch.float16:
+                layer_proj.to(torch.float32)
+            param = layer_proj.weight
             param.requires_grad_(True)
             fast_params.append(param)
 
         combined = "\n\n".join(reference_texts)
+        max_toks = self.config.max_context_tokens if use_bf16 else min(
+            self.config.max_context_tokens, 512
+        )
         encoded = tokenizer(
             combined,
             return_tensors="pt",
             truncation=True,
-            max_length=self.config.max_context_tokens,
+            max_length=max_toks,
         )
         input_ids = encoded["input_ids"].to(device)
 
@@ -105,24 +116,32 @@ class InPlaceTTTAdapter:
         prev_use_cache = getattr(self.model.config, "use_cache", True)
         if hasattr(self.model, "config"):
             self.model.config.use_cache = False
+        if hasattr(self.model, "gradient_checkpointing_enable"):
+            self.model.gradient_checkpointing_enable()
         self.model.train()
         losses: list[float] = []
 
         try:
             for _ in range(self.config.inner_steps):
                 optimizer.zero_grad(set_to_none=True)
-                outputs = self.model(input_ids=input_ids, labels=input_ids)
-                loss = outputs.loss
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=torch.cuda.is_available()):
+                    outputs = self.model(input_ids=input_ids, labels=input_ids)
+                    loss = outputs.loss
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(fast_params, self.config.max_grad_norm)
                 optimizer.step()
                 losses.append(round(float(loss.detach().item()), 4))
         finally:
+            if hasattr(self.model, "gradient_checkpointing_disable"):
+                self.model.gradient_checkpointing_disable()
             self.model.eval()
             if hasattr(self.model, "config"):
                 self.model.config.use_cache = prev_use_cache
-            for param in fast_params:
-                param.requires_grad_(False)
+            for idx in self.target_indices:
+                layer_proj = self._layers[idx].mlp.down_proj
+                if layer_proj.weight.dtype != orig_dtypes[idx]:
+                    layer_proj.to(orig_dtypes[idx])
+                layer_proj.weight.requires_grad_(False)
 
         self._is_adapted = True
         return {

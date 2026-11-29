@@ -145,11 +145,14 @@ def train_qlora_dpo(
     cfg = hparams or DPOHyperParams()
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+    compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
+
     bnb_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
         bnb_4bit_use_double_quant=True,
-        bnb_4bit_compute_dtype=torch.bfloat16,
+        bnb_4bit_compute_dtype=compute_dtype,
     )
     tokenizer = AutoTokenizer.from_pretrained(cfg.model_id)
     if tokenizer.pad_token_id is None:
@@ -191,9 +194,10 @@ def train_qlora_dpo(
         num_train_epochs=cfg.num_train_epochs,
         per_device_train_batch_size=cfg.per_device_train_batch_size,
         gradient_accumulation_steps=cfg.gradient_accumulation_steps,
-        max_length=cfg.max_length,
+        max_length=cfg.max_length if use_bf16 else min(cfg.max_length, 640),
         max_prompt_length=cfg.max_prompt_length,
-        bf16=True,
+        bf16=use_bf16,
+        fp16=not use_bf16,
         gradient_checkpointing=True,
         logging_steps=1,
         save_strategy="no",
