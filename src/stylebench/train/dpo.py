@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import json
 import time
 from dataclasses import asdict, dataclass
@@ -213,6 +214,7 @@ def train_qlora_dpo(
         "gradient_accumulation_steps": cfg.gradient_accumulation_steps,
         "bf16": use_bf16,
         "fp16": False,
+        "optim": "paged_adamw_8bit",
         "gradient_checkpointing": True,
         "gradient_checkpointing_kwargs": {"use_reentrant": False},
         "logging_steps": 1,
@@ -222,7 +224,7 @@ def train_qlora_dpo(
     }
     valid_fields = getattr(DPOConfig, "__dataclass_fields__", {})
     if "max_length" in valid_fields:
-        dpo_kwargs["max_length"] = cfg.max_length if use_bf16 else min(cfg.max_length, 640)
+        dpo_kwargs["max_length"] = cfg.max_length if use_bf16 else min(cfg.max_length, 512)
     if "max_prompt_length" in valid_fields:
         dpo_kwargs["max_prompt_length"] = cfg.max_prompt_length
     if "rpo_alpha" in valid_fields:
@@ -247,11 +249,23 @@ def train_qlora_dpo(
         torch.cuda.max_memory_allocated() / (1024 * 1024) if torch.cuda.is_available() else 0.0
     )
 
-    trainable_params = sum(p.numel() for p in trainer.model.parameters() if p.requires_grad)
-    total_params = sum(p.numel() for p in trainer.model.parameters())
+    trained_model = trainer.model
+    trainable_params = sum(p.numel() for p in trained_model.parameters() if p.requires_grad)
+    total_params = sum(p.numel() for p in trained_model.parameters())
 
-    trainer.model.config.use_cache = True
-    trainer.model.eval()
+    # Disable training hooks and free optimizer/trainer VRAM before evaluation generation.
+    if hasattr(trained_model, "disable_input_require_grads"):
+        trained_model.disable_input_require_grads()
+    if hasattr(trained_model, "gradient_checkpointing_disable"):
+        trained_model.gradient_checkpointing_disable()
+    trained_model.config.use_cache = True
+    trained_model.eval()
+
+    del trainer
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
     stats = {
         "hparams": cfg.to_dict(),
         "train_pairs": len(pairs),
@@ -262,4 +276,4 @@ def train_qlora_dpo(
         "total_params": int(total_params),
         "trainable_pct": round(100.0 * trainable_params / max(total_params, 1), 3),
     }
-    return trainer.model, tokenizer, stats
+    return trained_model, tokenizer, stats
