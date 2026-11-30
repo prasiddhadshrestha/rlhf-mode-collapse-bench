@@ -50,6 +50,19 @@ def test_mattr_handles_short_and_empty_inputs() -> None:
         compute_mattr(["a", "b"], window=0)
 
 
+def test_mattr_evicts_zero_counts_and_stays_bounded() -> None:
+    # All-unique stream across 150 tokens must stay exactly 1.0 (never > 1.0 from ghost keys).
+    all_unique = [f"uniq_{i}" for i in range(150)]
+    score = compute_mattr(all_unique, window=10)
+    assert score == pytest.approx(1.0)
+    assert 0.0 <= score <= 1.0
+
+    # Mixed repeating/unique stream must stay strictly bounded in [0.0, 1.0].
+    mixed = ["alpha", "beta", "alpha", "gamma", "delta", "alpha"] * 20
+    mixed_score = compute_mattr(mixed, window=5)
+    assert 0.0 < mixed_score <= 1.0
+
+
 def test_cliche_detection_matches_inflections_without_false_positives() -> None:
     text = (
         "Moreover, we are delving into a multifaceted tapestry. "
