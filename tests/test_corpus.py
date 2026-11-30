@@ -13,6 +13,7 @@ from stylebench.corpus import (
     load_modern_corpus,
     summarize_corpus_provenance,
 )
+from stylebench.schemas import DocumentRecord
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -102,6 +103,20 @@ def test_assert_disjoint_splits_catches_hash_duplicates(tmp_path: Path) -> None:
 
 
 def test_public_v1_splits_pass_strict_disjointness() -> None:
-    train = load_jsonl(REPO_ROOT / "data" / "public" / "train_human_disjoint.jsonl")
+    train_path = REPO_ROOT / "data" / "public" / "train_human_disjoint.jsonl"
+    train = [
+        DocumentRecord(
+            id=row["id"],
+            topic=row["topic"],
+            author_group=row["author_group"],
+            text=row["chosen"],
+            source=row.get("source", {}),
+        )
+        for row in (
+            json.loads(line)
+            for line in train_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        )
+    ]
     heldout = load_jsonl(REPO_ROOT / "data" / "public" / "human_public_domain.jsonl")
     assert_disjoint_splits(train, heldout)
