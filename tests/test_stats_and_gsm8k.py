@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from stylebench.stats import DEFAULT_SEEDS, aggregate_seed_runs, bootstrap_ci
 from stylebench.train.reasoning_eval import (
     EXTENDED_REASONING_SUITE,

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import re
+from dataclasses import dataclass
 
 RECOMMENDED_MAX_NEW_TOKENS = 128
 

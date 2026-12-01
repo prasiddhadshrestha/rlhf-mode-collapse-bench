@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import random
 import statistics
+from dataclasses import dataclass
 
 DEFAULT_SEEDS: tuple[int, ...] = (42, 1337, 2026)
 
