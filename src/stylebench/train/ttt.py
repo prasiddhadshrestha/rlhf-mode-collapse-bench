@@ -27,6 +27,16 @@ class InPlaceTTTConfig:
         return asdict(self)
 
 
+def gentle_ttt_sweep_configs(
+    steps: tuple[int, ...] = (1, 2, 3),
+    ttt_lr: float = 5e-5,
+) -> list[InPlaceTTTConfig]:
+    """Build low-step, low-LR In-Place-TTT configs to prevent v0.1 chunk memorization."""
+    if not steps or any(s <= 0 for s in steps):
+        raise ValueError("All TTT sweep step counts must be positive integers.")
+    return [InPlaceTTTConfig(inner_steps=s, ttt_lr=ttt_lr) for s in steps]
+
+
 def select_ttt_layer_indices(
     num_layers: int,
     *,
