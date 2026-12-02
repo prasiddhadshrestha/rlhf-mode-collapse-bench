@@ -1,0 +1,28 @@
+# PRAS.md: Engineering Ownership Notebook (`rlhf-mode-collapse-bench`)
+
+*This is my working engineering notebook for `rlhf-mode-collapse-bench`: what I understand, what I still need to trace/verify, and what broke or surprised me across `v0.1.0` and `v0.2.0`.*
+
+## Why I Built This
+RLHF-tuned models (`Qwen3-4B`) often write cleaner, safer prose than base models while collapsing into repetitive clichés and narrow rhythm (`-33.2%` entropy in `v0.1.0` runs). This benchmark tests **four tiers of fixes** (decoding -> KV prompting -> gentle In-Place-TTT -> 70/30 reasoning-replay DPO) without sacrificing reasoning accuracy (`GSM8K`).
+
+---
+
+## Ownership Status Map (`v0.2.0` Honest Audit)
+
+| Module | Status | What I Know / Verified | Notebook Link |
+| :--- | :--- | :--- | :--- |
+| **System Pipeline** | `PARTIAL` | Understand the 4-tier Memory Ladder (`decoding -> KV -> TTT -> DPO`) and reasoning IQ gate. | [00-project-model.md](docs/pras/00-project-model.md) |
+| `corpus.py` | `UNDERSTOOD` | Verified the 4 bouncer rules (`>=80` words, `2005–2022` window, open license, SHA-256 split-disjointness). | [01-corpus.md](docs/pras/01-corpus.md) |
+| `metrics.py` | `PARTIAL` | Know `MATTR-50`, `cv_burstiness`, and cliché rate concepts; haven't audited all edge cases yet. | *(pending trace)* |
+| `stats.py` | `UNDERSTOOD` | Understand 3-seed bootstrap `95% CI` and the `n=3` discrete-interval caveat. | [02-stats.md](docs/pras/02-stats.md) |
+| `train/ttt.py` | `UNDERSTOOD` | Understand temporary weight backup/restore and why `v0.2.0` cuts practice from `8` heavy steps to `1–3` light steps (`5e-5`). | [03-ttt.md](docs/pras/03-ttt.md) |
+| `train/replay.py` & `dpo.py` | `UNDERSTOOD` *(replay mixer)* / `PARTIAL` *(DPO)* | Understand the `70/30` style/math mix and the test-set anti-cheating check. | [04-replay.md](docs/pras/04-replay.md) |
+| `train/reasoning_eval.py` | `UNDERSTOOD` | Verified `50`-item word-problem IQ suite and `128`-token headroom. | [05-eval-and-runner.md](docs/pras/05-eval-and-runner.md) |
+| `v02_runner.py` | `UNDERSTOOD` | Verified CPU preflight checklist wiring corpus, seeds, TTT grid, and `70/30` DPO mix. | [05-eval-and-runner.md](docs/pras/05-eval-and-runner.md) |
+
+---
+
+## What I Need to Own Before Tagging `v0.2.0` (Dec 16)
+1. Trace `corpus.py` and curate the real `2005–2022` `CC0`/`CC-BY` prose JSONL.
+2. Trace `stats.py` + `reasoning_eval.py` so I can defend every `v0.2.0` number and CI bar.
+3. Trace `ttt.py` + `replay.py` so I understand why naive 8-step TTT overfit in `v0.1.0` and what gentle TTT + 70/30 replay changes.
