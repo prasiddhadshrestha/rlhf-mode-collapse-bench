@@ -7,6 +7,30 @@ RLHF-tuned models (`Qwen3-4B`) often write cleaner, safer prose than base models
 
 ---
 
+## Mental Model: RLHF
+
+A language model initially learns to predict text. This gives it the ability to generate many kinds of responses, but does not automatically make it a reliable assistant.
+
+RLHF uses human preference feedback to further train the model toward responses people prefer.
+
+The model is not simply taught a list of approved sentences. It is adjusted so that certain response behaviors become more likely.
+
+### Why it matters to this project
+
+If preference training consistently rewards similar response patterns, the model may increasingly rely on those patterns.
+
+This could improve clarity, helpfulness, and instruction following while also narrowing stylistic variation.
+
+The project investigates whether this tradeoff occurs and whether stylistic diversity can be recovered without degrading reasoning.
+
+### Important distinction
+
+A model producing more generic or repetitive responses after post-training is an observed behavior. Claiming RLHF caused that behavior requires a controlled comparison.
+
+The project must distinguish measured behavior from the causal explanation for that behavior.
+
+---
+
 ## Ownership Status Map (`v0.2.0` Honest Audit)
 
 | Module | Status | What I Know / Verified | Notebook Link |
