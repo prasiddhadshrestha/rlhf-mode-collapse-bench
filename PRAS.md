@@ -19,6 +19,7 @@ RLHF-tuned models (`Qwen3-4B`) often write cleaner, safer prose than base models
 | `train/replay.py` & `dpo.py` | `UNDERSTOOD` *(replay mixer)* / `PARTIAL` *(DPO)* | Understand the `70/30` style/math mix and the test-set anti-cheating check. | [04-replay.md](docs/pras/04-replay.md) |
 | `train/reasoning_eval.py` | `UNDERSTOOD` | Verified `50`-item word-problem IQ suite and `128`-token headroom. | [05-eval-and-runner.md](docs/pras/05-eval-and-runner.md) |
 | `v02_runner.py` | `UNDERSTOOD` | Verified CPU preflight checklist wiring corpus, seeds, TTT grid, and `70/30` DPO mix. | [05-eval-and-runner.md](docs/pras/05-eval-and-runner.md) |
+| **Failure Nodes** | `ACTIVE` | Logged the Colab `Params4bit`/symbol bug (`FN-01`) and the negative `v0.2.0` gentle-TTT `T4` result (`FN-02`). | [failure-nodes.md](docs/pras/failure-nodes.md) |
 
 ---
 
@@ -26,3 +27,9 @@ RLHF-tuned models (`Qwen3-4B`) often write cleaner, safer prose than base models
 1. Trace `corpus.py` and curate the real `2005–2022` `CC0`/`CC-BY` prose JSONL.
 2. Trace `stats.py` + `reasoning_eval.py` so I can defend every `v0.2.0` number and CI bar.
 3. Trace `ttt.py` + `replay.py` so I understand why naive 8-step TTT overfit in `v0.1.0` and what gentle TTT + 70/30 replay changes.
+
+---
+
+## Future `v0.3.0+` Ideas (Logged `2026-12-02`)
+1. **Entropy / Diversity Deviation Loss (`Manush` feedback):** Add an explicit token-entropy / style-deviation penalty directly into DPO/post-training loss so the model doesn't collapse after 2 optimization steps.
+2. **Pre-Audit vs. Post-Audit Colab Failure Note:** First-pass Colab notebook failed on guessed symbol names (`score_document`) and `4-bit Params4bit` vs. `InPlaceTTTAdapter.adapt()` (`requires_grad_(True)`); caught only on forced self-audits.
