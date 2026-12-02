@@ -1,0 +1,33 @@
+{
+  "hardware": "Colab T4 (16 GB, torch.float16)",
+  "model": "Qwen/Qwen3-4B",
+  "seeds": [42, 1337, 2026],
+  "eval_docs": 15,
+  "gsm8k_items": 50,
+  "results": {
+    "rlhf_baseline": {
+      "cliche_per_1k": "9.340 [8.725, 9.829]",
+      "cv_burstiness": "0.285 [0.272, 0.292]",
+      "gsm8k_50_acc": "0.567 [0.560, 0.580]",
+      "mattr_50": "0.866 [0.862, 0.873]"
+    },
+    "gentle_ttt_1step": {
+      "cliche_per_1k": "10.853 [9.417, 12.290]",
+      "cv_burstiness": "0.278 [0.250, 0.306]",
+      "gsm8k_50_acc": "0.567 [0.560, 0.580]",
+      "mattr_50": "0.867 [0.862, 0.874]"
+    },
+    "gentle_ttt_2step": {
+      "cliche_per_1k": "10.608 [10.013, 11.030]",
+      "cv_burstiness": "0.278 [0.253, 0.300]",
+      "gsm8k_50_acc": "0.553 [0.540, 0.560]",
+      "mattr_50": "0.868 [0.866, 0.870]"
+    },
+    "gentle_ttt_3step": {
+      "cliche_per_1k": "10.057 [9.016, 10.820]",
+      "cv_burstiness": "0.287 [0.278, 0.292]",
+      "gsm8k_50_acc": "0.540 [0.520, 0.560]",
+      "mattr_50": "0.871 [0.864, 0.876]"
+    }
+  }
+}
