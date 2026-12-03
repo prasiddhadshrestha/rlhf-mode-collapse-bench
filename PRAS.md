@@ -99,6 +99,17 @@ The results motivate further investigation into whether contextual stylistic gui
 
 ---
 
+## Stage 2 Findings: `Qwen3-8B` Contextual Steering
+
+Across `30` evaluation prompts, `3` generation seeds (`42, 1337, 2026`), and `3` exemplar sets per category (`900` essays archived in `reports/v03_stage2_qwen3_8b_raw_outputs.jsonl`), contextual prompting substantially changed measured stylistic characteristics:
+
+- The shuffled PLOS control (`kv_random_control`, `391.7` prompt tokens) reduced cliché density by `48.9%` (`10.753 -> 5.496 / 1k`) relative to `matched_baseline` (`58.0` tokens), suggesting contextual material itself contributes to the observed effect.
+- Exemplar composition produced additional differences: `kv_high_burstiness` (`488.3` prompt tokens) achieved `3.034` clichés/1k (`-71.8%`) and `0.321` burstiness (`+44.6%`), compared with `kv_plos` (`4.843`, `0.268`) and `kv_random_control` (`5.496`, `0.282`).
+- `MATTR-50` declined under `kv_high_burstiness` (`0.863 -> 0.843`), which is a measurable lexical-diversity trade-off rather than proof of improved or degraded writing quality.
+- **Open Stage 2 gaps before Stage 3:** (1) prompt-token counts differed across categories (`391.7` vs. `423.0` vs. `488.3`), so token-length remains a confound; (2) intervention-specific `GSM8K-50` scores under each KV prompt (`47/50` baseline only so far) and prompt-level paired CIs must be reported before claiming reasoning preservation.
+
+---
+
 ## What I Need to Own Before Tagging `v0.2.0` (Dec 16)
 1. Trace `corpus.py` and curate the real `2005–2022` `CC0`/`CC-BY` prose JSONL.
 2. Trace `stats.py` + `reasoning_eval.py` so I can defend every `v0.2.0` number and CI bar.
