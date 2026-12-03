@@ -107,5 +107,5 @@ The results motivate further investigation into whether contextual stylistic gui
 ---
 
 ## Future `v0.3.0+` Ideas (Logged `2026-12-02`)
-1. **Entropy / Diversity Deviation Loss (`Manush` feedback):** Add an explicit token-entropy / style-deviation penalty directly into DPO/post-training loss so the model doesn't collapse after 2 optimization steps.
+1. **Full `v0.3.0` Technical Roadmap:** [docs/V03_ROADMAP.md](docs/V03_ROADMAP.md) — covers Manush's entropy-floor + cliché-penalty DPO loss, `286`-pair (`70/30`) DPO scale-up, cross-scale/cross-family (`Qwen3-4B`, `Qwen3-8B`, `Mistral-7B-Instruct-v0.3`), `KV` exemplar sensitivity, and order-swapped `Qwen3-14B` blind pairwise judge.
 2. **Pre-Audit vs. Post-Audit Colab Failure Note:** First-pass Colab notebook failed on guessed symbol names (`score_document`) and `4-bit Params4bit` vs. `InPlaceTTTAdapter.adapt()` (`requires_grad_(True)`); caught only on forced self-audits.
