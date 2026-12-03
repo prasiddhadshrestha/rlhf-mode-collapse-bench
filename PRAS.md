@@ -108,6 +108,17 @@ Across `30` evaluation prompts, `3` generation seeds (`42, 1337, 2026`), and `3`
 - `MATTR-50` declined under `kv_high_burstiness` (`0.863 -> 0.843`), which is a measurable lexical-diversity trade-off rather than proof of improved or degraded writing quality.
 - **Open Stage 2 gaps before Stage 3:** (1) prompt-token counts differed across categories (`391.7` vs. `423.0` vs. `488.3`), so token-length remains a confound; (2) intervention-specific `GSM8K-50` scores under each KV prompt (`47/50` baseline only so far) and prompt-level paired CIs must be reported before claiming reasoning preservation.
 
+### Stage 2 Gap-Closer (`A100`, `reports/v03_stage2_gap_closer_results.json`)
+- **Intervention-Specific `GSM8K-50` (`<= 2/50` guardrail passed across all `9` sets vs. `47/50` baseline):**
+  - `kv_plos`: `47/50 (0)`, `47/50 (0)`, `46/50 (-1)`
+  - `kv_high_burstiness`: `47/50 (0)`, `46/50 (-1)`, `45/50 (-2)`
+  - `kv_random_control`: `47/50 (0)`, `45/50 (-2)`, `46/50 (-1)`
+- **Token-Count-Matched (`348.0` vs. `344.0` prompt tokens, `n=30` prompts):**
+  - `kv_high_burstiness`: `cliche_per_1k = 2.736 [2.053, 3.610]`, `cv_burstiness = 0.314 [0.293, 0.337]`
+  - `kv_random_control`: `cliche_per_1k = 4.859 [3.925, 5.817]`, `cv_burstiness = 0.280 [0.257, 0.312]`
+  - Paired `HB - Rand` (`n=30`): cliché diff **`-2.122 [-3.233, -1.073]`**, burstiness diff **`+0.034 [+0.014, +0.052]`**.
+  - Confirms exemplar composition still adds significant stylistic separation even after removing the prompt-token length confound.
+
 ---
 
 ## What I Need to Own Before Tagging `v0.2.0` (Dec 16)
