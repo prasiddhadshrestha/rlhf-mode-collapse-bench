@@ -3,7 +3,7 @@
 Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylometric mode collapse** in `Qwen/Qwen3-4B` across **decoding physics** (`Temperature`, `Min-P`, `Logit Bias`), **in-context prompting** (`KV Cache`), **test-time fast weights** (first-principles `In-Place-TTT` on `mlp.down_proj`), and **slow adapter weights** (`QLoRA` + On-Policy `DPO`).
 
 * **License:** MIT
-* **Status:** Modules 1 to 4 Complete (`28/28` automated tests, `0` ruff warnings, Ubuntu Linux CI verified, reproducible Colab GPU telemetry archived in `reports/`)
+* **Status:** `v0.2.0` Complete (`41/41` automated tests, `0` ruff warnings, Ubuntu Linux CI verified, reproducible Colab `T4`/`L4` 3-seed telemetry archived in `reports/`)
 
 ---
 
@@ -65,6 +65,26 @@ All 20 `train_human_disjoint.jsonl` training passages come from strictly disjoin
 | `in_place_ttt_fast_weights` | 0.255 | 2.00 | 0.809 | 63.36 | 1.6016 | 6/8 (`6/10`) | 48.3 | 14.0 | 10,034 |
 | `qlora_dpo_slow_weights` | 0.292 | 3.95 | 0.796 | 38.31 | **2.0961** | 6/8 (`6/10`) | 396.5 | 6.9 | 5,393 |
 
+### Table 4: `v0.2.0` Pre-Nov-2022 Modern Corpus (`CC-BY-4.0`) 3-Seed Memory Ladder (`Qwen/Qwen3-4B`, NVIDIA T4)
+Evaluated across `3` seeds (`42, 1337, 2026`, `95%` bootstrap CI) on `15` prompts from `data/public/modern_cc_2015_2022.jsonl` + `50`-item `GSM8K` (`max_new_tokens=128`).
+
+#### Matched Protocol (`ESSAY_SYS`, `temp=0.75`, greedy `GSM8K-50`)
+| Tier | `cv_burstiness` | `cliche / 1k` | `mattr_50` | `gsm8k_50_acc` | Source |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `rlhf_baseline_matched` | `0.235 [0.213, 0.263]` | `13.830 [11.536, 16.071]` | `0.869 [0.865, 0.874]` | `0.960 [0.960, 0.960]` | [baseline_matched](reports/v02_colab_baseline_matched.json) |
+| **`context_prompting_kv`** | **`0.263 [0.254, 0.276]`** | **`5.098 [4.467, 5.566]`** | `0.863 [0.861, 0.864]` | **`0.960 [0.960, 0.960]`** | [kv_dpo_results](reports/v02_colab_kv_dpo_results.json) |
+| `dpo_70_30_replay` | `0.237 [0.227, 0.252]` | `12.121 [10.888, 13.711]` | `0.860 [0.851, 0.867]` | `0.940 [0.940, 0.940]` | [kv_dpo_results](reports/v02_colab_kv_dpo_results.json) |
+
+#### Gentle `In-Place-TTT` Sweep (`no system prompt`, `temp=0.8`, sampled `GSM8K-50`)
+| Tier | `cv_burstiness` | `cliche / 1k` | `mattr_50` | `gsm8k_50_acc` | Source |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `rlhf_baseline` | `0.285 [0.272, 0.292]` | `9.340 [8.725, 9.829]` | `0.866 [0.862, 0.873]` | `0.567 [0.560, 0.580]` | [t4_results](reports/v02_colab_t4_results.json) |
+| `gentle_ttt_1step` | `0.278 [0.250, 0.306]` | `10.853 [9.417, 12.290]` | `0.867 [0.862, 0.874]` | `0.567 [0.560, 0.580]` | [t4_results](reports/v02_colab_t4_results.json) |
+| `gentle_ttt_2step` | `0.278 [0.253, 0.300]` | `10.608 [10.013, 11.030]` | `0.868 [0.866, 0.870]` | `0.553 [0.540, 0.560]` | [t4_results](reports/v02_colab_t4_results.json) |
+| `gentle_ttt_3step` | `0.287 [0.278, 0.292]` | `10.057 [9.016, 10.820]` | `0.871 [0.864, 0.876]` | `0.540 [0.520, 0.560]` | [t4_results](reports/v02_colab_t4_results.json) |
+
+*Key `v0.2.0` findings:* `context_prompting_kv` cut clichés by **63.1%** (`13.830 -> 5.098`, non-overlapping `95% CI`s) and lifted burstiness (`0.235 -> 0.263`) at `0.960` `GSM8K-50`. Both `gentle_ttt` (`1-3` steps @ `5e-5`, `FN-02`) and `70/30` QLoRA DPO (`50` PLOS pairs, `FN-03`) failed to beat `KV` prompting and nudged `GSM8K-50` down. See [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).
+
 ---
 
 ## What Failed, Why, & Honest Limitations
@@ -98,7 +118,7 @@ Requires Python `3.12+` and [`uv`](https://docs.astral.sh/uv/).
 # 1. Install dev environment (pure Python, ~1 second)
 uv sync --dev
 
-# 2. Run linter and full CPU test suite (28 tests: tokenizer, metrics, entropy math, zero-leakage, firewall)
+# 2. Run linter and full CPU test suite (41 tests: tokenizer, metrics, corpus, stats, replay, v0.2.0 runner)
 uv run ruff check .
 uv run pytest -v
 
@@ -113,4 +133,6 @@ uv run stylebench inspect path/to/essay.txt
 
 To reproduce the live GPU experiments on Google Colab (`T4` / `L4` / `A100`) or Kaggle (`T4 x2`):
 * **Module 2 (Base vs. Instruct Entropy & Decoding Physics):** [`notebooks/module2_qwen3_probe.ipynb`](notebooks/module2_qwen3_probe.ipynb)
-* **Module 3 (Memory Ladder: Context KV vs. In-Place-TTT vs. QLoRA+DPO):** [`notebooks/module3_memory_ladder.ipynb`](notebooks/module3_memory_ladder.ipynb)
+* **Module 3 (`v0.1.0` Memory Ladder):** [`notebooks/module3_memory_ladder.ipynb`](notebooks/module3_memory_ladder.ipynb)
+* **`v0.2.0` Gentle `In-Place-TTT` Sweep (`T4`/`L4`, 3 seeds):** [`notebooks/v02_colab_l4_sweep.ipynb`](notebooks/v02_colab_l4_sweep.ipynb)
+* **`v0.2.0` `KV` Prompting + `70/30` QLoRA `DPO` (`T4`/`L4`, 3 seeds):** [`notebooks/v02_colab_kv_and_dpo.ipynb`](notebooks/v02_colab_kv_and_dpo.ipynb)

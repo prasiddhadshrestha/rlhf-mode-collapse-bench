@@ -29,3 +29,15 @@ Do not treat increasing TTT steps as a promising style-recovery strategy without
 
 ### Open Question
 Can style be changed through a more targeted adaptation signal without damaging capabilities that depend on the same model parameters?
+
+## FN-03: 70/30 QLoRA DPO (`n=50`) Underperformed Context Prompting on Style and Nudged Reasoning Down
+**Experiment:** `v0.2.0`, `Qwen/Qwen3-4B`, Colab `T4`, 3 seeds (`42, 1337, 2026`), `35` on-policy PLOS pairs + `15` reasoning replay pairs (`50` total, `2` epochs, `lr=5e-5`, `train_loss=0.0511`, `peak_train_vram_mb=4378.1`), matched against `rlhf_baseline_matched` and `context_prompting_kv` ([v02_colab_kv_dpo_results.json](../../reports/v02_colab_kv_dpo_results.json), [v02_colab_baseline_matched.json](../../reports/v02_colab_baseline_matched.json)).
+
+### Result
+- **Burstiness (`cv_burstiness`):** `0.237 [0.227, 0.252]` vs. `0.235 [0.213, 0.263]` baseline (`context_prompting_kv`: `0.263 [0.254, 0.276]`)
+- **Clichés per 1,000 words (`cliche_per_1k`):** `12.121 [10.888, 13.711]` vs. `13.830 [11.536, 16.071]` baseline (`context_prompting_kv`: **`5.098 [4.467, 5.566]`**, `-63.1%`)
+- **MATTR-50 (`mattr_50`):** `0.860 [0.851, 0.867]` vs. `0.869 [0.865, 0.874]` baseline
+- **`GSM8K-50` (greedy):** `0.940 [0.940, 0.940]` (`47/50`) vs. `0.960 [0.960, 0.960]` (`48/50`) baseline and KV
+
+### Interpretation
+`context_prompting_kv` cut clichés by `63.1%` with non-overlapping CIs and zero `GSM8K` loss, whereas `70/30` QLoRA DPO on `50` pairs barely moved clichés (overlapping CIs), left burstiness flat, and lost 1 `GSM8K` item. Two likely causes: formal PLOS academic abstracts lack strong sentence-cadence contrast, and `50` pairs over `2` epochs saturated (`train_loss=0.0511`) without shifting underlying prose rhythm.

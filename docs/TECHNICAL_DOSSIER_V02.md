@@ -76,12 +76,14 @@
 - **`data/public/human_public_domain.jsonl`**: `10` `1895-1909` public-domain prose essays (`v0.1.0`).
 - **`data/public/train_human_disjoint.jsonl`**: `v0.1.0` disjoint train split.
 - **`data/public/ai_rlhf_baseline.jsonl`**: baseline RLHF model outputs.
-- **`data/public/modern_cc_2015_2022.jsonl`** (`582c05f`, curated via `scripts/curate_modern_corpus.py`):
-  - `10` pre-Nov-2022 Wikipedia `oldid` prose excerpts (`year=2022`, `CC-BY-SA-3.0`, `sha256=ea66976451551418`).
-- **`data/public/train_modern_cc_disjoint.jsonl`** (`582c05f`):
-  - `15` disjoint pre-Nov-2022 Wikipedia `oldid` prose excerpts (`year=2022`, `CC-BY-SA-3.0`, `sha256=c5fc5b776c1de956`).
-- **`notebooks/v02_colab_l4_sweep.ipynb`** (`a56b1c3`):
-  - Self-contained Colab `L4`/`T4` 3-seed GPU sweep notebook running `rlhf_baseline` + `gentle_ttt_1step/2step/3step` + `EXTENDED_REASONING_SUITE` (`50` items) -> `reports/v02_colab_l4_results.json`.
+- **`data/public/modern_cc_2015_2022.jsonl`** (`bcde14c`, curated via `scripts/curate_modern_corpus.py`):
+  - `30` pre-Nov-2022 PLOS `CC-BY-4.0` prose abstracts (`2017-2022`, `sha256=ea66976451551418`).
+- **`data/public/train_modern_cc_disjoint.jsonl`** (`bcde14c`):
+  - `300` disjoint pre-Nov-2022 PLOS `CC-BY-4.0` prose abstracts (`2016-2022`, `sha256=f4eda48f4f9c0c83`).
+- **`notebooks/v02_colab_l4_sweep.ipynb`** (`3c765c8`):
+  - Colab `L4`/`T4` 3-seed GPU sweep notebook running `rlhf_baseline` + `gentle_ttt_1step/2step/3step` + `EXTENDED_REASONING_SUITE` (`50` items) -> `reports/v02_colab_t4_results.json`.
+- **`notebooks/v02_colab_kv_and_dpo.ipynb`** (`4148f71`):
+  - Colab `T4`/`L4` 3-seed GPU sweep notebook running `context_prompting_kv` + `dpo_70_30_replay` (`35` on-policy style pairs + `15` reasoning replay pairs) with greedy `GSM8K-50` -> `reports/v02_colab_kv_dpo_results.json` (plus matched baseline in `reports/v02_colab_baseline_matched.json`).
 - **`Dockerfile` & `.dockerignore`** (`PR #5`): reproducible container environment.
 - **Test Status (`2026-12-02`):** `41/41` `pytest` passing, `0` `ruff` errors, GitHub Actions CI green.
 
@@ -98,7 +100,14 @@
 
 ---
 
-## 6. Pending `v0.2.0` Execution (Target: `2026-12-16`)
-1. Execute `notebooks/v02_colab_l4_sweep.ipynb` on Colab `L4`/`T4` GPU -> generate `reports/v02_colab_l4_results.json`.
+## 6. Verified `v0.2.0` GPU Results (Colab `T4`, `3` Seeds)
+- **Matched Protocol (`ESSAY_SYS`, `temp=0.75`, greedy `GSM8K-50`, `15` PLOS prompts):**
+  - `rlhf_baseline_matched`: `cv_burstiness=0.235 [0.213, 0.263]`, `cliche_per_1k=13.830 [11.536, 16.071]`, `mattr_50=0.869 [0.865, 0.874]`, `gsm8k_50_acc=0.960 [0.960, 0.960]`.
+  - `context_prompting_kv`: **`cv_burstiness=0.263 [0.254, 0.276]`**, **`cliche_per_1k=5.098 [4.467, 5.566]`** (`-63.1%`), `mattr_50=0.863 [0.861, 0.864]`, **`gsm8k_50_acc=0.960 [0.960, 0.960]`**.
+  - `dpo_70_30_replay` (`50` pairs, `2` epochs, `lr=5e-5`, `train_loss=0.0511`, `peak_train_vram_mb=4378.1`): `cv_burstiness=0.237 [0.227, 0.252]`, `cliche_per_1k=12.121 [10.888, 13.711]`, `mattr_50=0.860 [0.851, 0.867]`, `gsm8k_50_acc=0.940 [0.940, 0.940]` (`FN-03`).
+- **Gentle `In-Place-TTT` Sweep (`no system prompt`, `temp=0.8`, sampled `GSM8K-50`, `reports/v02_colab_t4_results.json`):**
+  - `rlhf_baseline`: `0.285` burstiness, `9.340` clichés/1k, `0.567` `GSM8K-50`.
+  - `gentle_ttt_1step` -> `gentle_ttt_3step`: `0.278-0.287` burstiness, `10.057-10.853` clichés/1k, `GSM8K-50` `0.567 -> 0.553 -> 0.540` (`FN-02`).
+- **Conclusion:** `context_prompting_kv` is the only `v0.2.0` tier that decisively cut clichés (`-63.1%`) with non-overlapping CIs and zero `GSM8K` loss. See `docs/pras/failure-nodes.md` for `FN-01`, `FN-02`, and `FN-03`.
 2. Verify whether `gentle In-Place-TTT` (`1-3` steps @ `5e-5`) preserves `GSM8K-50` accuracy while improving `cv_burstiness` / `cliche_per_1k` on `modern_cc_2015_2022.jsonl`.
 3. Update `README.md` + `PRAS.md` with measured `v0.2.0` tables and tag `v0.2.0`.
