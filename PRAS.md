@@ -121,6 +121,15 @@ Across `30` evaluation prompts, `3` generation seeds (`42, 1337, 2026`), and `3`
 
 ---
 
+## Stage 3 Findings: 4-Way `DPO-286` Ablation (`Qwen/Qwen3-4B`)
+
+Across `30` prompts x `3` seeds (`540` essays archived in `reports/v03_stage3_dpo_raw_outputs.jsonl`, `reports/v03_stage3_dpo_ablation_results.json`):
+- **Scale (`50 -> 286` pairs) did not fix standard DPO:** `dpo_50_repro` (`47/50`, `10.661` clichés, `0.230` burstiness) and `dpo_286_standard` (`46/50 (-1)`, `11.240`, `0.234`) performed similarly.
+- **Individual regularizers moved only one dimension:** `dpo_286_entropy_only` lifted burstiness (`0.234 -> 0.273`) at `45/50 (-2)` without cutting clichés (`11.259`); `dpo_286_cliche_only` nudged clichés (`12.456 -> 10.255`) at `46/50 (-1)` with flat burstiness (`0.232`).
+- **Combined regularizers worked on style but tripped the reasoning guardrail (`FN-04`):** `dpo_286_combined` cut clichés by **`46.7%`** (`12.456 -> 6.639 [5.519, 7.892]`) and lifted burstiness (`0.234 -> 0.292 [0.271, 0.311]`), **but dropped `GSM8K-50` from `47/50` to `44/50` (`delta = -3`)**, crossing our preregistered `<= 2/50` tolerance.
+
+---
+
 ## What I Need to Own Before Tagging `v0.2.0` (Dec 16)
 1. Trace `corpus.py` and curate the real `2005–2022` `CC0`/`CC-BY` prose JSONL.
 2. Trace `stats.py` + `reasoning_eval.py` so I can defend every `v0.2.0` number and CI bar.

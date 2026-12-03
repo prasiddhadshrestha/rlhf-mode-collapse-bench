@@ -41,3 +41,15 @@ Can style be changed through a more targeted adaptation signal without damaging 
 
 ### Interpretation
 `context_prompting_kv` cut clichés by `63.1%` with non-overlapping CIs and zero `GSM8K` loss, whereas `70/30` QLoRA DPO on `50` pairs barely moved clichés (overlapping CIs), left burstiness flat, and lost 1 `GSM8K` item. Two likely causes: formal PLOS academic abstracts lack strong sentence-cadence contrast, and `50` pairs over `2` epochs saturated (`train_loss=0.0511`) without shifting underlying prose rhythm.
+
+## FN-04: Combined Entropy + Cliché DPO-286 (`dpo_286_combined`) Tripped the `-3/50` Reasoning Guardrail
+**Experiment:** `v0.3.0` Stage 3B, `Qwen/Qwen3-4B`, Colab `A100`, `286` pairs (`200` audited style + `86` replay), `30` eval prompts x `3` seeds, greedy `GSM8K-50` ([v03_stage3_dpo_ablation_results.json](../../reports/v03_stage3_dpo_ablation_results.json)).
+
+### Result
+- **`dpo_286_standard`:** `46/50 (-1)`, `11.240 [9.681, 12.755]` clichés/1k, `0.234 [0.221, 0.248]` burstiness (scaling `50 -> 286` did not improve style).
+- **`dpo_286_entropy_only` (`lambda_ent=0.15`):** `45/50 (-2)`, `11.259` clichés/1k, `0.273` burstiness.
+- **`dpo_286_cliche_only` (`lambda_cliche=0.50`):** `46/50 (-1)`, `10.255` clichés/1k, `0.232` burstiness.
+- **`dpo_286_combined` (`0.15 / 0.50`):** Cut clichés by **`46.7%`** (`12.456 -> 6.639 [5.519, 7.892]`) and lifted burstiness (`0.234 -> 0.292 [0.271, 0.311]`), **but dropped `GSM8K-50` from `47/50 -> 44/50` (`delta = -3`)**, crossing our preregistered `<= 2/50` guardrail.
+
+### Decision
+Log as unacceptable reasoning degradation on `Qwen3-4B` under the preregistered contract; carry `dpo_286_combined` forward to Stage 4 (`Qwen3-8B` and `Mistral-7B-Instruct-v0.3`) strictly to test whether larger/other models absorb the combined regularizer without crossing `-3/50`.
