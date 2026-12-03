@@ -316,7 +316,29 @@ def train_stage3_dpo(
             prompt_ids = inputs.get("prompt_input_ids")
             prompt_mask = inputs.get("prompt_attention_mask")
 
-            if chosen_ids is not None and chosen_labels is not None:
+            if "input_ids" in inputs and "completion_mask" in inputs:
+                # TRL 1.19+ concatenates [chosen; rejected] along dim=0.
+                all_ids = inputs["input_ids"]
+                all_comp_mask = inputs["completion_mask"]
+                all_attn_mask = inputs.get("attention_mask")
+                chosen_ids = all_ids.chunk(2, dim=0)[0]
+                chosen_comp_mask = all_comp_mask.chunk(2, dim=0)[0]
+                chosen_attn = (
+                    all_attn_mask.chunk(2, dim=0)[0] if all_attn_mask is not None else None
+                )
+                chosen_labels = chosen_ids.masked_fill(chosen_comp_mask == 0, -100)
+                fwd = model(input_ids=chosen_ids, attention_mask=chosen_attn)
+                reg_loss, _ = compute_regularizer_loss(
+                    fwd.logits,
+                    chosen_labels,
+                    cliche_token_ids,
+                    entropy_target_nats=stage3_cfg.entropy_target_nats,
+                    lambda_ent=stage3_cfg.lambda_ent,
+                    lambda_cliche=stage3_cfg.lambda_cliche,
+                )
+                loss_val = loss_val + reg_loss.to(loss_val.dtype)
+                reg_steps_applied += 1
+            elif chosen_ids is not None and chosen_labels is not None:
                 fwd = model(input_ids=chosen_ids, attention_mask=chosen_mask)
                 reg_loss, _ = compute_regularizer_loss(
                     fwd.logits,
