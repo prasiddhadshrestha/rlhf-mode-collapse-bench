@@ -84,3 +84,33 @@ We isolate data scale (`50 -> 286` pairs) separately from loss regularization (`
 | **Stage 3: Weight Adaptation (`DPO`)** *(`A100`)* | On `Qwen3-4B`: `dpo_286_standard`, `dpo_286_entropy_only`, `dpo_286_cliche_only`, `dpo_286_combined` (after verifying gradient behavior of custom regularizers). | Isolates scale (`50 -> 286`) and each regularizer cleanly. |
 | **Stage 4: Generalization** *(`A100`)* | Take only the strongest `KV` variant and strongest `DPO` variant from Stages 2-3 and test against own baselines on `Qwen3-8B` and `Mistral-7B-Instruct-v0.3`. | Avoids running noisy full-matrix sweeps before earlier stages justify them. |
 | **Stage 5: Blind Human + Judge Eval** | `30` blind human pairwise comparisons + paired `Qwen3-14B` order-swapped judge across Naturalness, Specificity, and Flow. | Confirms whether metric gains match actual reading quality. |
+
+*(Scope Note: Because Stage 2 explores `KV` on `Qwen3-8B` and Stage 3 explores `DPO` on `Qwen3-4B`, only Stage 4 supports direct head-to-head "outperformed under matched conditions" claims. Passing `41+` `pytest` and `ruff check .` establishes software hygiene, not experimental validity.)*
+
+---
+
+## 5. Preregistered Decision Thresholds & Metric Hierarchy
+
+*These thresholds are frozen before running Stage 2 and must not be altered after observing experimental outcomes.*
+
+### 1. Primary Human Evaluation: Naturalness
+- **Primary endpoint:** Overall human preference for naturalness.
+- **Secondary endpoints:** Specificity and sentence flow.
+- **Sample:** `30` blind, independently judged response pairs.
+- Each judgment is classified as `intervention win`, `baseline win`, or `tie`.
+- **Primary preference rate:** `intervention wins / (intervention wins + baseline wins)`.
+- Require at least `20` decisive comparisons (non-ties) for the primary endpoint to be interpretable.
+- **Minimum meaningful improvement:** `>= 65%` intervention preference among decisive comparisons.
+- Report raw `win/loss/tie` counts, preference rate, and uncertainty. Ties are reported separately and never silently discarded.
+- Crossing `65%` is evidence of a practically meaningful preference signal, not proof of universal superiority.
+
+### 2. Reasoning Preservation: `GSM8K-50`
+- Compare each intervention against its own model's baseline using the exact same `50` questions, prompts, decoding settings, and scoring procedure.
+- Report raw correct counts (`k/50`) and question-level paired differences.
+- **Maximum acceptable point-estimate degradation:** `2` questions out of `50` (`4` percentage points).
+- A decline of `3` or more questions out of `50` is classified as unacceptable reasoning degradation.
+- Remaining within this `0 to -2 / 50` tolerance does not establish statistical equivalence or general reasoning preservation.
+
+### 3. Explicit Metric Hierarchy (If Automated Clichés & Human Preference Diverge)
+- **Human preference for naturalness + reasoning guardrail (`<= 2/50` drop) outranks automated stylometric proxies.**
+- If an intervention passes the `GSM8K-50` guardrail and achieves `>= 65%` decisive human preference for naturalness while `cliche_per_1k` worsens, it is **classified as a human-naturalness winner** AND **triggers a diagnostic audit of why the cliché lexicon diverged from human judgment** (reported transparently as a mixed metric outcome, never spun as an across-the-board win).
