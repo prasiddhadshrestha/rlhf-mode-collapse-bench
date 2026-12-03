@@ -74,3 +74,54 @@ def aggregate_seed_runs(
         vals = [float(row[key]) for row in seed_metrics if key in row]
         summary[key] = bootstrap_ci(vals, n_resamples=n_resamples, seed=seed)
     return summary
+
+
+def question_level_bootstrap_ci(
+    correct_flags: list[bool],
+    n_resamples: int = 2000,
+    confidence: float = 0.95,
+    seed: int = 42,
+) -> dict[str, float | int]:
+    """Compute raw k/n accuracy and question-level bootstrap 95% CI."""
+    if not correct_flags:
+        raise ValueError("correct_flags must not be empty.")
+    numeric = [1.0 if flag else 0.0 for flag in correct_flags]
+    ci = bootstrap_ci(numeric, n_resamples=n_resamples, confidence=confidence, seed=seed)
+    correct = sum(1 for flag in correct_flags if flag)
+    return {
+        "correct": correct,
+        "total": len(correct_flags),
+        "accuracy": ci.mean,
+        "lower": ci.lower,
+        "upper": ci.upper,
+    }
+
+
+def paired_question_diff_ci(
+    baseline_flags: list[bool],
+    intervention_flags: list[bool],
+    n_resamples: int = 2000,
+    confidence: float = 0.95,
+    seed: int = 42,
+) -> dict[str, float | int]:
+    """Compute paired question-level delta (intervention - baseline) and bootstrap CI."""
+    if len(baseline_flags) != len(intervention_flags):
+        raise ValueError("baseline_flags and intervention_flags must have identical length.")
+    if not baseline_flags:
+        raise ValueError("Paired question flags must not be empty.")
+    diffs = [
+        float(int(after) - int(before))
+        for before, after in zip(baseline_flags, intervention_flags, strict=True)
+    ]
+    ci = bootstrap_ci(diffs, n_resamples=n_resamples, confidence=confidence, seed=seed)
+    base_hits = sum(1 for flag in baseline_flags if flag)
+    int_hits = sum(1 for flag in intervention_flags if flag)
+    return {
+        "baseline_correct": base_hits,
+        "intervention_correct": int_hits,
+        "delta_questions": int_hits - base_hits,
+        "total": len(baseline_flags),
+        "mean_diff": ci.mean,
+        "lower": ci.lower,
+        "upper": ci.upper,
+    }

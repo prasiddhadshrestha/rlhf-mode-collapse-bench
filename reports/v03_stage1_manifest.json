@@ -1,0 +1,103 @@
+{
+  "contract_version": "v0.3.0-stage1",
+  "git_commit": "8e83b6b",
+  "system_prompts": {
+    "essay": "You are a thoughtful essayist. Respond with plain prose paragraphs only.",
+    "reasoning": "Answer concisely and follow formatting exactly."
+  },
+  "decoding": {
+    "essay": {
+      "do_sample": true,
+      "temperature": 0.75,
+      "top_p": 0.92,
+      "max_new_tokens": 260
+    },
+    "reasoning": {
+      "do_sample": false,
+      "max_new_tokens": 128
+    }
+  },
+  "seeds": {
+    "training_seeds": [
+      42
+    ],
+    "generation_seeds": [
+      42,
+      1337,
+      2026
+    ]
+  },
+  "thresholds": {
+    "human_primary_endpoint": "overall_preference_for_naturalness",
+    "human_secondary_endpoints": [
+      "specificity",
+      "sentence_flow"
+    ],
+    "human_total_pairs": 30,
+    "human_min_decisive_pairs": 20,
+    "human_min_decisive_preference_rate": 0.65,
+    "gsm8k_total_questions": 50,
+    "gsm8k_max_drop_questions": 2
+  },
+  "corpora": {
+    "eval": {
+      "count": 30,
+      "min_year": 2017,
+      "max_year": 2022,
+      "licenses": {
+        "CC-BY-4.0": 30
+      },
+      "fingerprint_sha256": "31de47ac414851db"
+    },
+    "train": {
+      "count": 300,
+      "min_year": 2016,
+      "max_year": 2022,
+      "licenses": {
+        "CC-BY-4.0": 300
+      },
+      "fingerprint_sha256": "f4eda48f4f9c0c83"
+    },
+    "disjoint_verified": true
+  },
+  "eval_prompts": {
+    "count": 30,
+    "sha256": "327d647bbe257d95",
+    "ids": [
+      "plos_0001",
+      "plos_0002",
+      "plos_0003",
+      "plos_0004",
+      "plos_0005",
+      "plos_0006",
+      "plos_0007",
+      "plos_0008",
+      "plos_0009",
+      "plos_0010",
+      "plos_0011",
+      "plos_0012",
+      "plos_0013",
+      "plos_0014",
+      "plos_0015",
+      "plos_0016",
+      "plos_0017",
+      "plos_0018",
+      "plos_0019",
+      "plos_0020",
+      "plos_0021",
+      "plos_0022",
+      "plos_0023",
+      "plos_0024",
+      "plos_0025",
+      "plos_0026",
+      "plos_0027",
+      "plos_0028",
+      "plos_0029",
+      "plos_0030"
+    ]
+  },
+  "reasoning_suite": {
+    "count": 50,
+    "sha256": "7c8b728fc942801c"
+  }
+}

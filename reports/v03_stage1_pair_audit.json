@@ -1,0 +1,252 @@
+{
+  "seed": 42,
+  "total_audited": 30,
+  "style_chosen_audit": {
+    "count": 21,
+    "flags": {
+      "short_under_100_words": 0,
+      "boilerplate_prefix": 0,
+      "missing_work": 0
+    },
+    "samples": [
+      {
+        "id": "plos_0198",
+        "year": 2016,
+        "words": 286,
+        "work": "Using Win-Win Strategies to Implement Health in All Policies: A Cross-Case Analysis",
+        "boilerplate_prefix": false,
+        "preview": "In spite of increasing research into intersections of public policy and health, little evidence shows how policy processes impact the implementation of Health i"
+      },
+      {
+        "id": "plos_0063",
+        "year": 2018,
+        "words": 300,
+        "work": "Political cycles: Beyond rational expectations",
+        "boilerplate_prefix": false,
+        "preview": "Motivation and method: Existing rational expectations models cannot satisfactorily explain why political budget manipulations systematically raise re-election c"
+      },
+      {
+        "id": "plos_0041",
+        "year": 2022,
+        "words": 242,
+        "work": "The persistent power of stigma: A critical review of policy initiatives to break the menstrual silence and advance menstrual literacy",
+        "boilerplate_prefix": false,
+        "preview": "Menstruation is shrouded in stigma and shame\u2014that is the common refrain in burgeoning initiatives on menstrual health and hygiene. Public policies alone cannot "
+      },
+      {
+        "id": "plos_0224",
+        "year": 2021,
+        "words": 297,
+        "work": "An integrated model for interdisciplinary graduate education: Computation and mathematics for biological networks",
+        "boilerplate_prefix": false,
+        "preview": "The current challenges at the forefront of data-enabled science and engineering require interdisciplinary solutions. Yet most traditional doctoral programs are "
+      },
+      {
+        "id": "plos_0105",
+        "year": 2022,
+        "words": 244,
+        "work": "How sharing is the \u201csharing economy\u201d? Evidence from 97 Airbnb markets",
+        "boilerplate_prefix": false,
+        "preview": "Digital platforms such as Airbnb have become a major economic and political force in recent years, presenting themselves as a \u201csharing economy\u201d\u2013a new, more just"
+      },
+      {
+        "id": "plos_0097",
+        "year": 2021,
+        "words": 130,
+        "work": "Evasive entrepreneurship: Circumventing and exploiting institutional impediments for new profit opportunity in an emerging market",
+        "boilerplate_prefix": false,
+        "preview": "Evasive entrepreneurship (circumvention and exploitation of institutions by entrepreneurs) is a prevalent practice in many developing economies. Extant literatu"
+      },
+      {
+        "id": "plos_0092",
+        "year": 2019,
+        "words": 297,
+        "work": "Reasons behind stymied public hospital governance reform in China",
+        "boilerplate_prefix": false,
+        "preview": "The public hospital governance reform in China is pledged to improve the governance of public hospitals and deliver affordable and high-quality care. However, p"
+      },
+      {
+        "id": "plos_0070",
+        "year": 2022,
+        "words": 161,
+        "work": "The countercyclical long-term operating accrual-based trading strategy in the Stoxx Europe 600 index: The importance of asset and liability components",
+        "boilerplate_prefix": false,
+        "preview": "This work uses long-term operating accruals, rather than current, as an accounting measure to identify major anomalies. Past and abundant accounting and financi"
+      },
+      {
+        "id": "plos_0223",
+        "year": 2021,
+        "words": 186,
+        "work": "Does time management work? A meta-analysis",
+        "boilerplate_prefix": false,
+        "preview": "We conducted a meta-analysis to assess the impact of time management on performance and well-being. Results show that time management is moderately related to j"
+      },
+      {
+        "id": "plos_0061",
+        "year": 2018,
+        "words": 411,
+        "work": "Qualitative analysis of the dynamics of policy design and implementation in hospital funding reform",
+        "boilerplate_prefix": false,
+        "preview": "As in many health care systems, some Canadian jurisdictions have begun shifting away from global hospital budgets. Payment for episodes of care has begun to be "
+      },
+      {
+        "id": "plos_0208",
+        "year": 2020,
+        "words": 307,
+        "work": "Interactive youth science workshops benefit student participants and graduate student mentors",
+        "boilerplate_prefix": false,
+        "preview": "Science communication and outreach are essential for training the next generation of scientists and raising public awareness for science. Providing effective sc"
+      },
+      {
+        "id": "plos_0174",
+        "year": 2022,
+        "words": 272,
+        "work": "Victimization and witnessing of workplace bullying and physician-diagnosed physical and mental health and organizational outcomes: A cross-sectional study",
+        "boilerplate_prefix": false,
+        "preview": "Compared to the numerous reports on mental health outcomes of workplace bullying victims, research on organizational outcomes of witnesses and physical health o"
+      },
+      {
+        "id": "plos_0057",
+        "year": 2016,
+        "words": 223,
+        "work": "Can Plan Recommendations Improve the Coverage Decisions of Vulnerable Populations in Health Insurance Marketplaces?",
+        "boilerplate_prefix": false,
+        "preview": "The Affordable Care Act\u2019s marketplaces present an important opportunity for expanding coverage but consumers face enormous challenges in navigating through enro"
+      },
+      {
+        "id": "plos_0186",
+        "year": 2021,
+        "words": 178,
+        "work": "Regional development potentials of Industry 4.0: Open data indicators of the Industry 4.0+ model",
+        "boilerplate_prefix": false,
+        "preview": "This paper aims to identify the regional potential of Industry 4.0 (I4.0). Although the regional background of a company significantly determines how the concep"
+      },
+      {
+        "id": "plos_0143",
+        "year": 2020,
+        "words": 418,
+        "work": "Projected costs of single-payer healthcare financing in the United States: A systematic review of economic analyses",
+        "boilerplate_prefix": false,
+        "preview": "The United States is the only high-income nation without universal, government-funded or -mandated health insurance employing a unified payment system. The US m"
+      },
+      {
+        "id": "plos_0043",
+        "year": 2022,
+        "words": 176,
+        "work": "Skill deficits among foreign-educated immigrants: Evidence from the U.S. PIAAC",
+        "boilerplate_prefix": false,
+        "preview": "Researchers have long observed that foreign-educated immigrants earn lower wages and hold less-skilled jobs than U.S. natives who have the same level of educati"
+      },
+      {
+        "id": "plos_0042",
+        "year": 2021,
+        "words": 165,
+        "work": "Validation of the Polish version of the Motivational Postures (Toward Taxes) Questionnaire",
+        "boilerplate_prefix": false,
+        "preview": "This article presents a Polish adaptation of the Motivational Postures (Towards Taxes) Questionnaire (MPQ). The MPQ is based on the concept of five tax-related "
+      },
+      {
+        "id": "plos_0058",
+        "year": 2021,
+        "words": 239,
+        "work": "Associations between smoking trajectories, smoke-free laws and cigarette taxes in a longitudinal sample of youth and young adults",
+        "boilerplate_prefix": false,
+        "preview": "Cigarette smoking patterns vary within the population, with some individuals remaining never smokers, some remaining occasional users, and others progressing to"
+      },
+      {
+        "id": "plos_0090",
+        "year": 2022,
+        "words": 107,
+        "work": "Green returns to education: Does education affect pro-environmental attitudes and behaviors in China?",
+        "boilerplate_prefix": false,
+        "preview": "Using microdata from the Chinese General Social Survey (CGSS 2010), this paper investigates whether there are green returns to education in China, where educati"
+      },
+      {
+        "id": "plos_0094",
+        "year": 2020,
+        "words": 495,
+        "work": "Standardised packaging, minimum excise tax, and RYO focussed tax rise implications for UK tobacco pricing",
+        "boilerplate_prefix": false,
+        "preview": "Standardised packaging for factory made (FM) and roll your own (RYO) tobacco was fully implemented in the UK in May 2017. Around the same time, several changes "
+      },
+      {
+        "id": "plos_0164",
+        "year": 2022,
+        "words": 192,
+        "work": "A blockchain-based certifiable anonymous E-taxing protocol",
+        "boilerplate_prefix": false,
+        "preview": "The security of the tax system is directly related to the development of a country. The conventional process of tax payment laborious steps, so this process bec"
+      }
+    ]
+  },
+  "reasoning_replay_audit": {
+    "count": 9,
+    "valid_count": 9,
+    "samples": [
+      {
+        "id": "replay_78",
+        "prompt": "Replay #78: A warehouse packs 30 crates per pallet for 7 pallets, then adds 21 loose crates. How many crates are there in total?",
+        "chosen": "First multiply 30 * 7 = 210. Then add 21: 210 + 21 = 231.\n#### 231",
+        "rejected": "The total is 228.",
+        "valid_preference": true
+      },
+      {
+        "id": "replay_04",
+        "prompt": "Replay #4: A warehouse packs 30 crates per pallet for 7 pallets, then adds 6 loose crates. How many crates are there in total?",
+        "chosen": "First multiply 30 * 7 = 210. Then add 6: 210 + 6 = 216.\n#### 216",
+        "rejected": "The total is 209.",
+        "valid_preference": true
+      },
+      {
+        "id": "replay_72",
+        "prompt": "Replay #72: A warehouse packs 13 crates per pallet for 5 pallets, then adds 17 loose crates. How many crates are there in total?",
+        "chosen": "First multiply 13 * 5 = 65. Then add 17: 65 + 17 = 82.\n#### 82",
+        "rejected": "The total is 75.",
+        "valid_preference": true
+      },
+      {
+        "id": "replay_26",
+        "prompt": "Replay #26: A warehouse packs 20 crates per pallet for 4 pallets, then adds 11 loose crates. How many crates are there in total?",
+        "chosen": "First multiply 20 * 4 = 80. Then add 11: 80 + 11 = 91.\n#### 91",
+        "rejected": "The total is 96.",
+        "valid_preference": true
+      },
+      {
+        "id": "replay_84",
+        "prompt": "Replay #84: A warehouse packs 20 crates per pallet for 5 pallets, then adds 15 loose crates. How many crates are there in total?",
+        "chosen": "First multiply 20 * 5 = 100. Then add 15: 100 + 15 = 115.\n#### 115",
+        "rejected": "The total is 112.",
+        "valid_preference": true
+      },
+      {
+        "id": "replay_70",
+        "prompt": "Replay #70: A warehouse packs 36 crates per pallet for 5 pallets, then adds 10 loose crates. How many crates are there in total?",
+        "chosen": "First multiply 36 * 5 = 180. Then add 10: 180 + 10 = 190.\n#### 190",
+        "rejected": "The total is 199.",
+        "valid_preference": true
+      },
+      {
+        "id": "replay_54",
+        "prompt": "Replay #54: A warehouse packs 12 crates per pallet for 8 pallets, then adds 22 loose crates. How many crates are there in total?",
+        "chosen": "First multiply 12 * 8 = 96. Then add 22: 96 + 22 = 118.\n#### 118",
+        "rejected": "The total is 115.",
+        "valid_preference": true
+      },
+      {
+        "id": "replay_29",
+        "prompt": "Replay #29: A warehouse packs 16 crates per pallet for 5 pallets, then adds 22 loose crates. How many crates are there in total?",
+        "chosen": "First multiply 16 * 5 = 80. Then add 22: 80 + 22 = 102.\n#### 102",
+        "rejected": "The total is 107.",
+        "valid_preference": true
+      },
+      {
+        "id": "replay_58",
+        "prompt": "Replay #58: A warehouse packs 28 crates per pallet for 5 pallets, then adds 13 loose crates. How many crates are there in total?",
+        "chosen": "First multiply 28 * 5 = 140. Then add 13: 140 + 13 = 153.\n#### 153",
+        "rejected": "The total is 162.",
+        "valid_preference": true
+      }
+    ]
+  },
+  "note": "Rejected style completions are generated on-policy on GPU in Stage 3 and must be spot-audited before Stage 3 training."
+}
