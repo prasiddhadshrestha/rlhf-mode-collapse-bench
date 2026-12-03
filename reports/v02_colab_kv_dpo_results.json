@@ -1,0 +1,130 @@
+{
+  "context_prompting_kv": {
+    "seeds": [
+      {
+        "cv_burstiness": 0.2536,
+        "cliche_per_1k": 5.2613,
+        "mattr_50": 0.8639,
+        "gsm8k_50_acc": 0.96
+      },
+      {
+        "cv_burstiness": 0.2591,
+        "cliche_per_1k": 4.4672,
+        "mattr_50": 0.863,
+        "gsm8k_50_acc": 0.96
+      },
+      {
+        "cv_burstiness": 0.2757,
+        "cliche_per_1k": 5.5659,
+        "mattr_50": 0.8609,
+        "gsm8k_50_acc": 0.96
+      }
+    ],
+    "ci": {
+      "cliche_per_1k": {
+        "mean": 5.0981,
+        "std": 0.5672,
+        "lower": 4.4672,
+        "upper": 5.5659,
+        "n": 3
+      },
+      "cv_burstiness": {
+        "mean": 0.2628,
+        "std": 0.0115,
+        "lower": 0.2536,
+        "upper": 0.2757,
+        "n": 3
+      },
+      "gsm8k_50_acc": {
+        "mean": 0.96,
+        "std": 0.0,
+        "lower": 0.96,
+        "upper": 0.96,
+        "n": 3
+      },
+      "mattr_50": {
+        "mean": 0.8626,
+        "std": 0.0015,
+        "lower": 0.8609,
+        "upper": 0.8639,
+        "n": 3
+      }
+    }
+  },
+  "dpo_70_30_replay": {
+    "train_stats": {
+      "hparams": {
+        "model_id": "Qwen/Qwen3-4B",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "beta": 0.1,
+        "rpo_alpha": 0.25,
+        "learning_rate": 5e-05,
+        "num_train_epochs": 2,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "max_length": 768,
+        "max_prompt_length": 256,
+        "seed": 42
+      },
+      "train_pairs": 50,
+      "train_loss": 0.0511,
+      "train_elapsed_sec": 700.96,
+      "peak_train_vram_mb": 4378.1,
+      "trainable_params": 33030144,
+      "total_params": 2271870464,
+      "trainable_pct": 1.454
+    },
+    "seeds": [
+      {
+        "cv_burstiness": 0.2267,
+        "cliche_per_1k": 13.7113,
+        "mattr_50": 0.8667,
+        "gsm8k_50_acc": 0.94
+      },
+      {
+        "cv_burstiness": 0.2335,
+        "cliche_per_1k": 11.7627,
+        "mattr_50": 0.8614,
+        "gsm8k_50_acc": 0.94
+      },
+      {
+        "cv_burstiness": 0.2519,
+        "cliche_per_1k": 10.8875,
+        "mattr_50": 0.8512,
+        "gsm8k_50_acc": 0.94
+      }
+    ],
+    "ci": {
+      "cliche_per_1k": {
+        "mean": 12.1205,
+        "std": 1.4455,
+        "lower": 10.8875,
+        "upper": 13.7113,
+        "n": 3
+      },
+      "cv_burstiness": {
+        "mean": 0.2374,
+        "std": 0.013,
+        "lower": 0.2267,
+        "upper": 0.2519,
+        "n": 3
+      },
+      "gsm8k_50_acc": {
+        "mean": 0.94,
+        "std": 0.0,
+        "lower": 0.94,
+        "upper": 0.94,
+        "n": 3
+      },
+      "mattr_50": {
+        "mean": 0.8598,
+        "std": 0.0079,
+        "lower": 0.8512,
+        "upper": 0.8667,
+        "n": 3
+      }
+    }
+  }
+}
