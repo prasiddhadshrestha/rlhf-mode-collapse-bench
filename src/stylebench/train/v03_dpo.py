@@ -289,6 +289,8 @@ def train_stage3_dpo(
     if "rpo_alpha" in valid_fields:
         dpo_kwargs["rpo_alpha"] = cfg.rpo_alpha
 
+    reg_steps_applied = 0
+
     class RegularizedDPOTrainer(DPOTrainer):
         def compute_loss(
             self,
@@ -297,6 +299,7 @@ def train_stage3_dpo(
             return_outputs: bool = False,
             num_items_in_batch: int | None = None,
         ) -> Any:
+            nonlocal reg_steps_applied
             base_out = super().compute_loss(
                 model,
                 inputs,
@@ -310,6 +313,9 @@ def train_stage3_dpo(
             chosen_ids = inputs.get("chosen_input_ids")
             chosen_mask = inputs.get("chosen_attention_mask")
             chosen_labels = inputs.get("chosen_labels")
+            prompt_ids = inputs.get("prompt_input_ids")
+            prompt_mask = inputs.get("prompt_attention_mask")
+
             if chosen_ids is not None and chosen_labels is not None:
                 fwd = model(input_ids=chosen_ids, attention_mask=chosen_mask)
                 reg_loss, _ = compute_regularizer_loss(
@@ -321,6 +327,29 @@ def train_stage3_dpo(
                     lambda_cliche=stage3_cfg.lambda_cliche,
                 )
                 loss_val = loss_val + reg_loss.to(loss_val.dtype)
+                reg_steps_applied += 1
+            elif prompt_ids is not None and chosen_ids is not None:
+                full_ids = torch.cat([prompt_ids, chosen_ids], dim=1)
+                if prompt_mask is not None and chosen_mask is not None:
+                    full_mask = torch.cat([prompt_mask, chosen_mask], dim=1)
+                else:
+                    full_mask = None
+                prompt_ignore = torch.full_like(prompt_ids, -100)
+                comp_labels = chosen_ids.clone()
+                if chosen_mask is not None:
+                    comp_labels = comp_labels.masked_fill(chosen_mask == 0, -100)
+                full_labels = torch.cat([prompt_ignore, comp_labels], dim=1)
+                fwd = model(input_ids=full_ids, attention_mask=full_mask)
+                reg_loss, _ = compute_regularizer_loss(
+                    fwd.logits,
+                    full_labels,
+                    cliche_token_ids,
+                    entropy_target_nats=stage3_cfg.entropy_target_nats,
+                    lambda_ent=stage3_cfg.lambda_ent,
+                    lambda_cliche=stage3_cfg.lambda_cliche,
+                )
+                loss_val = loss_val + reg_loss.to(loss_val.dtype)
+                reg_steps_applied += 1
             return (loss_val, outputs) if return_outputs else loss_val
 
     trainer = RegularizedDPOTrainer(
@@ -358,6 +387,7 @@ def train_stage3_dpo(
         "hparams": cfg.to_dict(),
         "cliche_token_id_count": len(cliche_token_ids),
         "train_pairs": len(pairs),
+        "reg_steps_applied": reg_steps_applied,
         "train_loss": round(float(train_result.training_loss), 4),
         "train_elapsed_sec": round(elapsed, 2),
         "peak_train_vram_mb": round(peak_vram_mb, 1),
