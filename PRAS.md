@@ -43,7 +43,59 @@ The project must distinguish measured behavior from the causal explanation for t
 | `train/replay.py` & `dpo.py` | `UNDERSTOOD` *(replay mixer)* / `PARTIAL` *(DPO)* | Understand the `70/30` style/math mix and the test-set anti-cheating check. | [04-replay.md](docs/pras/04-replay.md) |
 | `train/reasoning_eval.py` | `UNDERSTOOD` | Verified `50`-item word-problem IQ suite and `128`-token headroom. | [05-eval-and-runner.md](docs/pras/05-eval-and-runner.md) |
 | `v02_runner.py` | `UNDERSTOOD` | Verified CPU preflight checklist wiring corpus, seeds, TTT grid, and `70/30` DPO mix. | [05-eval-and-runner.md](docs/pras/05-eval-and-runner.md) |
-| **Failure Nodes** | `ACTIVE` | Logged the Colab `Params4bit`/symbol bug (`FN-01`) and the negative `v0.2.0` gentle-TTT `T4` result (`FN-02`). | [failure-nodes.md](docs/pras/failure-nodes.md) |
+| **Failure Nodes** | `ACTIVE` | Logged Colab `Params4bit`/symbol mismatch (`FN-01`), negative `v0.2.0` gentle-TTT (`FN-02`), and `70/30` DPO (`FN-03`). | [failure-nodes.md](docs/pras/failure-nodes.md) |
+
+---
+
+## v0.2.0 GPU Findings: Context Prompting Leads
+
+**Model:** `Qwen/Qwen3-4B`
+**Hardware:** Google Colab `T4`
+**Seeds:** `3` (`42, 1337, 2026`)
+
+### Matched Protocol
+
+All three interventions were evaluated under the same `ESSAY_SYS` prompt, temperature `0.75`, greedy `GSM8K-50` evaluation, and `15` PLOS prompts.
+
+| Condition | Burstiness | Clichés / 1k | MATTR-50 | GSM8K-50 |
+| :--- | :--- | :--- | :--- | :--- |
+| RLHF baseline | `0.235` | `13.830` | `0.869` | `96%` |
+| Context prompting | `0.263` | `5.098` | `0.863` | `96%` |
+| DPO + reasoning replay | `0.237` | `12.121` | `0.860` | `94%` |
+
+### Main Finding
+
+Context prompting reduced measured cliché density by `63.1%` while preserving the baseline `GSM8K-50` score.
+
+Burstiness increased (`0.235 -> 0.263`), while `MATTR-50` declined slightly (`0.869 -> 0.863`). The intervention therefore improved some measured stylistic characteristics, not every dimension of stylistic diversity.
+
+DPO with reasoning replay produced a smaller reduction in cliché density (`13.830 -> 12.121`) and a two-percentage-point decline in observed reasoning accuracy (`96% -> 94%`).
+
+### Failure Nodes
+
+- **v0.1.0 TTT baseline:** Aggressive 8-step TTT (`1.5e-4`) overfit the reference chunk (`PPL 36.94 -> 63.36`).
+- **FN-01:** First-pass Colab notebook symbol (`score_document`) and 4-bit `Params4bit` vs. `InPlaceTTTAdapter.adapt()` mismatch.
+- **FN-02:** Gentle TTT (`1-3` steps @ `5e-5`) did not meaningfully improve measured style metrics; reasoning accuracy point estimates declined with additional steps.
+- **FN-03:** `70/30` DPO with reasoning replay produced limited stylistic improvement and did not fully preserve measured reasoning accuracy.
+
+### Experimental Integrity
+
+The `v0.2.0` TTT sweep used a different evaluation protocol: no system prompt, temperature `0.8`, and sampled `GSM8K` generation (`56.7% -> 54.0%`).
+
+Its scores must not be directly compared with the matched-protocol results.
+
+### Current Interpretation
+
+Context prompting is the strongest intervention tested so far. It changes generation behavior without directly modifying model weights.
+
+The results motivate further investigation into whether contextual stylistic guidance can improve naturalness and writing quality beyond reducing measured cliché frequency.
+
+### Remaining Questions
+
+1. Does the improvement generalize to unseen writing prompts?
+2. Does it improve human-perceived naturalness, flow, and specificity?
+3. How sensitive are the results to the examples supplied in context?
+4. Can the observed improvements be reproduced on another model?
 
 ---
 
