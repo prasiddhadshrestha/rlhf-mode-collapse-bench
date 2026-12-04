@@ -8,6 +8,12 @@ Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylo
 
 ---
 
+## The Intuition (30 Seconds)
+
+Training an LLM to be polite and helpful via RLHF makes it safer, but it also flattens its writing into repetitive corporate templates (*"delve"*, *"moreover"*, uniform sentence lengths). This project tests whether you can recover natural human prose **without breaking the model's math reasoning (`GSM8K-50`)** across prompting (`KV`) and weight updates (`TTT`, `DPO`), and then checks whether automated style metrics actually match what a blind human reader prefers.
+
+---
+
 ## System Architecture
 
 ```mermaid
@@ -29,6 +35,11 @@ flowchart LR
 3. **Few-Shot Context Prompting Beat Small-N Weight Updates on the Memory Ladder (Module 3, NVIDIA T4):** At small adaptation scale (`2` style references / `20` DPO pairs), `context_prompting_kv` was the only tier that decisively broke the `0.28` ceiling (`0.273 -> 0.362`, `+32.6%`), cut RLHF cliches by **79.7%** (`3.84 -> 0.78 / 1k`), took `0s` adaptation, and kept `100%` (`8/8` non-truncated) reasoning accuracy.
 4. **Honest Failure Modes Caught in Weight-Level Tiers:** Naive 8-step `In-Place-TTT` without meta-pretrained initialization memorized the 510-token chunk (`loss 3.74 -> 0.0855`, held-out PPL `36.94 -> 63.36`), while small-N (`n=20`) `QLoRA + On-Policy DPO` saturated in 2 steps (`0.693 -> 0.000`). Both weight-update tiers lost 2 of 8 clean reasoning questions (`8/8 -> 6/8`), though `QLoRA + DPO` was the only weight intervention that raised next-token entropy (`1.9714 -> 2.0961`).
 5. **`v0.3.0` Preregistered Ablations & Blind Human Goodhart Finding (`Qwen3-8B`, `Mistral-7B`):** Scaling `DPO` (`50 -> 286` pairs) with combined entropy + cliché regularizers cut clichés by **46.7%** on `Qwen3-4B`, but tripped the `GSM8K-50` guardrail (`-3/50`, `FN-04`), collapsed `MATTR-50` (`0.722`) on `Qwen3-8B`, and failed to transfer to `Mistral-7B` (`FN-05`). Meanwhile `kv_high_burstiness` scaled cleanly to `Qwen3-8B` on automated metrics (`-75.6%` clichés, `-1/50` `GSM8K-50`), yet a **30-pair blind human eval (`FN-06`)** split **50.0% (`11` vs `11`, `FAIL` vs. `65%` gate)** on Naturalness (Sentence Flow improved to `65.0%`, while Specificity stayed `40.9%`), exposing a clean Goodhart gap between surface counters and human reading quality.
+
+### So What?
+- **Automated style counters can fool you (Goodhart's Law):** Cutting AI buzzwords and raising sentence-length variance improved rhythm (`65%` Flow), **not** overall human naturalness (`50%`) or specificity (`41%`).
+- **Prompting vs. weights:** Pushing model weights hard enough to shift style (`DPO-286`) repeatedly broke math (`-3/50`) or vocabulary (`MATTR 0.722`), whereas in-context steering (`KV`) protected reasoning on Qwen models while remaining cheap and reversible.
+- **Who benefits:** Any ML engineer or eval builder deciding whether to trust automated proxy metrics vs. running a blind human sanity check before claiming an alignment or style fix works.
 
 ---
 
