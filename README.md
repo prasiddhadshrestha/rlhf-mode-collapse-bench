@@ -1,9 +1,10 @@
 # rlhf-mode-collapse-bench (`stylebench`)
 
-Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylometric mode collapse** in `Qwen/Qwen3-4B` across **decoding physics** (`Temperature`, `Min-P`, `Logit Bias`), **in-context prompting** (`KV Cache`), **test-time fast weights** (first-principles `In-Place-TTT` on `mlp.down_proj`), and **slow adapter weights** (`QLoRA` + On-Policy `DPO`).
+Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylometric mode collapse** across `Qwen/Qwen3-4B`, `Qwen/Qwen3-8B`, and `mistralai/Mistral-7B-Instruct-v0.3` via **decoding physics** (`Temperature`, `Min-P`, `Logit Bias`), **in-context prompting** (`KV Cache`), **test-time fast weights** (first-principles `In-Place-TTT` on `mlp.down_proj`), **slow adapter weights** (`QLoRA` + On-Policy `DPO` with entropy/cliché regularizers), and **blind human evaluation**.
 
 * **License:** MIT
-* **Status:** `v0.2.0` Complete (`41/41` automated tests, `0` ruff warnings, Ubuntu Linux CI verified, reproducible Colab `T4`/`L4` 3-seed telemetry archived in `reports/`)
+* **Status:** `v0.3.0` (`Stages 1-5` Complete, `49/49` automated tests, `0` ruff warnings, Colab `T4`/`L4`/`A100` telemetry archived in `reports/`)
+* **Quick Links:** [2-Minute Plain-English Story](docs/pras/story.md) | [Failure Nodes (`FN-01` to `FN-06`)](docs/pras/failure-nodes.md) | [Plain-English Vocab](docs/pras/vocab.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
 
 ---
 
@@ -27,6 +28,7 @@ flowchart LR
 2. **Decoding Physics Hit a Hard Wall at `cv_burstiness ~= 0.28` (Module 2, NVIDIA L4):** Pre-RLHF `Qwen3-4B-Base` naturally matched human cadence (`0.541` vs. `0.547`, `0.00` cliches). RLHF cut burstiness in half (`0.284`), and neither high-temperature `Min-P` (`0.279`) nor `-3.0` Logit Bias across 58 cliche BPE tokens (`0.281`) recovered sentence-length variance.
 3. **Few-Shot Context Prompting Beat Small-N Weight Updates on the Memory Ladder (Module 3, NVIDIA T4):** At small adaptation scale (`2` style references / `20` DPO pairs), `context_prompting_kv` was the only tier that decisively broke the `0.28` ceiling (`0.273 -> 0.362`, `+32.6%`), cut RLHF cliches by **79.7%** (`3.84 -> 0.78 / 1k`), took `0s` adaptation, and kept `100%` (`8/8` non-truncated) reasoning accuracy.
 4. **Honest Failure Modes Caught in Weight-Level Tiers:** Naive 8-step `In-Place-TTT` without meta-pretrained initialization memorized the 510-token chunk (`loss 3.74 -> 0.0855`, held-out PPL `36.94 -> 63.36`), while small-N (`n=20`) `QLoRA + On-Policy DPO` saturated in 2 steps (`0.693 -> 0.000`). Both weight-update tiers lost 2 of 8 clean reasoning questions (`8/8 -> 6/8`), though `QLoRA + DPO` was the only weight intervention that raised next-token entropy (`1.9714 -> 2.0961`).
+5. **`v0.3.0` Preregistered Ablations & Blind Human Goodhart Finding (`Qwen3-8B`, `Mistral-7B`):** Scaling `DPO` (`50 -> 286` pairs) with combined entropy + cliché regularizers cut clichés by **46.7%** on `Qwen3-4B`, but tripped the `GSM8K-50` guardrail (`-3/50`, `FN-04`), collapsed `MATTR-50` (`0.722`) on `Qwen3-8B`, and failed to transfer to `Mistral-7B` (`FN-05`). Meanwhile `kv_high_burstiness` scaled cleanly to `Qwen3-8B` on automated metrics (`-75.6%` clichés, `-1/50` `GSM8K-50`), yet a **30-pair blind human eval (`FN-06`)** split **50.0% (`11` vs `11`, `FAIL` vs. `65%` gate)** on Naturalness (Sentence Flow improved to `65.0%`, while Specificity stayed `40.9%`), exposing a clean Goodhart gap between surface counters and human reading quality.
 
 ---
 
