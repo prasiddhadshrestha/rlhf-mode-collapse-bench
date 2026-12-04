@@ -138,6 +138,17 @@ Across `30` prompts x `3` seeds (`reports/v03_stage4_generalization_results.json
 
 ---
 
+## Stage 5 Findings: Blind Human Evaluation (`Qwen/Qwen3-8B`, `FN-06`)
+
+Across `30` blind randomized pairs (`matched_baseline` vs. `kv_high_burstiness`, seed `42`, `reports/v03_stage5_human_ratings.json`, `reports/v03_stage5_human_summary.json`):
+- **Primary Naturalness (`FAIL`):** `11` vs `11` (`50.00%`, `8` ties, Wilson 95% CI `[30.7%, 69.3%]`; initial pass before 1-pair `plos_0019` audit was `10` vs `12` = `45.45%`). Did not clear the preregistered `>= 65%` gate.
+- **Specificity (`FAIL`):** `9` vs `13` (`40.91%`, `8` ties, `[23.3%, 61.3%]`; initial `8` vs `14` = `36.36%`).
+- **Sentence Flow (`PASS`):** `13` vs `7` (`65.00%` on `20` decisive pairs, `10` ties, `[43.3%, 81.9%]`; initial `13` vs `8` = `61.90%`).
+- **Simple Observation:** Surface stylometry gains (`-75.6%` clichés, `+44.6%` burstiness) translated into better **Sentence Flow** (`65.0%`), but did not yield an overall **Naturalness** win (`50.0%`). Extreme burstiness (`0.75` on `plos_0004`) even caused choppy, slogan-like prose that the human rater rejected across all 3 dimensions.
+- **Human & Methodology Limitations:** Single annotator ($n=1$), small sample ($N=30$), and semantic fatigue from reading `60` ~175-word passages in one sitting (Trials 1-20: `60.0%` Naturalness, `15%` Flow ties; Trials 21-30: `14.3%` Naturalness, `60%` Flow ties). Future rounds must split into shorter `10-15` pair sessions with multiple independent raters.
+
+---
+
 ## What I Need to Own Before Tagging `v0.2.0` (Dec 16)
 1. Trace `corpus.py` and curate the real `2005–2022` `CC0`/`CC-BY` prose JSONL.
 2. Trace `stats.py` + `reasoning_eval.py` so I can defend every `v0.2.0` number and CI bar.

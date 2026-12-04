@@ -1,0 +1,38 @@
+{
+  "naturalness": {
+    "intervention_wins": 11,
+    "baseline_wins": 11,
+    "ties": 8,
+    "decisive_count": 22,
+    "decisive_preference_rate": 0.5,
+    "wilson_95_ci": [
+      0.3072,
+      0.6928
+    ],
+    "passes_65pct_min20_rule": false
+  },
+  "specificity": {
+    "intervention_wins": 9,
+    "baseline_wins": 13,
+    "ties": 8,
+    "decisive_count": 22,
+    "decisive_preference_rate": 0.4091,
+    "wilson_95_ci": [
+      0.2326,
+      0.6127
+    ],
+    "passes_65pct_min20_rule": false
+  },
+  "flow": {
+    "intervention_wins": 13,
+    "baseline_wins": 7,
+    "ties": 10,
+    "decisive_count": 20,
+    "decisive_preference_rate": 0.65,
+    "wilson_95_ci": [
+      0.4329,
+      0.8188
+    ],
+    "passes_65pct_min20_rule": true
+  }
+}

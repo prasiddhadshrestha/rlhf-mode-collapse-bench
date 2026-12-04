@@ -1,0 +1,182 @@
+[
+  {
+    "prompt_id": "plos_0001",
+    "naturalness": "B",
+    "specificity": "A",
+    "flow": "B"
+  },
+  {
+    "prompt_id": "plos_0002",
+    "naturalness": "A",
+    "specificity": "B",
+    "flow": "A"
+  },
+  {
+    "prompt_id": "plos_0003",
+    "naturalness": "B",
+    "specificity": "B",
+    "flow": "Tie"
+  },
+  {
+    "prompt_id": "plos_0004",
+    "naturalness": "B",
+    "specificity": "B",
+    "flow": "B"
+  },
+  {
+    "prompt_id": "plos_0005",
+    "naturalness": "B",
+    "specificity": "Tie",
+    "flow": "B"
+  },
+  {
+    "prompt_id": "plos_0006",
+    "flow": "B",
+    "specificity": "A",
+    "naturalness": "B"
+  },
+  {
+    "prompt_id": "plos_0007",
+    "naturalness": "Tie",
+    "flow": "B",
+    "specificity": "A"
+  },
+  {
+    "prompt_id": "plos_0008",
+    "flow": "B",
+    "naturalness": "A",
+    "specificity": "Tie"
+  },
+  {
+    "prompt_id": "plos_0009",
+    "specificity": "A",
+    "naturalness": "Tie",
+    "flow": "A"
+  },
+  {
+    "prompt_id": "plos_0010",
+    "naturalness": "Tie",
+    "specificity": "Tie",
+    "flow": "Tie"
+  },
+  {
+    "prompt_id": "plos_0011",
+    "naturalness": "B",
+    "specificity": "Tie",
+    "flow": "B"
+  },
+  {
+    "prompt_id": "plos_0012",
+    "flow": "A",
+    "specificity": "Tie",
+    "naturalness": "A"
+  },
+  {
+    "prompt_id": "plos_0013",
+    "specificity": "A",
+    "naturalness": "Tie",
+    "flow": "A"
+  },
+  {
+    "prompt_id": "plos_0014",
+    "naturalness": "A",
+    "specificity": "A",
+    "flow": "A"
+  },
+  {
+    "prompt_id": "plos_0015",
+    "specificity": "B",
+    "naturalness": "B",
+    "flow": "B"
+  },
+  {
+    "prompt_id": "plos_0016",
+    "naturalness": "A",
+    "specificity": "A",
+    "flow": "A"
+  },
+  {
+    "prompt_id": "plos_0017",
+    "naturalness": "A",
+    "specificity": "Tie",
+    "flow": "A"
+  },
+  {
+    "prompt_id": "plos_0018",
+    "specificity": "B",
+    "naturalness": "Tie",
+    "flow": "Tie"
+  },
+  {
+    "prompt_id": "plos_0019",
+    "specificity": "B",
+    "flow": "Tie",
+    "naturalness": "B"
+  },
+  {
+    "prompt_id": "plos_0020",
+    "naturalness": "A",
+    "specificity": "B",
+    "flow": "A"
+  },
+  {
+    "prompt_id": "plos_0021",
+    "naturalness": "A",
+    "specificity": "A",
+    "flow": "Tie"
+  },
+  {
+    "prompt_id": "plos_0022",
+    "flow": "B",
+    "specificity": "A",
+    "naturalness": "A"
+  },
+  {
+    "prompt_id": "plos_0023",
+    "naturalness": "B",
+    "specificity": "A",
+    "flow": "B"
+  },
+  {
+    "prompt_id": "plos_0024",
+    "specificity": "B",
+    "naturalness": "Tie",
+    "flow": "Tie"
+  },
+  {
+    "prompt_id": "plos_0025",
+    "naturalness": "A",
+    "specificity": "B",
+    "flow": "Tie"
+  },
+  {
+    "prompt_id": "plos_0026",
+    "naturalness": "B",
+    "specificity": "B",
+    "flow": "B"
+  },
+  {
+    "prompt_id": "plos_0027",
+    "naturalness": "A",
+    "specificity": "Tie",
+    "flow": "A"
+  },
+  {
+    "prompt_id": "plos_0028",
+    "naturalness": "Tie",
+    "specificity": "A",
+    "flow": "Tie"
+  },
+  {
+    "prompt_id": "plos_0029",
+    "naturalness": "A",
+    "flow": "Tie",
+    "specificity": "A"
+  },
+  {
+    "prompt_id": "plos_0030",
+    "naturalness": "Tie",
+    "specificity": "Tie",
+    "flow": "Tie"
+  }
+]

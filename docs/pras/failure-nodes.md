@@ -65,3 +65,18 @@ Log as unacceptable reasoning degradation on `Qwen3-4B` under the preregistered 
 
 ### Decision
 Do not claim universal cross-family generalization. Contextual steering (`kv_high_burstiness`) generalized across `Qwen3-4B -> Qwen3-8B` (`<= 1/50` reasoning loss), failed completely on `Mistral-7B-Instruct-v0.3`, and `dpo_286_combined` introduced severe lexical repetition (`MATTR ~0.72`) on both models. Proceed to Stage 5 blind human evaluation on `Qwen3-8B` (`matched_baseline` vs. `kv_high_burstiness`).
+
+## FN-06: Stage 5 Blind Human Gate (`Qwen3-8B`) Goodhart Split & Single-Rater Fatigue Limit
+**Experiment:** `v0.3.0` Stage 5, `30` blind randomized A/B pairs (`Qwen/Qwen3-8B`, seed `42`, `matched_baseline` vs. `kv_high_burstiness`, ~175 words each = `60` passages) scored by a single human rater ([v03_stage5_human_ratings.json](../../reports/v03_stage5_human_ratings.json), [v03_stage5_human_summary.json](../../reports/v03_stage5_human_summary.json)).
+
+### Result
+- **Initial blind pass:** Naturalness `10/22` (`45.45%`, `8` ties, `FAIL`), Specificity `8/22` (`36.36%`, `8` ties, `FAIL`), Sentence Flow `13/21` (`61.90%`, `9` ties, `FAIL`).
+- **Post-audit 1-pair correction (`plos_0019`):** Naturalness `11/22` (`50.00%`, Wilson CI `[30.7%, 69.3%]`, `FAIL`), Specificity `9/22` (`40.91%`, `[23.3%, 61.3%]`, `FAIL`), Sentence Flow `13/20` (`65.00%`, `[43.3%, 81.9%]`, `PASS`).
+- **Metric vs. human split (e.g. `plos_0004`):** Automated counters scored `kv_high_burstiness` at `0.0` clichés and `0.75` burstiness, yet the blind rater rejected it on all 3 dimensions because it echoed the paper title and produced choppy slogan sentences.
+
+### Human & Methodology Limitations
+- **Single-rater sample ($n=1$, $N=30$):** Wide Wilson 95% CIs (`[30.7%, 69.3%]`) and subjective rubric variance (especially on `Specificity`).
+- **Cognitive fatigue flaw (`30 x 2` in one sitting):** Asking one rater to read `60` ~175-word passages in a single session degraded late-trial discrimination: Trials 1-20 had `60.0%` Naturalness (`9-6`, `5` ties) and `15%` Flow ties (`3/20`), whereas Trials 21-30 dropped to `14.3%` Naturalness (`1-6`, `3` ties) and `60%` Flow ties (`6/10`). Future human evals should cap blocks at `10-15` pairs per sitting across multiple independent raters.
+
+### Decision
+Lock Stage 5 as an honest preregistered **primary endpoint FAIL** (`50.0% < 65.0%` on Naturalness). `kv_high_burstiness` measurably improved Sentence Flow (`65.0%`), but surface stylometry gains did not translate into an overall human naturalness win over `matched_baseline`.

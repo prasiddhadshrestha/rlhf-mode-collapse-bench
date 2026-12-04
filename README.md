@@ -136,3 +136,17 @@ To reproduce the live GPU experiments on Google Colab (`T4` / `L4` / `A100`) or 
 * **Module 3 (`v0.1.0` Memory Ladder):** [`notebooks/module3_memory_ladder.ipynb`](notebooks/module3_memory_ladder.ipynb)
 * **`v0.2.0` Gentle `In-Place-TTT` Sweep (`T4`/`L4`, 3 seeds):** [`notebooks/v02_colab_l4_sweep.ipynb`](notebooks/v02_colab_l4_sweep.ipynb)
 * **`v0.2.0` `KV` Prompting + `70/30` QLoRA `DPO` (`T4`/`L4`, 3 seeds):** [`notebooks/v02_colab_kv_and_dpo.ipynb`](notebooks/v02_colab_kv_and_dpo.ipynb)
+
+---
+
+## `v0.3.0` Status: Preregistered Ablations & Stage 5 Blind Human Eval
+
+Following [`docs/V03_ROADMAP.md`](docs/V03_ROADMAP.md), Stages 1-5 are complete:
+- **Stage 2 (`Qwen3-8B` KV Steering):** All `9` exemplar sets stayed within the `<= 2/50` `GSM8K-50` guardrail; token-matched `kv_high_burstiness` vs. `kv_random_control` (`348` vs. `344` tokens) kept `-2.122 [-3.233, -1.073]` clichés/1k and `+0.034 [+0.014, +0.052]` burstiness.
+- **Stage 3 (`Qwen3-4B` DPO-286, `FN-04`):** Scaling `50 -> 286` standard pairs did not fix style (`11.240` clichés/1k). `dpo_286_combined` cut clichés by `46.7%` (`6.639`) and lifted burstiness (`0.292`), **but tripped the `GSM8K-50` guardrail (`47/50 -> 44/50`, `-3`)**.
+- **Stage 4 (Generalization, `FN-05`):** `kv_high_burstiness` generalized to `Qwen3-8B` (`46/50 (-1)` `GSM8K-50`, `2.629` clichés/1k, `0.325` burstiness, `0.848` `MATTR-50`), whereas `dpo_286_combined` collapsed `MATTR-50` (`0.722`) and neither method transferred to `Mistral-7B-Instruct-v0.3` (`-7/50` and `-17/50` `GSM8K-50`).
+- **Stage 5 (Blind Human Eval on `Qwen3-8B`, `30` pairs, `FN-06`):**
+  - **Naturalness (Primary):** `11` vs `11` (`50.00%`, `8` ties, Wilson 95% CI `[30.7%, 69.3%]`, **FAIL** vs. `>= 65%` gate; initial pass before 1-pair `plos_0019` audit: `45.45%`).
+  - **Specificity:** `9` vs `13` (`40.91%`, `8` ties, `[23.3%, 61.3%]`, **FAIL**; initial: `36.36%`).
+  - **Sentence Flow:** `13` vs `7` (`65.00%`, `10` ties, `[43.3%, 81.9%]`, **PASS**; initial: `61.90%`).
+  - **Observation & Methodological Limits:** `kv_high_burstiness` broke the AI rhythm (`Flow 65.0%`), but automated stylometric gains did not produce an overall human naturalness win (`50.0%`). Single-rater ($n=1$), small sample ($N=30$), and semantic fatigue across `60` ~175-word passages in one sitting (Trials 1-20: `60.0%` Naturalness, `15%` Flow ties vs. Trials 21-30: `14.3%` Naturalness, `60%` Flow ties) are logged explicitly as limitations in [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).
