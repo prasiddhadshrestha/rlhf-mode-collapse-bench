@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or stylometric evaluation harness, please cite it as below."
+title: "rlhf-mode-collapse-bench: Empirical Stylometry & Reasoning Preservation Benchmark"
+authors:
+  - family-names: "Das Shrestha"
+    given-names: "Prasiddha"
+repository-code: "https://github.com/prasiddhadshrestha/rlhf-mode-collapse-bench"
+license: "MIT"
+version: "0.3.0"
+date-released: "2026-12-04"
+keywords:
+  - rlhf
+  - mode-collapse
+  - llm-evaluation
+  - stylometry
+  - dpo
+  - kv-cache
