@@ -2,6 +2,7 @@
 
 *This is my working engineering notebook for `rlhf-mode-collapse-bench`: what I understand, what I still need to trace/verify, and what broke or surprised me across `v0.1.0` and `v0.2.0`.*
 * **Plain-English Vocabulary Guide:** [docs/pras/vocab.md](docs/pras/vocab.md)
+* **2-Minute Plain-English Story (Coffee-Chat / Interview Playbook):** [docs/pras/story.md](docs/pras/story.md)
 
 ## Why I Built This
 RLHF-tuned models (`Qwen3-4B`) often write cleaner, safer prose than base models while collapsing into repetitive clichés and narrow rhythm (`-33.2%` entropy in `v0.1.0` runs). This benchmark tests **four tiers of fixes** (decoding -> KV prompting -> gentle In-Place-TTT -> 70/30 reasoning-replay DPO) without sacrificing reasoning accuracy (`GSM8K`).
