@@ -1,0 +1,122 @@
+{
+  "plos_0001": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0002": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0003": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0004": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0005": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0006": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0007": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0008": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0009": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0010": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0011": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0012": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0013": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0014": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0015": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0016": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0017": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0018": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0019": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0020": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0021": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0022": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0023": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0024": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0025": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0026": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0027": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0028": {
+    "A": "kv_high_burstiness",
+    "B": "matched_baseline"
+  },
+  "plos_0029": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  },
+  "plos_0030": {
+    "A": "matched_baseline",
+    "B": "kv_high_burstiness"
+  }
+}

@@ -53,3 +53,15 @@ Can style be changed through a more targeted adaptation signal without damaging 
 
 ### Decision
 Log as unacceptable reasoning degradation on `Qwen3-4B` under the preregistered contract; carry `dpo_286_combined` forward to Stage 4 (`Qwen3-8B` and `Mistral-7B-Instruct-v0.3`) strictly to test whether larger/other models absorb the combined regularizer without crossing `-3/50`.
+
+## FN-05: Zero Generalization to `Mistral-7B-Instruct-v0.3` & `MATTR-50` Repetition Collapse
+**Experiment:** `v0.3.0` Stage 4, `Qwen/Qwen3-8B` and `mistralai/Mistral-7B-Instruct-v0.3`, Colab `L4`, `30` prompts x `3` seeds, greedy `GSM8K-50` ([v03_stage4_generalization_results.json](../../reports/v03_stage4_generalization_results.json), [v03_stage4_raw_outputs.jsonl](../../reports/v03_stage4_raw_outputs.jsonl)).
+
+### Result
+- **`Qwen3-8B` `kv_high_burstiness`:** `46/50 (-1)`, `2.629` clichés/1k (`-75.6%`), `0.325` burstiness, `0.848` `MATTR-50` (generalized cleanly).
+- **`Qwen3-8B` `dpo_286_combined`:** Passed `GSM8K-50` (`46/50 (-1)`) and cut clichés (`1.876`), **but collapsed `MATTR-50` (`0.863 -> 0.722`)** by repeating core noun phrases (*"Tobacco control expenditures... cigarette sales... tobacco taxes..."*).
+- **`Mistral-7B-Instruct-v0.3` `kv_high_burstiness`:** Clichés **rose** (`7.228 -> 8.802`), burstiness stayed flat (`0.334 -> 0.342`), and **`GSM8K-50` crashed `-7/50` (`28/50 -> 21/50`)**.
+- **`Mistral-7B-Instruct-v0.3` `dpo_286_combined`:** **`GSM8K-50` collapsed `-17/50` (`28/50 -> 11/50`)** and `MATTR-50` dropped to `0.726` with fragmented `"Title: ..."` academic headers (`0.525` burstiness, `0.091` clichés). Note: Stage 4 reused `Qwen3-4B` rejected pairs, making `Mistral-7B` DPO off-policy.
+
+### Decision
+Do not claim universal cross-family generalization. Contextual steering (`kv_high_burstiness`) generalized across `Qwen3-4B -> Qwen3-8B` (`<= 1/50` reasoning loss), failed completely on `Mistral-7B-Instruct-v0.3`, and `dpo_286_combined` introduced severe lexical repetition (`MATTR ~0.72`) on both models. Proceed to Stage 5 blind human evaluation on `Qwen3-8B` (`matched_baseline` vs. `kv_high_burstiness`).

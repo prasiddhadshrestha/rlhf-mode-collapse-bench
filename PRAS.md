@@ -130,6 +130,14 @@ Across `30` prompts x `3` seeds (`540` essays archived in `reports/v03_stage3_dp
 
 ---
 
+## Stage 4 Findings: Cross-Scale & Cross-Family Generalization
+
+Across `30` prompts x `3` seeds (`reports/v03_stage4_generalization_results.json`, `reports/v03_stage4_raw_outputs.jsonl`):
+- **`Qwen/Qwen3-8B` (`2x` scale):** `kv_high_burstiness` generalized cleanly (`46/50 (-1)` `GSM8K-50`, `2.629` clichés/1k, `0.325` burstiness, `0.848` `MATTR-50`). `dpo_286_combined` held `46/50 (-1)` on `8B` and lowered clichés (`1.876`), **but collapsed `MATTR-50` (`0.863 -> 0.722`)** via repetitive noun-phrase looping.
+- **`mistralai/Mistral-7B-Instruct-v0.3` (independent family, `FN-05`):** Neither intervention transferred. `kv_high_burstiness` increased clichés (`7.228 -> 8.802`) and dropped `GSM8K-50` **`-7/50`** (`28/50 -> 21/50`), while off-policy `dpo_286_combined` collapsed `GSM8K-50` **`-17/50`** (`28/50 -> 11/50`) and `MATTR-50` (`0.726`).
+
+---
+
 ## What I Need to Own Before Tagging `v0.2.0` (Dec 16)
 1. Trace `corpus.py` and curate the real `2005–2022` `CC0`/`CC-BY` prose JSONL.
 2. Trace `stats.py` + `reasoning_eval.py` so I can defend every `v0.2.0` number and CI bar.
