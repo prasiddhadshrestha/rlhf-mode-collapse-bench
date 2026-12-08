@@ -4,7 +4,7 @@ Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylo
 
 * **License:** MIT
 * **Status:** `v0.3.0` (`Stages 1-5` Complete, `49/49` automated tests, `0` ruff warnings, Colab `T4`/`L4`/`A100` telemetry archived in `reports/`)
-* **Quick Links:** [2-Minute Plain-English Story](docs/pras/story.md) | [Failure Nodes (`FN-01` to `FN-06`)](docs/pras/failure-nodes.md) | [Plain-English Vocab](docs/pras/vocab.md) | [Future Directions & Collab](docs/FUTURE_DIRECTIONS.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
+* **Quick Links:** [Case Study (`prasi.dev`)](https://prasi.dev/notes/rlhf-goodhart-gap) | [2-Minute Plain-English Story](docs/pras/story.md) | [Failure Nodes (`FN-01` to `FN-06`)](docs/pras/failure-nodes.md) | [Plain-English Vocab](docs/pras/vocab.md) | [Future Directions & Collab](docs/FUTURE_DIRECTIONS.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
 
 ---
 
