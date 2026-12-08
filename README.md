@@ -131,7 +131,7 @@ Requires Python `3.12+` and [`uv`](https://docs.astral.sh/uv/).
 # 1. Install dev environment (pure Python, ~1 second)
 uv sync --dev
 
-# 2. Run linter and full CPU test suite (41 tests: tokenizer, metrics, corpus, stats, replay, v0.2.0 runner)
+# 2. Run linter and full CPU test suite (49 tests: tokenizer, metrics, corpus, stats, replay, v0.2.0 & v0.3.0 ablations)
 uv run ruff check .
 uv run pytest -v
 
