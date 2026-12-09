@@ -60,8 +60,7 @@ REASONING_QUESTIONS: tuple[ReasoningQuestion, ...] = (
     ReasoningQuestion(
         id="r07_deriv",
         prompt=(
-            "What is the derivative of f(x) = x^3 evaluated at x = 2? "
-            "Reply with ONLY the integer."
+            "What is the derivative of f(x) = x^3 evaluated at x = 2? Reply with ONLY the integer."
         ),
         expected_answer="12",
     ),

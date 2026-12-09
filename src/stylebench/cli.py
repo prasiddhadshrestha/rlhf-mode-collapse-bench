@@ -37,8 +37,7 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
     )
     print(f"  Lexical richness (MATTR-50): {result.mattr_50:.4f}")
     print(
-        f"  RLHF cliches: {result.cliche_count} total "
-        f"({result.cliche_per_1k_words:.2f} / 1k words)"
+        f"  RLHF cliches: {result.cliche_count} total ({result.cliche_per_1k_words:.2f} / 1k words)"
     )
     if result.matched_cliches:
         top_hits = ", ".join(f"{k}={v}" for k, v in sorted(result.matched_cliches.items()))

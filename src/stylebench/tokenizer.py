@@ -57,9 +57,7 @@ _ELLIPSIS_PATTERN = re.compile(r"\.{3,}")
 
 # Sentence boundary: split ONLY on whitespace after terminal punctuation (and optional
 # closing quote/bracket), using fixed-width lookbehind branches so quotes are never eaten.
-_SENTENCE_SPLIT_PATTERN = re.compile(
-    r'(?:(?<=[.!?])|(?<=[.!?]["\'\u201d\u2019\)\]]))\s+'
-)
+_SENTENCE_SPLIT_PATTERN = re.compile(r'(?:(?<=[.!?])|(?<=[.!?]["\'\u201d\u2019\)\]]))\s+')
 
 # Word tokens: alphabetic/alphanumeric core with optional internal apostrophe or hyphen.
 _WORD_PATTERN = re.compile(r"[A-Za-z0-9]+(?:['\u2019-][A-Za-z0-9]+)*")

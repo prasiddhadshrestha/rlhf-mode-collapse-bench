@@ -1,6 +1,6 @@
 [project]
 name = "stylebench"
-version = "0.1.0"
+version = "0.3.0"
 description = "Empirical stylometry and RLHF mode collapse benchmark harness for small language models."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -27,8 +27,18 @@ stylebench = "stylebench.cli:main"
 [dependency-groups]
 dev = [
     "pytest>=8.3",
+    "pytest-cov>=6.0",
     "ruff>=0.8",
+    "mypy>=1.13",
 ]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*", "transformers", "datasets", "peft", "trl"]
+ignore_missing_imports = true
 
 [build-system]
 requires = ["hatchling>=1.25"]

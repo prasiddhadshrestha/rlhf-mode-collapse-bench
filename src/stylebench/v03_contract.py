@@ -86,7 +86,7 @@ def _resolve_git_commit() -> str:
             stderr=subprocess.DEVNULL,
         )
         return out.strip()
-    except Exception:
+    except (subprocess.SubprocessError, OSError):
         return "unknown"
 
 

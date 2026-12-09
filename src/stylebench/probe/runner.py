@@ -202,9 +202,7 @@ def run_decoding_preset(
             "peak_vram_mb": round(peak_vram_mb, 1),
         },
         "stylometry": stylometry_report.to_dict(),
-        "samples": [
-            {"id": r.id, "topic": r.topic, "text": r.text} for r in generated_records
-        ],
+        "samples": [{"id": r.id, "topic": r.topic, "text": r.text} for r in generated_records],
     }
 
 

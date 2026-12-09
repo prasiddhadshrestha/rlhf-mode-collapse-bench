@@ -45,9 +45,7 @@ def bootstrap_ci(
         return BootstrapCI(mean=mean_val, std=0.0, lower=mean_val, upper=mean_val, n=n)
 
     rng = random.Random(seed)
-    boot_means = sorted(
-        statistics.fmean(rng.choices(values, k=n)) for _ in range(n_resamples)
-    )
+    boot_means = sorted(statistics.fmean(rng.choices(values, k=n)) for _ in range(n_resamples))
     alpha = (1.0 - confidence) / 2.0
     lo_idx = max(0, int(alpha * n_resamples))
     hi_idx = min(n_resamples - 1, int((1.0 - alpha) * n_resamples) - 1)

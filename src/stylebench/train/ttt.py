@@ -111,8 +111,8 @@ class InPlaceTTTAdapter:
             fast_params.append(param)
 
         combined = "\n\n".join(reference_texts)
-        max_toks = self.config.max_context_tokens if use_bf16 else min(
-            self.config.max_context_tokens, 512
+        max_toks = (
+            self.config.max_context_tokens if use_bf16 else min(self.config.max_context_tokens, 512)
         )
         encoded = tokenizer(
             combined,

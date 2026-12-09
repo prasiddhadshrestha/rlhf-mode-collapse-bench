@@ -1,5 +1,9 @@
 # rlhf-mode-collapse-bench (`stylebench`)
 
+[![CI](https://github.com/prasiddhadshrestha/rlhf-mode-collapse-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/prasiddhadshrestha/rlhf-mode-collapse-bench/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylometric mode collapse** across `Qwen/Qwen3-4B`, `Qwen/Qwen3-8B`, and `mistralai/Mistral-7B-Instruct-v0.3` via **decoding physics** (`Temperature`, `Min-P`, `Logit Bias`), **in-context prompting** (`KV Cache`), **test-time fast weights** (first-principles `In-Place-TTT` on `mlp.down_proj`), **slow adapter weights** (`QLoRA` + On-Policy `DPO` with entropy/cliché regularizers), and **blind human evaluation**.
 
 * **License:** MIT
