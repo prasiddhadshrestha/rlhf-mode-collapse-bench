@@ -1,6 +1,6 @@
 [project]
 name = "stylebench"
-version = "0.3.0"
+version = "0.3.1"
 description = "Empirical stylometry and RLHF mode collapse benchmark harness for small language models."
 readme = "README.md"
 license = { file = "LICENSE" }

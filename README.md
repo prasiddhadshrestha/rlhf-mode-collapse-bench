@@ -1,14 +1,23 @@
 # rlhf-mode-collapse-bench (`stylebench`)
 
+> **Why does RLHF make AI writing sound robotic, and can you restore natural human prose without breaking math reasoning?**
+> We test prompting (`KV`), test-time fast weights (`TTT`), and preference fine-tuning (`DPO`) across `Qwen3-4B`, `Qwen3-8B`, and `Mistral-7B`, then audit whether automated style scores actually match what a blind human reader prefers.
+
 [![CI](https://github.com/prasiddhadshrestha/rlhf-mode-collapse-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/prasiddhadshrestha/rlhf-mode-collapse-bench/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Empirical stylometry harness and reproducible benchmark quantifying **RLHF stylometric mode collapse** across `Qwen/Qwen3-4B`, `Qwen/Qwen3-8B`, and `mistralai/Mistral-7B-Instruct-v0.3` via **decoding physics** (`Temperature`, `Min-P`, `Logit Bias`), **in-context prompting** (`KV Cache`), **test-time fast weights** (first-principles `In-Place-TTT` on `mlp.down_proj`), **slow adapter weights** (`QLoRA` + On-Policy `DPO` with entropy/cliché regularizers), and **blind human evaluation**.
-
 * **License:** MIT
-* **Status:** `v0.3.0` (`Stages 1-5` Complete, `49/49` automated tests, `0` ruff warnings, Colab `T4`/`L4`/`A100` telemetry archived in `reports/`)
+* **Status:** `v0.3.1` (`Stages 1-5` Complete, `49/49` automated tests, `0` ruff warnings, `0` mypy errors, Colab `T4`/`L4`/`A100` telemetry archived in `reports/`)
 * **Quick Links:** [Case Study (`prasi.dev`)](https://prasi.dev/notes/rlhf-goodhart-gap) | [2-Minute Plain-English Story](docs/pras/story.md) | [Failure Nodes (`FN-01` to `FN-06`)](docs/pras/failure-nodes.md) | [Plain-English Vocab](docs/pras/vocab.md) | [Future Directions & Collab](docs/FUTURE_DIRECTIONS.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
+
+---
+
+## Visual Summary (Generated Directly from `reports/` JSON Telemetry)
+
+![The Burstiness Wall and Goodhart Split](docs/assets/burstiness_wall_goodhart_split.png)
+
+![Style vs Reasoning Trade-Off Across Models](docs/assets/style_vs_reasoning_tradeoff.png)
 
 ---
 
