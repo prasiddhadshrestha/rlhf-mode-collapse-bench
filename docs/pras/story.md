@@ -37,7 +37,7 @@ The punchline: **prompting (`KV`) crushed all our automated style metrics while 
 ---
 
 ## If They Ask "Where Are the Receipts?"
-- **Exact tables & CI numbers:** [README.md](../../README.md) and [PRAS.md](../../PRAS.md)
+- **Exact tables & CI numbers:** [README.md](../../README.md)
 - **All 6 documented failures (`FN-01` to `FN-06`):** [docs/pras/failure-nodes.md](failure-nodes.md)
 - **Plain-English term definitions:** [docs/pras/vocab.md](vocab.md)
 - **Preregistered rules (frozen before Stage 2):** [docs/V03_ROADMAP.md](../V03_ROADMAP.md)

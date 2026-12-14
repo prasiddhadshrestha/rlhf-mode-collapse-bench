@@ -1,6 +1,6 @@
 # 00: Project Mental Model (`rlhf-mode-collapse-bench`)
 
-**Status:** `PARTIAL` (`v0.2.0` CPU scaffolding merged at `7430d15`; GPU sweeps & module audits pending)
+**Status:** `v0.3.1` (Stages 1-5 complete across Qwen3-4B, Qwen3-8B, Mistral-7B, and blind human evaluation)
 
 ## Core Question
 When RLHF narrows a model's writing style, can we recover natural style diversity **without** destroying reasoning IQ (`GSM8K`)?

@@ -95,7 +95,7 @@
 3. `PR #3` (`1ac8f06`): Added `stats.py` (3-seed bootstrap `95% CI`) + `EXTENDED_REASONING_SUITE` (`50`-item `GSM8K`, `128` tokens).
 4. `PR #4` (`47abae0`): Added `gentle_ttt_sweep_configs()` (`1-3` steps @ `5e-5`) and `replay.py` (`70/30` style/reasoning DPO mixer).
 5. `PR #5` (`7430d15`): Added `Dockerfile`, `.dockerignore`, `v02_runner.py`, and `test_v02_runner.py`.
-6. `582c05f`: Added `PRAS.md` + `docs/pras/00..05` ownership notebook, `scripts/curate_modern_corpus.py`, and validated `modern_cc_2015_2022.jsonl` + `train_modern_cc_disjoint.jsonl`.
+6. `582c05f`: Added `docs/pras/00..05` technical notes, `scripts/curate_modern_corpus.py`, and validated `modern_cc_2015_2022.jsonl` + `train_modern_cc_disjoint.jsonl`.
 7. `a56b1c3`: Added `notebooks/v02_colab_l4_sweep.ipynb` for Colab `L4`/`T4` execution.
 
 ---
@@ -110,4 +110,4 @@
   - `gentle_ttt_1step` -> `gentle_ttt_3step`: `0.278-0.287` burstiness, `10.057-10.853` clichés/1k, `GSM8K-50` `0.567 -> 0.553 -> 0.540` (`FN-02`).
 - **Conclusion:** `context_prompting_kv` is the only `v0.2.0` tier that decisively cut clichés (`-63.1%`) with non-overlapping CIs and zero `GSM8K` loss. See `docs/pras/failure-nodes.md` for `FN-01`, `FN-02`, and `FN-03`.
 2. Verify whether `gentle In-Place-TTT` (`1-3` steps @ `5e-5`) preserves `GSM8K-50` accuracy while improving `cv_burstiness` / `cliche_per_1k` on `modern_cc_2015_2022.jsonl`.
-3. Update `README.md` + `PRAS.md` with measured `v0.2.0` tables and tag `v0.2.0`.
+3. Update `README.md` with measured `v0.2.0` tables and tag `v0.2.0`.

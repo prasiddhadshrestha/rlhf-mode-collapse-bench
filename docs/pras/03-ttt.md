@@ -1,6 +1,6 @@
 # 03: Gentle Test-Time Practice (`src/stylebench/train/ttt.py`)
 
-**Status:** `UNDERSTOOD`
+**Scope:** Gentle Test-Time Training (`1-3` steps @ `5e-5`) to test adaptation vs. cramming
 
 ## Mental Model
 Temporary muscle memory: before answering, the model saves a backup of a few internal weights, does a quick practice run on real human paragraphs, writes the answer, and restores the backup.

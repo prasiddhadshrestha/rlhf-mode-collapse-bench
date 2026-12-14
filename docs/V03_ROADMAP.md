@@ -47,7 +47,7 @@ Under `v0.2.0` (`Qwen/Qwen3-4B`, `T4`, `3` seeds, `ESSAY_SYS`, `temp=0.75`, `15`
   4. Never treat overlapping confidence intervals as a formal significance test, and never call a `1-2` point difference a crossover without uncertainty support.
 
 ### Fix B: Explicit DPO 4-Condition Ablation & Pair Quality Audit
-We isolate data scale (`50 -> 286` pairs) separately from loss regularization (`Manush` entropy/cliché feedback) using a strict 4-condition ablation on identical `286` pairs (`200` style + `86` reasoning replay, plus reproducing `dpo_50` under the `30`-prompt `v0.3.0` protocol):
+We isolate data scale (`50 -> 286` pairs) separately from loss regularization (`external reviewer` entropy/cliché feedback) using a strict 4-condition ablation on identical `286` pairs (`200` style + `86` reasoning replay, plus reproducing `dpo_50` under the `30`-prompt `v0.3.0` protocol):
 
 | Condition | Entropy Hinge (`lambda_ent`) | Cliché Penalty (`lambda_cliche`) | What It Isolates |
 | :--- | :--- | :--- | :--- |

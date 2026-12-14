@@ -1,6 +1,6 @@
 # 01: Corpus Bouncer (`src/stylebench/corpus.py`)
 
-**Status:** `UNDERSTOOD`
+**Scope:** Permissive-license (`2005-2022`) prose curation and SHA-256 split disjointness
 
 ## Mental Model
 `corpus.py` is the bouncer at the door before any `v0.2.0` run touches human prose data.

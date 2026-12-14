@@ -1,6 +1,6 @@
 # 02: Multi-Seed Bootstrap (`src/stylebench/stats.py`)
 
-**Status:** `UNDERSTOOD`
+**Scope:** Deterministic percentile bootstrap `95% CI` aggregation across seeds and items
 
 ## Mental Model
 Instead of reporting a single lucky seed run (`v0.1.0`), `stats.py` aggregates runs across `DEFAULT_SEEDS = (42, 1337, 2026)` and computes a deterministic percentile bootstrap `95% CI` (`mean [lower, upper]`, `2,000` resamples).
