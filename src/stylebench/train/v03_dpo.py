@@ -21,8 +21,10 @@ class Stage3DPOConfig:
 
     name: str
     lambda_ent: float = 0.0
+    # WHY: 2.20 nats sits between RLHF-collapsed (~1.98) and natural human cadence.
     entropy_target_nats: float = 2.20
     lambda_cliche: float = 0.0
+    # WHY: 200 style pairs / 0.70 style_ratio = 286 total (~86 GSM8K replay pairs = 30%).
     total_pairs: int = 286
     style_ratio: float = 0.70
 
@@ -44,6 +46,7 @@ def entropy_hinge_scalar(mean_entropy: float, target_nats: float, lambda_ent: fl
     """Pure-Python reference for the one-sided entropy-floor hinge penalty."""
     if lambda_ent <= 0.0:
         return 0.0
+    # WHY: One-sided hinge only penalizes entropy below target_nats; extra variety is free.
     return float(lambda_ent * max(0.0, target_nats - mean_entropy))
 
 

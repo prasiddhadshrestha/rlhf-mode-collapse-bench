@@ -81,6 +81,7 @@ def compute_mattr(words: list[str], window: int = 50) -> float:
         entering = words[idx]
 
         counts[leaving] -= 1
+        # WHY: Counter keeps 0-count keys; deleting them keeps len(counts) exact in O(1).
         if counts[leaving] == 0:
             del counts[leaving]
         counts[entering] += 1

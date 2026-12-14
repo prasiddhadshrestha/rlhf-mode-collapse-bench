@@ -21,6 +21,14 @@
 
 ---
 
+## What Actually Surprised Me (30 Seconds)
+
+1. **Sampling knobs (`Temperature`, `Min-P`, `Logit Bias`) hit a hard rhythm wall.** Banning 58 clichés (`-3.0` logit bias) just forced the model to swap synonyms while staying flat at `0.28` burstiness.
+2. **Retraining weights (`In-Place-TTT` & `DPO-286`) either memorized the prompt or broke math reasoning.** `8`-step TTT dropped reasoning (`8/8 -> 6/8`), and `DPO-286` tripped `GSM8K-50` (`-3/50`) on `Qwen3-4B` or looped words (`0.722` MATTR-50) on `Qwen3-8B`.
+3. **Prompt steering cut AI clichés `75.6%` while keeping math safe, yet blind humans still split `50/50` (`11 vs. 11`) on Naturalness.** Automated counters celebrated a win that human readers could not reliably hear (`Goodhart's Law`).
+
+---
+
 ## The Intuition (30 Seconds)
 
 Training an LLM to be polite and helpful via RLHF makes it safer, but it also flattens its writing into repetitive corporate templates (*"delve"*, *"moreover"*, uniform sentence lengths). This project tests whether you can recover natural human prose **without breaking the model's math reasoning (`GSM8K-50`)** across prompting (`KV`) and weight updates (`TTT`, `DPO`), and then checks whether automated style metrics actually match what a blind human reader prefers.
