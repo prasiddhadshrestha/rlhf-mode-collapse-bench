@@ -33,6 +33,7 @@
       0.4329,
       0.8188
     ],
-    "passes_65pct_min20_rule": true
+    "passes_65pct_min20_rule": true,
+    "pass_note": "post-correction pass (initial blind pass was 13/21 = 61.90%, FAIL; 13/20 = 65.00% after 1 post-unblinding correction on plos_0019, p = 0.26, not significant)"
   }
 }

@@ -1,6 +1,7 @@
 # `rlhf-mode-collapse-bench` `v0.3.0` Technical Roadmap & Experimental Contract
 
 *Updated from the `v0.2.0` baseline (`06d6207`, tag `v0.2.0`) and methodological audit. Neither contextual steering (`KV`) nor weight-based adaptation (`DPO`) is assumed to win.*
+*(Historical naming note: the 50-item synthetic reasoning suite referred to as `GSM8K-50` in this frozen contract was renamed `Reasoning-50` in current prose.)*
 
 ---
 

@@ -76,8 +76,8 @@ Evaluated on 10 verbatim pre-1928 public-domain essays (Mark Twain, G.K. Chester
 
 | Model | Mean Cross-Entropy | Mean of Per-Essay PPL | Next-Token Entropy (nats) | Mean Top-1 Prob |
 | :--- | ---: | ---: | ---: | ---: |
-| `Qwen/Qwen3-4B-Base` (pre-RLHF) | 3.0702 | **23.12** | **2.9646** | 0.4104 |
-| `Qwen/Qwen3-4B` (post-RLHF) | 3.6693 | **40.76** (`+76.3%`) | **1.9790** (`-33.2%`) | 0.5570 (`+35.7%`) |
+| `Qwen/Qwen3-4B-Base` (base) | 3.0702 | **23.12** | **2.9646** | 0.4104 |
+| `Qwen/Qwen3-4B` (post-trained) | 3.6693 | **40.76** (`+76.3%`) | **1.9790** (`-33.2%`) | 0.5570 (`+35.7%`) |
 
 ### Table 2: Zero-Training Decoding Physics Shootout (`n=10` Matched Topics, NVIDIA L4, 4-bit NF4)
 
@@ -186,4 +186,4 @@ Following [`docs/V03_ROADMAP.md`](docs/V03_ROADMAP.md), Stages 1-5 are complete:
   - **Initial blind pass (primary):** Naturalness `10` vs `12` (`45.45%`, `FAIL`), Specificity `8` vs `14` (`36.36%`, `FAIL`), Sentence Flow `13` vs `8` (`61.90%`, `FAIL`).
   - **After post-unblinding 1-pair correction (`plos_0019`, accidental wrong-option click during fatiguing 30x2 sitting):** Naturalness `11` vs `11` (`50.00%`, `8` ties, Wilson 95% CI `[30.7%, 69.3%]`, `p = 1.0`, **FAIL**); Specificity `9` vs `13` (`40.91%`, `8` ties, `[23.3%, 61.3%]`, **FAIL**); Sentence Flow `13` vs `7` (`65.00%`, `10` ties, `[43.3%, 81.9%]`, `p = 0.26`, not distinguishable from `50%`).
   - **Fatigue split (post-hoc, not preregistered):** Trials 1-20 had `66.7%` Naturalness (`10-5`, `5` ties) and `20%` Flow ties (`4/20`), vs. Trials 21-30 at `14.3%` Naturalness (`1-6`, `3` ties) and `60%` Flow ties (`6/10`).
-  - **Observation & Methodological Limits:** `kv_high_burstiness` broke the AI rhythm (`Flow 65.0%`), but automated stylometric gains did not produce an overall human naturalness win (`50.0%`). Single-rater ($n=1$), small sample ($N=30$), and semantic fatigue across `60` ~175-word passages in one sitting (Trials 1-20: `60.0%` Naturalness, `15%` Flow ties vs. Trials 21-30: `14.3%` Naturalness, `60%` Flow ties) are logged explicitly as limitations in [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).
+  - **Observation & Methodological Limits:** `kv_high_burstiness` had `Flow 61.9%` initial (`65.0%` after one post-unblinding correction, not significant, `p = 0.26`), and automated stylometric gains did not produce an overall human naturalness win (`45.5%` initial, `50.0%` post-correction). Single-rater ($n=1$), small sample ($N=30$), and semantic fatigue across `60` ~175-word passages in one sitting (Trials 1-20: Naturalness `10-5`, `66.7%`, Flow ties `4/20` vs. Trials 21-30: Naturalness `1-6`, `14.3%`, Flow ties `6/10`) are logged explicitly as limitations in [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).

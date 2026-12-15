@@ -37,31 +37,31 @@ Can style be changed through a more targeted adaptation signal without damaging 
 - **Burstiness (`cv_burstiness`):** `0.237 [0.227, 0.252]` vs. `0.235 [0.213, 0.263]` baseline (`context_prompting_kv`: `0.263 [0.254, 0.276]`)
 - **Clichés per 1,000 words (`cliche_per_1k`):** `12.121 [10.888, 13.711]` vs. `13.830 [11.536, 16.071]` baseline (`context_prompting_kv`: **`5.098 [4.467, 5.566]`**, `-63.1%`)
 - **MATTR-50 (`mattr_50`):** `0.860 [0.851, 0.867]` vs. `0.869 [0.865, 0.874]` baseline
-- **`GSM8K-50` (greedy):** `0.940 [0.940, 0.940]` (`47/50`) vs. `0.960 [0.960, 0.960]` (`48/50`) baseline and KV
+- **`Reasoning-50` (greedy):** `0.940 [0.940, 0.940]` (`47/50`) vs. `0.960 [0.960, 0.960]` (`48/50`) baseline and KV
 
 ### Interpretation
 `context_prompting_kv` cut clichés by `63.1%` with non-overlapping CIs and zero `GSM8K` loss, whereas `70/30` QLoRA DPO on `50` pairs barely moved clichés (overlapping CIs), left burstiness flat, and lost 1 `GSM8K` item. Two likely causes: formal PLOS academic abstracts lack strong sentence-cadence contrast, and `50` pairs over `2` epochs saturated (`train_loss=0.0511`) without shifting underlying prose rhythm.
 
 ## FN-04: Combined Entropy + Cliché DPO-286 (`dpo_286_combined`) Tripped the `-3/50` Reasoning Guardrail
-**Experiment:** `v0.3.0` Stage 3B, `Qwen/Qwen3-4B`, Colab `A100`, `286` pairs (`200` audited style + `86` replay), `30` eval prompts x `3` seeds, greedy `GSM8K-50` ([v03_stage3_dpo_ablation_results.json](../../reports/v03_stage3_dpo_ablation_results.json)).
+**Experiment:** `v0.3.0` Stage 3B, `Qwen/Qwen3-4B`, Colab `A100`, `286` pairs (`200` audited style + `86` replay), `30` eval prompts x `3` seeds, greedy `Reasoning-50` ([v03_stage3_dpo_ablation_results.json](../../reports/v03_stage3_dpo_ablation_results.json)).
 
 ### Result
 - **`dpo_286_standard`:** `46/50 (-1)`, `11.240 [9.681, 12.755]` clichés/1k, `0.234 [0.221, 0.248]` burstiness (scaling `50 -> 286` did not improve style).
 - **`dpo_286_entropy_only` (`lambda_ent=0.15`):** `45/50 (-2)`, `11.259` clichés/1k, `0.273` burstiness.
 - **`dpo_286_cliche_only` (`lambda_cliche=0.50`):** `46/50 (-1)`, `10.255` clichés/1k, `0.232` burstiness.
-- **`dpo_286_combined` (`0.15 / 0.50`):** Cut clichés by **`46.7%`** (`12.456 -> 6.639 [5.519, 7.892]`) and lifted burstiness (`0.234 -> 0.292 [0.271, 0.311]`), **but dropped `GSM8K-50` from `47/50 -> 44/50` (`delta = -3`)**, crossing our preregistered `<= 2/50` guardrail.
+- **`dpo_286_combined` (`0.15 / 0.50`):** Cut clichés by **`46.7%`** (`12.456 -> 6.639 [5.519, 7.892]`) and lifted burstiness (`0.234 -> 0.292 [0.271, 0.311]`), **but dropped `Reasoning-50` from `47/50 -> 44/50` (`delta = -3`)**, crossing our preregistered `<= 2/50` guardrail.
 
 ### Decision
 Log as unacceptable reasoning degradation on `Qwen3-4B` under the preregistered contract; carry `dpo_286_combined` forward to Stage 4 (`Qwen3-8B` and `Mistral-7B-Instruct-v0.3`) strictly to test whether larger/other models absorb the combined regularizer without crossing `-3/50`.
 
 ## FN-05: Zero Generalization to `Mistral-7B-Instruct-v0.3` & `MATTR-50` Repetition Collapse
-**Experiment:** `v0.3.0` Stage 4, `Qwen/Qwen3-8B` and `mistralai/Mistral-7B-Instruct-v0.3`, Colab `L4`, `30` prompts x `3` seeds, greedy `GSM8K-50` ([v03_stage4_generalization_results.json](../../reports/v03_stage4_generalization_results.json), [v03_stage4_raw_outputs.jsonl](../../reports/v03_stage4_raw_outputs.jsonl)).
+**Experiment:** `v0.3.0` Stage 4, `Qwen/Qwen3-8B` and `mistralai/Mistral-7B-Instruct-v0.3`, Colab `L4`, `30` prompts x `3` seeds, greedy `Reasoning-50` ([v03_stage4_generalization_results.json](../../reports/v03_stage4_generalization_results.json), [v03_stage4_raw_outputs.jsonl](../../reports/v03_stage4_raw_outputs.jsonl)).
 
 ### Result
 - **`Qwen3-8B` `kv_high_burstiness`:** `46/50 (-1)`, `2.629` clichés/1k (`-75.6%`), `0.325` burstiness, `0.848` `MATTR-50` (generalized cleanly).
-- **`Qwen3-8B` `dpo_286_combined`:** Passed `GSM8K-50` (`46/50 (-1)`) and cut clichés (`1.876`), **but collapsed `MATTR-50` (`0.863 -> 0.722`)** by repeating core noun phrases (*"Tobacco control expenditures... cigarette sales... tobacco taxes..."*).
-- **`Mistral-7B-Instruct-v0.3` `kv_high_burstiness`:** Clichés **rose** (`7.228 -> 8.802`), burstiness stayed flat (`0.334 -> 0.342`), and **`GSM8K-50` crashed `-7/50` (`28/50 -> 21/50`)**.
-- **`Mistral-7B-Instruct-v0.3` `dpo_286_combined`:** **`GSM8K-50` collapsed `-17/50` (`28/50 -> 11/50`)** and `MATTR-50` dropped to `0.726` with fragmented `"Title: ..."` academic headers (`0.525` burstiness, `0.091` clichés). Note: Stage 4 reused `Qwen3-4B` rejected pairs, making `Mistral-7B` DPO off-policy.
+- **`Qwen3-8B` `dpo_286_combined`:** Passed `Reasoning-50` (`46/50 (-1)`) and cut clichés (`1.876`), **but collapsed `MATTR-50` (`0.863 -> 0.722`)** by repeating core noun phrases (*"Tobacco control expenditures... cigarette sales... tobacco taxes..."*).
+- **`Mistral-7B-Instruct-v0.3` `kv_high_burstiness`:** Clichés **rose** (`7.228 -> 8.802`), burstiness stayed flat (`0.334 -> 0.342`), and **`Reasoning-50` crashed `-7/50` (`28/50 -> 21/50`)**.
+- **`Mistral-7B-Instruct-v0.3` `dpo_286_combined`:** **`Reasoning-50` collapsed `-17/50` (`28/50 -> 11/50`)** and `MATTR-50` dropped to `0.726` with fragmented `"Title: ..."` academic headers (`0.525` burstiness, `0.091` clichés). Note: Stage 4 reused `Qwen3-4B` rejected pairs, making `Mistral-7B` DPO off-policy.
 
 ### Decision
 Do not claim universal cross-family generalization. Contextual steering (`kv_high_burstiness`) generalized across `Qwen3-4B -> Qwen3-8B` (`<= 1/50` reasoning loss), failed completely on `Mistral-7B-Instruct-v0.3`, and `dpo_286_combined` introduced severe lexical repetition (`MATTR ~0.72`) on both models. Proceed to Stage 5 blind human evaluation on `Qwen3-8B` (`matched_baseline` vs. `kv_high_burstiness`).
@@ -79,4 +79,4 @@ Do not claim universal cross-family generalization. Contextual steering (`kv_hig
 - **Cognitive fatigue flaw (post-hoc split, not preregistered):** Asking one rater to read `60` ~175-word passages in a single sitting degraded late-trial discrimination: in the committed ratings, Trials 1-20 had `66.7%` Naturalness (`10-5`, `5` ties) and `20%` Flow ties (`4/20`), whereas Trials 21-30 dropped to `14.3%` Naturalness (`1-6`, `3` ties) and `60%` Flow ties (`6/10`). Future human evals should cap blocks at `10-15` pairs per sitting across multiple independent raters.
 
 ### Decision
-Lock Stage 5 as an honest preregistered **primary endpoint FAIL** (`50.0% < 65.0%` on Naturalness). `kv_high_burstiness` measurably improved Sentence Flow (`65.0%`), but surface stylometry gains did not translate into an overall human naturalness win over `matched_baseline`.
+Lock Stage 5 as an honest preregistered **primary endpoint FAIL** based on the initial blind pass: Naturalness `45.5%` (`10/22`, `FAIL`), and Sentence Flow `61.9%` initial (`13/21`, `FAIL`; `65.0%` after one post-unblinding correction, `p = 0.26`, not significant). Surface stylometry gains did not translate into an overall human naturalness win over `matched_baseline`.

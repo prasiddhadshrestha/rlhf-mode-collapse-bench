@@ -1,6 +1,7 @@
 # Technical Dossier: `rlhf-mode-collapse-bench` (`v0.1.0` -> `v0.2.0`)
 
 *Single-file technical context packet for external study threads (ChatGPT / fresh agent sessions). Covers architecture, exact modules, parameters, datasets, `v0.1.0` empirical baseline, `v0.2.0` changes (`PR #1-#5` through `aad4a86`), and verified `v0.2.0` `T4` GPU results.*
+*(Historical naming note: the 50-item synthetic reasoning suite referred to as `GSM8K-50` / `GSM8K` in this archived dossier was renamed `Reasoning-50` in current prose.)*
 
 ---
 
