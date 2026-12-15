@@ -62,11 +62,11 @@ flowchart LR
 
 ### So What?
 - **Automated style counters moved a lot (`-75.6%` clichés) while one blind rater saw no Naturalness gain (`50%`, CI `31%` to `69%`).** That gap is the warning, not a proof.
-- **Prompting vs. weights:** Pushing model weights hard enough to shift style (`DPO-286`) repeatedly crossed the reasoning guardrail (`-3/50` on `Qwen3-4B`, `-17/50` on `Mistral-7B`) or dropped vocabulary diversity (`MATTR 0.722`), whereas in-context steering (`KV`) protected reasoning on Qwen models while remaining cheap and reversible.
+- **Prompting vs. weights:** Pushing model weights hard enough to shift style (`DPO-286`) repeatedly crossed the reasoning guardrail (`-3/50` on `Qwen3-4B`, `-17/50` on `Mistral-7B`) or dropped vocabulary diversity (`MATTR 0.722`), whereas in-context steering (`KV`) showed no clear `Reasoning-50` loss on `Qwen3-8B` (`-1/50`) while remaining cheap and reversible.
 - **Who benefits:** Any ML engineer or eval builder deciding whether to trust automated proxy metrics vs. running a blind human sanity check before claiming a post-training or style fix works.
 
 ### Related Work
-Post-training reducing output diversity and shifting style away from human writing is established (Kirk et al., ICLR 2024; Reinhart et al., PNAS 2025), and Antislop (Paech et al., 2025) shows that surface phrase banning hits limits while standard DPO can hurt lexical diversity. This repo is a small-scale replication on distilled `Qwen3` models; the open question it raises is why local 50-word vocabulary variety (`MATTR-50`) rises after post-training (`0.774 -> 0.823`) while corpus-level diversity is reported to fall.
+Post-training reducing output diversity and shifting style away from human writing is established (Kirk et al., ICLR 2024; Reinhart et al., PNAS 2025), and Antislop (Paech et al., 2025) shows that surface phrase banning hits limits while standard DPO can hurt lexical diversity. This repo is a small-scale replication on distilled `Qwen3` models; the open question it raises is why local `MATTR-50` is slightly higher after post-training (`0.785` base vs. `0.794` instruct, one run) and rises further under sampling pressure (`0.823` with logit bias) while corpus-level diversity is reported to fall.
 
 ---
 
@@ -92,7 +92,7 @@ Evaluated on 10 verbatim pre-1928 public-domain essays (Mark Twain, G.K. Chester
 | `instruct_min_p` (`T=1.1, min_p=0.08`) | **0.279** | 2.58 | 7.80 | 0.812 | 11.8 | 4,429 |
 | `instruct_logit_clamp` (`-3.0` on 58 tokens) | **0.281** | 2.67 | 4.65 | 0.823 | 11.8 | 4,428 |
 
-*Notable discovery ("Thesaurus Spraying"):* `MATTR-50` is two-sided: too high reads as synonym-cycling, while too low reads as repetition. On pre-1928 essays, human reference `MATTR-50` is `0.774`, and local 50-word variety rose under post-training and sampling pressure (`0.774 -> 0.823`). (We do not yet have a human `MATTR-50` reference on the PLOS prompt corpus.)
+*Notable observation ("Thesaurus Spraying"):* `MATTR-50` is two-sided: too high reads as synonym-cycling, while too low reads as repetition. On pre-1928 essays, the human reference `MATTR-50` is `0.774`, while `base_raw` scored `0.785`, `instruct_default` scored `0.794`, and `instruct_logit_clamp` rose to `0.823` under sampling pressure. (We do not yet have a human `MATTR-50` reference on the PLOS prompt corpus.)
 
 ### Table 3: Memory Ladder Shootout on Held-Out Prompts (`n=10`, NVIDIA T4 High-RAM)
 All 20 `train_human_disjoint.jsonl` training passages come from strictly disjoint pre-1928 works (verified by `tests/test_train.py`).
