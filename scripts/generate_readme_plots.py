@@ -107,7 +107,7 @@ def plot_burstiness_wall_and_goodhart() -> Path:
     ax1.set_ylim(0.0, 0.66)
     ax1.set_ylabel("Sentence-Length Burstiness (CV)", fontsize=10, fontweight="bold")
     ax1.set_title(
-        "A. The Burstiness Wall (Qwen3-4B)\nRLHF halves variance; only KV breaks ~0.28",
+        "A. The Burstiness Wall (Qwen3-4B, n=10)\nPost-training halves variance; KV breaks ~0.28",
         fontsize=10.8,
         fontweight="bold",
         pad=10,
@@ -152,7 +152,7 @@ def plot_burstiness_wall_and_goodhart() -> Path:
     )
 
     for yi, r, (_, k, _) in zip(y_pos, rates, metrics, strict=True):
-        verdict = "PASS" if s5[k]["passes_65pct_min20_rule"] else "FAIL"
+        verdict = "n.s." if k == "flow" else "FAIL"
         ci_hi = s5[k]["wilson_95_ci"][1] * 100.0
         ax2.text(
             ci_hi + 2.0,
@@ -357,11 +357,11 @@ def plot_style_vs_reasoning_tradeoff() -> Path:
     ax2.set_xticklabels([e[0] for e in entries], fontsize=8.8)
     ax2.set_ylim(-20.0, 2.2)
     ax2.set_ylabel(
-        "GSM8K-50 Reasoning Delta (Questions vs. Baseline)", fontsize=9.8, fontweight="bold"
+        "Reasoning-50 Delta (Questions vs. Baseline)", fontsize=9.8, fontweight="bold"
     )
     ax2.set_title(
         "B. Reasoning & Fluency Tax Across Models\n"
-        "Weights break math or vocabulary; KV protects Qwen3-8B",
+        "Weights cross guardrail or loop; KV protects Qwen3-8B",
         fontsize=10.6,
         fontweight="bold",
         pad=10,

@@ -54,7 +54,7 @@ def compute_logprob_metrics_pure(
     - Cross-Entropy = average of -ln(p_actual). Lower means less surprised by the text.
     - Perplexity = exp(Cross-Entropy). Effective number of equally likely choices per word.
     - Next-Token Entropy = -sum(p * ln(p)) across the whole vocabulary at each step.
-      Lower entropy on Instruct vs. Base directly measures RLHF mode collapse.
+      Lower entropy on Instruct vs. Base measures post-training narrowing.
     - Log-Prob Std = how much the model's surprise swings from token to token.
     """
     if len(logits_per_step) != len(target_token_ids):

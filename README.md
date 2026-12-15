@@ -1,7 +1,10 @@
 # rlhf-mode-collapse-bench (`stylebench`)
 
-> **Why does RLHF make AI writing sound robotic, and can you restore natural human prose without breaking math reasoning?**
-> We test prompting (`KV`), test-time fast weights (`TTT`), and preference fine-tuning (`DPO`) across `Qwen3-4B`, `Qwen3-8B`, and `Mistral-7B`, then audit whether automated style scores actually match what a blind human reader prefers.
+> **Why does post-training make AI writing sound robotic, and can you restore natural human prose without tripping reasoning guardrails?**
+> *"RLHF" here refers to the full post-training pipeline; for `Qwen3-4B` and `Qwen3-8B`, that is strong-to-weak distillation from RL-trained Qwen3 teachers (Qwen3 Technical Report, §4).*
+> We test prompting (`KV`), test-time fast weights (`TTT`), and preference fine-tuning (`DPO`) across `Qwen3-4B`, `Qwen3-8B`, and `Mistral-7B`, then audit whether automated style scores actually match a blind human check.
+
+**Reasoning Guardrail Definition (`Reasoning-50`):** **Reasoning-50** is our own deterministic guardrail: `10` hand-written arithmetic/logic questions plus `40` GSM8K-style word problems generated from `4` templates (`10` number variants each; JSON key `gsm8k_50`). It is not the official `openai/gsm8k` test set.
 
 [![CI](https://github.com/prasiddhadshrestha/rlhf-mode-collapse-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/prasiddhadshrestha/rlhf-mode-collapse-bench/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB)](#)
@@ -23,15 +26,15 @@
 
 ## What Actually Surprised Me (30 Seconds)
 
-1. **Sampling knobs (`Temperature`, `Min-P`, `Logit Bias`) hit a hard rhythm wall.** Banning 58 clichés (`-3.0` logit bias) just forced the model to swap synonyms while staying flat at `0.28` burstiness.
-2. **Retraining weights (`In-Place-TTT` & `DPO-286`) either memorized the prompt or broke math reasoning.** `8`-step TTT dropped reasoning (`8/8 -> 6/8`), and `DPO-286` tripped `GSM8K-50` (`-3/50`) on `Qwen3-4B` or looped words (`0.722` MATTR-50) on `Qwen3-8B`.
-3. **Prompt steering cut AI clichés `75.6%` while keeping math safe, yet blind humans still split `50/50` (`11 vs. 11`) on Naturalness.** Automated counters celebrated a win that human readers could not reliably hear (`Goodhart's Law`).
+1. **Sampling knobs (`Temperature`, `Min-P`, `Logit Bias`) hit a hard rhythm wall.** Penalizing 58 cliché tokens (`-3.0` logit bias) barely moved clichés (`3.03 -> 2.67` per 1k) and left burstiness flat at `0.28`; in sampled outputs it swapped in near-synonyms.
+2. **Retraining weights (`In-Place-TTT` & `DPO-286`) either memorized the prompt or tripped our guardrails.** `8`-step TTT dropped clean reasoning (`8/8 -> 6/8`), and `DPO-286` crossed our preregistered `Reasoning-50` guardrail (`47 -> 44/50`, paired 95% CI `-16` to `+4` pts) on `Qwen3-4B`, dropped `MATTR-50` to `0.722` on `Qwen3-8B`, and dropped `Mistral-7B` from `28 -> 11/50`.
+3. **Prompt steering cut AI clichés `75.6%` on `Qwen3-8B`, yet a single blind rater (the author) saw no Naturalness win (`11 vs. 11`, `50.0%`, `8` ties; initial blind pass `10 vs. 12`, `45.5%`).** Automated counters celebrated a win that did not show up in blind human reading.
 
 ---
 
 ## The Intuition (30 Seconds)
 
-Training an LLM to be polite and helpful via RLHF makes it safer, but it also flattens its writing into repetitive corporate templates (*"delve"*, *"moreover"*, uniform sentence lengths). This project tests whether you can recover natural human prose **without breaking the model's math reasoning (`GSM8K-50`)** across prompting (`KV`) and weight updates (`TTT`, `DPO`), and then checks whether automated style metrics actually match what a blind human reader prefers.
+Post-training an LLM to be polite and helpful makes it safer, but it also flattens its writing into repetitive corporate templates (*"delve"*, *"moreover"*, uniform sentence lengths). This project tests whether you can recover natural human prose **without crossing our `Reasoning-50` guardrail** across prompting (`KV`) and weight updates (`TTT`, `DPO`), and then checks whether automated style metrics actually match a blind human check.
 
 ---
 
@@ -51,16 +54,16 @@ flowchart LR
 
 ## Executive Summary of Empirical Findings
 
-1. **Direct Proof of RLHF Mode Collapse (Module 2, NVIDIA L4):** Post-training alignment on `Qwen3-4B` stripped **33.2%** of next-token Shannon entropy (`2.9646 -> 1.9790 nats`), raised top-1 token confidence (`41.0% -> 55.7%`), and increased Perplexity on verbatim human essays by **76.3%** (`23.12 -> 40.76`).
-2. **Decoding Physics Hit a Hard Wall at `cv_burstiness ~= 0.28` (Module 2, NVIDIA L4):** Pre-RLHF `Qwen3-4B-Base` naturally matched human cadence (`0.541` vs. `0.547`, `0.00` cliches). RLHF cut burstiness in half (`0.284`), and neither high-temperature `Min-P` (`0.279`) nor `-3.0` Logit Bias across 58 cliche BPE tokens (`0.281`) recovered sentence-length variance.
-3. **Few-Shot Context Prompting Beat Small-N Weight Updates on the Memory Ladder (Module 3, NVIDIA T4):** At small adaptation scale (`2` style references / `20` DPO pairs), `context_prompting_kv` was the only tier that decisively broke the `0.28` ceiling (`0.273 -> 0.362`, `+32.6%`), cut RLHF cliches by **79.7%** (`3.84 -> 0.78 / 1k`), took `0s` adaptation, and kept `100%` (`8/8` non-truncated) reasoning accuracy.
+1. **Post-training narrowed `Qwen3-4B`'s next-token distribution (Module 2, NVIDIA L4):** On `10` public-domain essays, post-trained `Qwen3-4B` (distilled from RL-trained Qwen3 teachers) had **33.2%** lower next-token entropy than `Qwen3-4B-Base` (`2.9646 -> 1.9790 nats`), higher top-1 confidence (`41.0% -> 55.7%`), and **76.3%** higher mean per-essay perplexity on the human text (`23.12 -> 40.76`); the direction held on all `10` essays.
+2. **Decoding Physics Hit a Hard Wall at `cv_burstiness ~= 0.28` (Module 2, NVIDIA L4):** `Qwen3-4B-Base` matched the human burstiness ratio (`0.541` vs. `0.547`, `0.00` clichés), though with shorter sentences (`15.9` vs. `23.3` words). Post-training cut burstiness in half (`0.284`), and neither high-temperature `Min-P` (`0.279`) nor `-3.0` Logit Bias across 58 cliché BPE tokens (`0.281`) recovered sentence-length variance.
+3. **Few-Shot Context Prompting Beat Small-N Weight Updates on the Memory Ladder (Module 3, NVIDIA T4):** At small adaptation scale (`2` style references / `20` DPO pairs), `context_prompting_kv` was the only tier that moved burstiness past `0.28` in this `n = 10`, single-seed run (`0.273 -> 0.362`, `+32.6%`), cut clichés by **79.7%** (`3.84 -> 0.78 / 1k`), took `0s` adaptation, and kept `8/8` non-truncated reasoning accuracy.
 4. **Honest Failure Modes Caught in Weight-Level Tiers:** Naive 8-step `In-Place-TTT` without meta-pretrained initialization memorized the 510-token chunk (`loss 3.74 -> 0.0855`, held-out PPL `36.94 -> 63.36`), while small-N (`n=20`) `QLoRA + On-Policy DPO` saturated in 2 steps (`0.693 -> 0.000`). Both weight-update tiers lost 2 of 8 clean reasoning questions (`8/8 -> 6/8`), though `QLoRA + DPO` was the only weight intervention that raised next-token entropy (`1.9714 -> 2.0961`).
-5. **`v0.3.0` Preregistered Ablations & Blind Human Goodhart Finding (`Qwen3-8B`, `Mistral-7B`):** Scaling `DPO` (`50 -> 286` pairs) with combined entropy + cliché regularizers cut clichés by **46.7%** on `Qwen3-4B`, but tripped the `GSM8K-50` guardrail (`-3/50`, `FN-04`), collapsed `MATTR-50` (`0.722`) on `Qwen3-8B`, and failed to transfer to `Mistral-7B` (`FN-05`). Meanwhile `kv_high_burstiness` scaled cleanly to `Qwen3-8B` on automated metrics (`-75.6%` clichés, `-1/50` `GSM8K-50`), yet a **30-pair blind human eval (`FN-06`)** split **50.0% (`11` vs `11`, `FAIL` vs. `65%` gate)** on Naturalness (Sentence Flow improved to `65.0%`, while Specificity stayed `40.9%`), exposing a clean Goodhart gap between surface counters and human reading quality.
+5. **`v0.3.0` Preregistered Ablations & Blind Human Goodhart Finding (`Qwen3-8B`, `Mistral-7B`):** Scaling `DPO` (`50 -> 286` pairs) with combined entropy + cliché regularizers cut clichés by **46.7%** on `Qwen3-4B`, but crossed our preregistered `Reasoning-50` guardrail (`47 -> 44/50`; paired 95% CI `-16` to `+4` pts, `FN-04`), dropped `MATTR-50` from `0.863` to `0.722` (below the `0.774` human reference) on `Qwen3-8B`, and dropped `Mistral-7B` `Reasoning-50` from `28 -> 11/50` (CI `-50` to `-18` pts, `FN-05`). Meanwhile `kv_high_burstiness` scaled cleanly to `Qwen3-8B` on automated metrics (`-75.6%` clichés, `-1/50` `Reasoning-50`), yet in a **30-pair blind pairwise check by one rater (the author, `FN-06`)**, `kv_high_burstiness` did not beat baseline on Naturalness (`10 vs. 12` initial pass; `11 vs. 11`, `8` ties, Wilson 95% CI `[30.7%, 69.3%]` after a post-unblinding 1-pair correction on `plos_0019`), our preregistered primary endpoint. Flow (`13 vs. 8` initial `61.9%`; `13 vs. 7` post-correction `65.0%`, `p = 0.26`) and Specificity (`9 vs. 13`) were also not distinguishable from `50%` at this sample size. The automated gains did not show up as a human win; one rater and 30 pairs cannot say more than that.
 
 ### So What?
-- **Automated style counters can fool you (Goodhart's Law):** Cutting AI buzzwords and raising sentence-length variance improved rhythm (`65%` Flow), **not** overall human naturalness (`50%`) or specificity (`41%`).
-- **Prompting vs. weights:** Pushing model weights hard enough to shift style (`DPO-286`) repeatedly broke math (`-3/50`) or vocabulary (`MATTR 0.722`), whereas in-context steering (`KV`) protected reasoning on Qwen models while remaining cheap and reversible.
-- **Who benefits:** Any ML engineer or eval builder deciding whether to trust automated proxy metrics vs. running a blind human sanity check before claiming an alignment or style fix works.
+- **Automated style counters moved a lot (`-75.6%` clichés) while one blind rater saw no Naturalness gain (`50%`, CI `31%` to `69%`).** That gap is the warning, not a proof.
+- **Prompting vs. weights:** Pushing model weights hard enough to shift style (`DPO-286`) repeatedly crossed the reasoning guardrail (`-3/50` on `Qwen3-4B`, `-17/50` on `Mistral-7B`) or dropped vocabulary diversity (`MATTR 0.722`), whereas in-context steering (`KV`) protected reasoning on Qwen models while remaining cheap and reversible.
+- **Who benefits:** Any ML engineer or eval builder deciding whether to trust automated proxy metrics vs. running a blind human sanity check before claiming a post-training or style fix works.
 
 ---
 
@@ -68,10 +71,10 @@ flowchart LR
 
 All raw JSON telemetry and generated essays are archived in [`reports/`](reports/). Every `Qwen/Qwen3-4B` run sets `enable_thinking=False` to disable hidden `<think>` chains and isolate essay prose.
 
-### Table 1: RLHF Probability & Entropy Autopsy on Public-Domain Human Prose (`n=10`, NVIDIA L4)
-Evaluated on 10 verbatim pre-1928 public-domain essays (Mark Twain, G.K. Chesterton, Ralph Waldo Emerson; Wikisource revision IDs logged in `data/public/human_public_domain.jsonl`).
+### Table 1: Post-Training Probability & Entropy Autopsy on Public-Domain Human Prose (`n=10`, NVIDIA L4)
+Evaluated on 10 verbatim pre-1928 public-domain essays (Mark Twain, G.K. Chesterton, Ralph Waldo Emerson; Wikisource revision IDs logged in `data/public/human_public_domain.jsonl`). Both models score raw text with no chat template.
 
-| Model | Mean Cross-Entropy | Mean Perplexity | Next-Token Entropy (nats) | Mean Top-1 Prob |
+| Model | Mean Cross-Entropy | Mean of Per-Essay PPL | Next-Token Entropy (nats) | Mean Top-1 Prob |
 | :--- | ---: | ---: | ---: | ---: |
 | `Qwen/Qwen3-4B-Base` (pre-RLHF) | 3.0702 | **23.12** | **2.9646** | 0.4104 |
 | `Qwen/Qwen3-4B` (post-RLHF) | 3.6693 | **40.76** (`+76.3%`) | **1.9790** (`-33.2%`) | 0.5570 (`+35.7%`) |
@@ -86,12 +89,12 @@ Evaluated on 10 verbatim pre-1928 public-domain essays (Mark Twain, G.K. Chester
 | `instruct_min_p` (`T=1.1, min_p=0.08`) | **0.279** | 2.58 | 7.80 | 0.812 | 11.8 | 4,429 |
 | `instruct_logit_clamp` (`-3.0` on 58 tokens) | **0.281** | 2.67 | 4.65 | 0.823 | 11.8 | 4,428 |
 
-*Notable discovery ("Thesaurus Spraying"):* Contrary to naive intuition, local 50-word vocabulary variety (`mattr_50`) rose monotonically under RLHF and sampling pressure (`0.774 -> 0.823`). Human essayists repeat concrete anchor nouns for rhythmic clarity, whereas RLHF prose cycles abstract synonyms to avoid local repetition.
+*Notable discovery ("Thesaurus Spraying"):* `MATTR-50` is two-sided: too high reads as synonym-cycling, while too low reads as repetition. On pre-1928 essays, human reference `MATTR-50` is `0.774`, and local 50-word variety rose under post-training and sampling pressure (`0.774 -> 0.823`). (We do not yet have a human `MATTR-50` reference on the PLOS prompt corpus.)
 
 ### Table 3: Memory Ladder Shootout on Held-Out Prompts (`n=10`, NVIDIA T4 High-RAM)
 All 20 `train_human_disjoint.jsonl` training passages come from strictly disjoint pre-1928 works (verified by `tests/test_train.py`).
 
-| Tier | `cv_burstiness` | `cliche/1k` | `mattr_50` | Held-Out PPL | Entropy | IQ (Clean /8, Raw /10) | Adapt (s) | `tok/s` | Peak VRAM (MB) |
+| Tier | `cv_burstiness` | `cliche/1k` | `mattr_50` | Held-Out PPL | Entropy | Reasoning (Clean /8, Raw /10) | Adapt (s) | `tok/s` | Peak VRAM (MB) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `human_public_domain` (ref) | **0.547** | 0.31 | 0.774 | n/a | n/a | n/a | n/a | n/a | n/a |
 | `instruct_baseline` | 0.273 | 3.84 | 0.797 | 36.94 | 1.9714 | **8/8** (`8/10`) | 0.0 | 14.2 | 9,693 |
@@ -100,7 +103,7 @@ All 20 `train_human_disjoint.jsonl` training passages come from strictly disjoin
 | `qlora_dpo_slow_weights` | 0.292 | 3.95 | 0.796 | 38.31 | **2.0961** | 6/8 (`6/10`) | 396.5 | 6.9 | 5,393 |
 
 ### Table 4: `v0.2.0` Pre-Nov-2022 Modern Corpus (`CC-BY-4.0`) Memory Ladder (`Qwen/Qwen3-4B`, NVIDIA T4)
-Evaluated across `3` **generation seeds** (`42, 1337, 2026`, `95%` bootstrap CI; single DPO training run at `seed=42`) on `15` prompts from `data/public/modern_cc_2015_2022.jsonl` + custom `50`-item GSM8K-style synthetic arithmetic/reasoning suite (`max_new_tokens=128`, metric key `gsm8k_50_acc`).
+Evaluated across `3` **generation seeds** (`42, 1337, 2026`; brackets show `[min, max]` over 3 generation seeds; single DPO training run at `seed=42`) on `15` prompts from `data/public/modern_cc_2015_2022.jsonl` + `Reasoning-50` (`max_new_tokens=128`, JSON key `gsm8k_50_acc`).
 
 #### Matched Protocol (`ESSAY_SYS`, `temp=0.75`, greedy 50-item synthetic suite)
 | Tier | `cv_burstiness` | `cliche / 1k` | `mattr_50` | `gsm8k_50_acc` | Source |
@@ -117,7 +120,7 @@ Evaluated across `3` **generation seeds** (`42, 1337, 2026`, `95%` bootstrap CI;
 | `gentle_ttt_2step` | `0.278 [0.253, 0.300]` | `10.608 [10.013, 11.030]` | `0.868 [0.866, 0.870]` | `0.553 [0.540, 0.560]` | [t4_results](reports/v02_colab_t4_results.json) |
 | `gentle_ttt_3step` | `0.287 [0.278, 0.292]` | `10.057 [9.016, 10.820]` | `0.871 [0.864, 0.876]` | `0.540 [0.520, 0.560]` | [t4_results](reports/v02_colab_t4_results.json) |
 
-*Key `v0.2.0` findings:* `context_prompting_kv` cut clichés by **63.1%** (`13.830 -> 5.098`, non-overlapping `95% CI`s) and lifted burstiness (`0.235 -> 0.263`) at `0.960` on the 50-item synthetic suite. Both `gentle_ttt` (`1-3` steps @ `5e-5`, `FN-02`) and `70/30` QLoRA DPO (`50` PLOS pairs, single `train_seed=42`, `FN-03`) failed to beat `KV` prompting and nudged synthetic suite accuracy down. See [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).
+*Key `v0.2.0` findings:* `context_prompting_kv` cut clichés by **63.1%** (`13.830 -> 5.098`; the 3-seed ranges do not overlap) and lifted burstiness (`0.235 -> 0.263`) at `0.960` on `Reasoning-50`. Both `gentle_ttt` (`1-3` steps @ `5e-5`, `FN-02`) and `70/30` QLoRA DPO (`50` PLOS pairs, single `train_seed=42`, `FN-03`) failed to beat `KV` prompting and nudged `Reasoning-50` accuracy down. See [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).
 
 ---
 
@@ -176,11 +179,11 @@ To reproduce the live GPU experiments on Google Colab (`T4` / `L4` / `A100`) or 
 ## `v0.3.0` Status: Preregistered Ablations & Stage 5 Blind Human Eval
 
 Following [`docs/V03_ROADMAP.md`](docs/V03_ROADMAP.md), Stages 1-5 are complete:
-- **Stage 2 (`Qwen3-8B` KV Steering):** All `9` exemplar sets stayed within the `<= 2/50` `GSM8K-50` guardrail; token-matched `kv_high_burstiness` vs. `kv_random_control` (`348` vs. `344` tokens) kept `-2.122 [-3.233, -1.073]` clichés/1k and `+0.034 [+0.014, +0.052]` burstiness.
-- **Stage 3 (`Qwen3-4B` DPO-286, `FN-04`):** Scaling `50 -> 286` standard pairs did not fix style (`11.240` clichés/1k). `dpo_286_combined` cut clichés by `46.7%` (`6.639`) and lifted burstiness (`0.292`), **but tripped the `GSM8K-50` guardrail (`47/50 -> 44/50`, `-3`)**.
-- **Stage 4 (Generalization, `FN-05`):** `kv_high_burstiness` generalized to `Qwen3-8B` (`46/50 (-1)` `GSM8K-50`, `2.629` clichés/1k, `0.325` burstiness, `0.848` `MATTR-50`), whereas `dpo_286_combined` collapsed `MATTR-50` (`0.722`) and neither method transferred to `Mistral-7B-Instruct-v0.3` (`-7/50` and `-17/50` `GSM8K-50`).
-- **Stage 5 (Blind Human Eval on `Qwen3-8B`, `30` pairs, `FN-06`):**
-  - **Naturalness (Primary):** `11` vs `11` (`50.00%`, `8` ties, Wilson 95% CI `[30.7%, 69.3%]`, **FAIL** vs. `>= 65%` gate; initial pass before 1-pair `plos_0019` audit: `45.45%`).
-  - **Specificity:** `9` vs `13` (`40.91%`, `8` ties, `[23.3%, 61.3%]`, **FAIL**; initial: `36.36%`).
-  - **Sentence Flow:** `13` vs `7` (`65.00%`, `10` ties, `[43.3%, 81.9%]`, **PASS**; initial: `61.90%`).
+- **Stage 2 (`Qwen3-8B` KV Steering):** All `9` exemplar sets stayed within the `<= 2/50` `Reasoning-50` guardrail; token-matched `kv_high_burstiness` vs. `kv_random_control` (`348` vs. `344` tokens, `n=30` prompts) kept `-2.122 [-3.233, -1.073]` clichés/1k and `+0.034 [+0.014, +0.052]` burstiness.
+- **Stage 3 (`Qwen3-4B` DPO-286, `FN-04`):** Scaling `50 -> 286` standard pairs did not fix style (`11.240` clichés/1k). `dpo_286_combined` cut clichés by `46.7%` (`6.639`) and lifted burstiness (`0.292`), **but crossed our preregistered `Reasoning-50` guardrail (`47/50 -> 44/50`, `-3`; paired 95% CI `-16` to `+4` pts)**.
+- **Stage 4 (Generalization, `FN-05`):** `kv_high_burstiness` generalized to `Qwen3-8B` (`46/50 (-1)` `Reasoning-50`, `2.629` clichés/1k, `0.325` burstiness, `0.848` `MATTR-50`), whereas `dpo_286_combined` dropped `MATTR-50` from `0.863` to `0.722` (below the `0.774` human reference, with visible noun-phrase repetition). On `Mistral-7B-Instruct-v0.3`, `Reasoning-50` fell `28 -> 21/50` with KV (CI includes zero) and `28 -> 11/50` with DPO (CI `-50` to `-18` pts).
+- **Stage 5 (Blind Human Eval on `Qwen3-8B`, `30` pairs, `n=1` author rating blind, `FN-06`):**
+  - **Initial blind pass (primary):** Naturalness `10` vs `12` (`45.45%`, `FAIL`), Specificity `8` vs `14` (`36.36%`, `FAIL`), Sentence Flow `13` vs `8` (`61.90%`, `FAIL`).
+  - **After post-unblinding 1-pair correction (`plos_0019`, accidental wrong-option click during fatiguing 30x2 sitting):** Naturalness `11` vs `11` (`50.00%`, `8` ties, Wilson 95% CI `[30.7%, 69.3%]`, `p = 1.0`, **FAIL**); Specificity `9` vs `13` (`40.91%`, `8` ties, `[23.3%, 61.3%]`, **FAIL**); Sentence Flow `13` vs `7` (`65.00%`, `10` ties, `[43.3%, 81.9%]`, `p = 0.26`, not distinguishable from `50%`).
+  - **Fatigue split (post-hoc, not preregistered):** Trials 1-20 had `66.7%` Naturalness (`10-5`, `5` ties) and `20%` Flow ties (`4/20`), vs. Trials 21-30 at `14.3%` Naturalness (`1-6`, `3` ties) and `60%` Flow ties (`6/10`).
   - **Observation & Methodological Limits:** `kv_high_burstiness` broke the AI rhythm (`Flow 65.0%`), but automated stylometric gains did not produce an overall human naturalness win (`50.0%`). Single-rater ($n=1$), small sample ($N=30$), and semantic fatigue across `60` ~175-word passages in one sitting (Trials 1-20: `60.0%` Naturalness, `15%` Flow ties vs. Trials 21-30: `14.3%` Naturalness, `60%` Flow ties) are logged explicitly as limitations in [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).

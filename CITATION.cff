@@ -6,8 +6,8 @@ authors:
     given-names: "Prasiddha"
 repository-code: "https://github.com/prasiddhadshrestha/rlhf-mode-collapse-bench"
 license: "MIT"
-version: "0.3.0"
-date-released: "2026-12-04"
+version: "0.3.1"
+date-released: "2026-12-15"
 keywords:
   - rlhf
   - mode-collapse
