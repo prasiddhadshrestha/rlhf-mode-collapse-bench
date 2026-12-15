@@ -26,9 +26,9 @@
 
 ## What Actually Surprised Me (30 Seconds)
 
-1. **Sampling knobs (`Temperature`, `Min-P`, `Logit Bias`) hit a hard rhythm wall.** Penalizing 58 cliché tokens (`-3.0` logit bias) barely moved clichés (`3.03 -> 2.67` per 1k) and left burstiness flat at `0.28`; in sampled outputs it swapped in near-synonyms.
-2. **Retraining weights (`In-Place-TTT` & `DPO-286`) either memorized the prompt or tripped our guardrails.** `8`-step TTT dropped clean reasoning (`8/8 -> 6/8`), and `DPO-286` crossed our preregistered `Reasoning-50` guardrail (`47 -> 44/50`, paired 95% CI `-16` to `+4` pts) on `Qwen3-4B`, dropped `MATTR-50` to `0.722` on `Qwen3-8B`, and dropped `Mistral-7B` from `28 -> 11/50`.
-3. **Prompt steering cut AI clichés `75.6%` on `Qwen3-8B`, yet a single blind rater (the author) saw no Naturalness win (`11 vs. 11`, `50.0%`, `8` ties; initial blind pass `10 vs. 12`, `45.5%`).** Automated counters celebrated a win that did not show up in blind human reading.
+1. **Sampling knobs (`Temperature`, `Min-P`, `Logit Bias`) hit a hard rhythm wall.** We expected strong logit penalties (`-3.0` on 58 cliché tokens) and `Min-P` to restore natural cadence. Instead, clichés barely moved (`3.03 -> 2.67` per 1k), burstiness stayed flat at `0.28`, and sampled outputs swapped in near-synonyms (consistent with Paech et al., Antislop, 2025, which shows surface phrase banning hits limits).
+2. **Retraining weights (`In-Place-TTT` & `DPO-286`) either memorized the prompt or tripped our guardrails.** We expected scaled, regularized DPO (`286` pairs) to beat prompting cleanly. Instead, `8`-step TTT dropped clean reasoning (`8/8 -> 6/8`), and `DPO-286` crossed our preregistered `Reasoning-50` guardrail (`47 -> 44/50`, paired 95% CI `-16` to `+4` pts) on `Qwen3-4B`, dropped `MATTR-50` to `0.722` on `Qwen3-8B` (matching Paech et al., 2025 on DPO hurting lexical diversity), and dropped `Mistral-7B` from `28 -> 11/50`.
+3. **Prompt steering cut AI clichés `75.6%` on `Qwen3-8B`, yet a single blind rater (the author) saw no Naturalness win (`11 vs. 11`, `50.0%`, `8` ties; initial blind pass `10 vs. 12`, `45.5%`).** We expected a `-75.6%` cliché drop and higher burstiness to feel clearly more natural to read; instead, automated counters celebrated a win that did not show up in blind human reading (an instance of Goodhart's Law on stylometric proxies).
 
 ---
 
@@ -64,6 +64,9 @@ flowchart LR
 - **Automated style counters moved a lot (`-75.6%` clichés) while one blind rater saw no Naturalness gain (`50%`, CI `31%` to `69%`).** That gap is the warning, not a proof.
 - **Prompting vs. weights:** Pushing model weights hard enough to shift style (`DPO-286`) repeatedly crossed the reasoning guardrail (`-3/50` on `Qwen3-4B`, `-17/50` on `Mistral-7B`) or dropped vocabulary diversity (`MATTR 0.722`), whereas in-context steering (`KV`) protected reasoning on Qwen models while remaining cheap and reversible.
 - **Who benefits:** Any ML engineer or eval builder deciding whether to trust automated proxy metrics vs. running a blind human sanity check before claiming a post-training or style fix works.
+
+### Related Work
+Post-training reducing output diversity and shifting style away from human writing is established (Kirk et al., ICLR 2024; Reinhart et al., PNAS 2025), and Antislop (Paech et al., 2025) shows that surface phrase banning hits limits while standard DPO can hurt lexical diversity. This repo is a small-scale replication on distilled `Qwen3` models; the open question it raises is why local 50-word vocabulary variety (`MATTR-50`) rises after post-training (`0.774 -> 0.823`) while corpus-level diversity is reported to fall.
 
 ---
 
