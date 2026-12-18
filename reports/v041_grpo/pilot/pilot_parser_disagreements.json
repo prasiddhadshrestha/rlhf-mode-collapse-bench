@@ -1,286 +1,286 @@
 {
   "strict_vs_lenient_A": [
     {
+      "orig_idx": 24,
+      "gold": "26",
+      "lenient_pred": "26",
+      "strict_pred": "0.75",
+      "text": "Step 1: Understand the problem. We need to find the original price of the book before the discount.\n\nStep 2: Let x be the original price of the book.\n\nStep 3: Since Kyle bought the book with a 25% discount, he paid 75% of the original price. This can be written as 0.75x.\n\nStep 4: The discounted price is $19.50, so we can write the equation: 0.75x = $19.50\n\nStep 5: To solve for x, we need to isolate x on one side of the equation. To do this, we can divide both sides of the equation by 0.75.\n\n#### 0.75x / 0.75 = $19.50 / 0.75 ####\n\nStep 6: Simplify the equation.\n\n#### x = $26.00 ####\n\nFinal Answer: The original price of the book was $26.00."
+    },
+    {
       "orig_idx": 30,
       "gold": "109",
-      "lenient_pred": "7",
+      "lenient_pred": "109",
       "strict_pred": "18",
       "text": "Let the ages of Darrell and Allen be 7x and 11x respectively, where x is a constant.\n####7x + 11x = 162####\n####18x = 162####\n####x = 9####\n####Allen's current age = 11x = 11 * 9 = 99 years####\n####Allen's age 10 years from now = 99 + 10 = 109 years####\n####\nAllen's age 10 years from now = 109 years\n####\nThe answer is 109"
     },
     {
       "orig_idx": 36,
       "gold": "75",
-      "lenient_pred": "5",
+      "lenient_pred": "30",
       "strict_pred": "1.25",
       "text": "Step 1: Calculate the cost per yogurt\n#### 5.00 / 4 = 1.25\n\nStep 2: Calculate the total number of yogurts Terry eats in 30 days\n#### 2 * 30 = 60\n\nStep 3: Calculate the total cost of yogurts for 30 days\n#### 1.25 * 60 = 75\n\nTherefore, Terry spends 75 dollars on yogurt over 30 days."
     },
     {
       "orig_idx": 42,
       "gold": "26",
-      "lenient_pred": "1",
+      "lenient_pred": "26",
       "strict_pred": "3",
       "text": "#### 1. Calculate the total number of pie pieces baked:\nGrandma Jones baked 5 apple pies, and each pie was cut into 8 pieces.  \nTotal pieces = 5 pies \u00d7 8 pieces/pie = 40 pieces.\n\n#### 2. Determine the number of pie pieces remaining at the end of the evening:\nThere were 14 pieces of pie remaining after the guests had eaten.\n\n#### 3. Calculate the number of pie pieces taken by the guests:\nTo find out how many pieces were taken, subtract the remaining pieces from the total pieces baked.  \nPieces taken by guests = Total pieces - Remaining pieces  \nPieces taken by guests = 40 pieces - 14 pieces = 26 pieces.\n\n#### Final Answer:\n26 pieces were taken by the guests."
     },
     {
       "orig_idx": 109,
       "gold": "28",
-      "lenient_pred": "10",
+      "lenient_pred": "28",
       "strict_pred": "30",
       "text": "Step 1: Determine the total cost of 10 gallons of gas at $3.00 per gallon.\n####10 * 3 = 30####\nStep 2: Calculate the total cashback rewards.\n####10 * 0.20 = 2####\nStep 3: Subtract the total cashback from the total cost of the gas.\n####30 - 2 = 28####\nThe final answer is 28."
     },
     {
+      "orig_idx": 118,
+      "gold": "4",
+      "lenient_pred": "4",
+      "strict_pred": "1",
+      "text": "####\n\n1. Determine the total number of vehicles in the first day:\n   \\[\n   2 \\text{ containers} \\times 5 \\text{ vehicles/container} = 10 \\text{ vehicles}\n   \\]\n\n2. Let \\( x \\) be the number of containers imported on the second day. Each of these containers also contains 5 vehicles:\n   \\[\n   x \\times 5 \\text{ vehicles/container} = 5x \\text{ vehicles}\n   \\]\n\n3. According to the problem, the total number of vehicles after the second day is 30:\n   \\[\n   10 \\text{ vehicles} + 5x \\text{ vehicles} = 30 \\text{ vehicles}\n   \\]\n\n4. Solve for \\( x \\):\n   \\[\n   10 + 5x = 30\n   \\]\n   \\[\n   5x = 20\n   \\]\n   \\[\n   x = 4\n   \\]\n\nTherefore, the number of containers imported on the second day is \\( \\boxed{4} \\)."
+    },
+    {
+      "orig_idx": 120,
+      "gold": "240",
+      "lenient_pred": "300",
+      "strict_pred": "240",
+      "text": "Step 1: Calculate the number of weeks in a month. \nA month can have 4 weeks or 5 weeks, depending on the month. \nStep 2: Calculate the number of sheets of paper used in a week. \nSince Miguel uses 2 pads of paper a week, and there are 30 sheets of paper on a pad, he uses 2 * 30 = 60 sheets of paper per week. \nStep 3: Calculate the number of sheets of paper used in a month. \nIf there are 4 weeks in a month, Miguel would use 60 * 4 = 240 sheets of paper in a month. \nIf there are 5 weeks in a month, Miguel would use 60 * 5 = 300 sheets of paper in a month. \nFinal Answer: #### 240 or 300"
+    },
+    {
       "orig_idx": 135,
       "gold": "40",
-      "lenient_pred": "20",
+      "lenient_pred": "40",
       "strict_pred": "3",
       "text": "Step 1: Determine the number of video games Brian has after losing 5.\n####20 - 5 = 15####\nStep 2: Calculate the number of video games Bobby has.\n####3 * 15 - 5 = 40####\nBobby has 40 video games."
     },
     {
       "orig_idx": 145,
       "gold": "4000",
-      "lenient_pred": "10",
+      "lenient_pred": "4000",
       "strict_pred": "1000",
       "text": "1. Calculate the total area of the pineapple field:\n   #### 10 hectares \u00d7 100 pineapples/hectare = 1000 pineapples\n2. Calculate the number of harvests in a year:\n   #### 12 months/year \u00f7 3 months/harvest = 4 harvests/year\n3. Calculate the total number of pineapples harvested in a year:\n   #### 1000 pineapples/harvest \u00d7 4 harvests/year = 4000 pineapples\n####\nAnswer: John can harvest 4000 pineapples within a year."
     },
     {
+      "orig_idx": 159,
+      "gold": "15",
+      "lenient_pred": "3",
+      "strict_pred": "11",
+      "text": "Step 1: Start with the initial number of tadpoles in the pond, which is 11.\n\nStep 2: Calculate the number of tadpoles that came out of hiding from under a lily pad, which is 6.\n\nStep 3: Calculate the number of tadpoles that hid under a rock, which is 2.\n\nStep 4: Subtract the number of tadpoles that came out of hiding from the total number of tadpoles to find the number of tadpoles remaining in the pond.\n\n#### 11 - 6 - 2 = 3 ####\n\nFinn can see 3 tadpoles in the pond now."
+    },
+    {
       "orig_idx": 198,
       "gold": "320",
-      "lenient_pred": "20",
+      "lenient_pred": "320",
       "strict_pred": "120",
       "text": "Step 1: Elaine initially had 20 Pokemon cards.\n#### 20\nStep 2: After a month, she collected three times that number, which is 20 * 3 = 60.\n#### 20 + 60 = 80\nStep 3: In the second month, she collected 20 fewer cards than those she collected in the first month, which is 60 - 20 = 40.\n#### 80 + 40 = 120\nStep 4: In the third month, she collected twice the combined number of pokemon cards she collected in the first and second months, which is (60 + 40) * 2 = 200.\n#### 120 + 200 = 320\nElaine now has 320 Pokemon cards in total."
     },
     {
-      "orig_idx": 208,
-      "gold": "76",
-      "lenient_pred": "4",
-      "strict_pred": "76",
-      "text": "Step 1: On Monday, Rose bought 4 cakes.\n#### 4\n\nStep 2: On Tuesday, she bought three times that number of cakes.\n#### 4 \u00d7 3 = 12\n\nStep 3: On Wednesday, she bought 5 times the number of cakes she did on Tuesday.\n#### 12 \u00d7 5 = 60\n\nStep 4: Add the number of cakes she bought each day to find the total.\n#### 4 + 12 + 60 = 76\n\nAfter all three days, Rose bought a total of #### 76 #### cakes."
-    },
-    {
       "orig_idx": 215,
       "gold": "44",
-      "lenient_pred": "320",
+      "lenient_pred": "44",
       "strict_pred": "352",
       "text": "Step 1: Calculate the total cost of the shoes and belt.\n#### $320.00 + $32.00 = $352.00\nStep 2: Determine how many hours Lori needs to work to earn $352.00.\n#### $352.00 \u00f7 $8.00 per hour = 44 hours\n#### Lori will have to work 44 hours before she can make her purchase."
     },
     {
-      "orig_idx": 306,
-      "gold": "10",
-      "lenient_pred": "2",
-      "strict_pred": "10",
-      "text": "1. The number of loaves sold in the morning is 2/3 of the total loaves produced.\n   #### 2/3 * 60 = 40 loaves ####\n2. After the morning sales, there are 60 - 40 = 20 loaves left.\n3. Half of the remaining loaves are sold in the afternoon and evening.\n   #### 1/2 * 20 = 10 loaves ####\n4. These loaves are sold equally in the afternoon and evening.\n   #### 10 loaves are split between afternoon and evening. ####\n   Therefore, the number of loaves sold in the afternoon is 10 loaves.\n####\nThe answer is 10 loaves"
-    },
-    {
-      "orig_idx": 411,
-      "gold": "1110",
-      "lenient_pred": "2",
-      "strict_pred": "1110",
-      "text": "Step 1: Calculate the cost of the fireworks package worth twice the initial cost of $400.\n#### 2 * $400 = $800 ####\n\nStep 2: Calculate the total cost of both fireworks packages before the discount.\n#### $400 + $800 = $1,200 ####\n\nStep 3: Calculate the discount amount on the total cost of fireworks packages.\n#### 20% of $1,200 = 0.20 * $1,200 = $240 ####\n\nStep 4: Subtract the discount amount from the total cost of fireworks packages to find the new total cost.\n#### $1,200 - $240 = $960 ####\n\nStep 5: Add the cost of the finale firework to the new total cost.\n#### $960 + $150 = $1,110 ####\n\nFinal Answer: #### $1,110 ####"
+      "orig_idx": 262,
+      "gold": "270",
+      "lenient_pred": "270",
+      "strict_pred": "1",
+      "text": "1. Maddison has 5 boxes, and each box contains 50 marbles. To find the total number of marbles in the boxes, we multiply the number of boxes by the number of marbles in each box:\n5 boxes \u00d7 50 marbles/box = 250 marbles\n2. Maddison gets 20 more marbles from her friend. To find the total number of marbles Maddison has now, we add the number of marbles she already has to the number of marbles her friend gave her:\n250 marbles + 20 marbles = 270 marbles\n####\n1. Maddison has 5 \u00d7 50 = 250 marbles in the boxes.\n2. Maddison has 250 + 20 = 270 marbles now."
     },
     {
       "orig_idx": 433,
       "gold": "6",
-      "lenient_pred": "15",
+      "lenient_pred": "6",
       "strict_pred": "1",
       "text": "Step 1: Find out how many gallons each container had.\n#### 15 gallons \u00f7 5 containers = 3 gallons per container ####\n\nStep 2: Find out how many gallons Josey needed.\n#### 1/4 of a container = 1/4 \u00d7 3 gallons = 3/4 gallons ####\n\nStep 3: Convert gallons to pints.\n#### 1 gallon = 8 pints, so 3/4 gallons = (3/4) \u00d7 8 pints = 6 pints ####\n\nFinal Answer: 6 pints"
     },
     {
+      "orig_idx": 451,
+      "gold": "11050",
+      "lenient_pred": "170",
+      "strict_pred": "11050",
+      "text": "1. First, we need to find the cost of filling one balloon on the first day. We know that 20 balloons cost $900, so the cost of one balloon is:\n   - $900 / 20 = $45\n\n2. Next, we need to find the cost of filling one balloon after the price increase. We know that the price increase is $20, so the new cost of one balloon is:\n   - $45 + $20 = $65\n\n3. Now, we need to find the total cost of filling 170 balloons after the price increase. We know that each balloon costs $65, so the total cost is:\n   - 170 * $65 = $11,050\n\n4. Finally, we need to find the total cost of filling 170 balloons after the price increase, which is $11,050.\n\nSo, Bentley paid ####$11,050#### to fill 170 balloons after the price increase."
+    },
+    {
       "orig_idx": 505,
       "gold": "1600",
-      "lenient_pred": "1",
+      "lenient_pred": "1200",
       "strict_pred": "5",
       "text": "#### 1. Determine the cost of each type of wood:\n- **2 x 4 wood**: $4 per piece\n- **2 x 8 wood**: $6 per piece\n\n#### 2. Calculate the number of popsicle sticks per dollar spent on each type of wood:\n- **2 x 4 wood**: \n  \\[\n  \\frac{200 \\text{ sticks}}{\\$4} = 50 \\text{ sticks per dollar}\n  \\]\n- **2 x 8 wood**: \n  \\[\n  \\frac{400 \\text{ sticks}}{\\$6} \\approx 66.67 \\text{ sticks per dollar}\n  \\]\n\n#### 3. Determine which wood is cheaper:\nThe 2 x 4 wood is cheaper at 50 sticks per dollar compared to the 2 x 8 wood at approximately 66.67 sticks per dollar.\n\n#### 4. Calculate the total number of popsicle sticks Frederick can make with $24:\n\\[\n\\frac{\\$24}{\\$4} \\times 200 \\text{ sticks} = 6 \\times 200 = 1200 \\text{ sticks}\n\\]\n\n#### 5. Verify that the total cost does not exceed $24:\n\\[\n\\frac{\\$24}{\\$4} = 6 \\text{ pieces of 2 x 4 wood}\n\\]\n\\[\n6 \\text{ pieces} \\times \\$4 = \\$24\n\\]\n\n#### Final Answer:\n\\[\n\\boxed{1200}\n\\]"
     },
     {
       "orig_idx": 569,
       "gold": "21",
-      "lenient_pred": "63",
+      "lenient_pred": "21",
       "strict_pred": "84",
       "text": "Step 1: Determine the total amount Liam made by multiplying the number of lemonades sold by their price. ####63 is the number of dollars Liam made. \n\nStep 2: Determine the total amount Mitchell made by multiplying the number of lemonades sold by their price. ####21*4=84 is the number of dollars Mitchell made. \n\nStep 3: Find the difference between the amount Liam made and the amount Mitchell made by subtracting Liam's earnings from Mitchell's earnings. ####84-63=21 is the amount by which Mitchell made more than Liam."
     },
     {
       "orig_idx": 596,
       "gold": "260",
-      "lenient_pred": "1",
+      "lenient_pred": "260",
       "strict_pred": "3",
       "text": "#### 1. Calculate the total cost of the dental work:\n- Cost of 2 implants: 2 \u00d7 $2000 = $4000\n- Cost of porcelain crown: $500\n- Total cost: $4000 + $500 = $4500\n\n#### 2. Subtract the deposit from the total cost:\n- Remaining amount to pay: $4500 - $600 = $3900\n\n#### 3. Calculate the number of hours George needs to work to earn $3900:\n- Hourly wage: $15/hour\n- Hours needed: $3900 \u00f7 $15 = 260 hours\n\n#### Final Answer:\nGeorge needs to work **260 hours** before he has enough to pay for the dental work."
     },
     {
       "orig_idx": 601,
       "gold": "104",
-      "lenient_pred": "1",
+      "lenient_pred": "87",
       "strict_pred": "3",
       "text": "#### 1. Calculate the number of games Steve bought each year:\n- **First Year:** Steve buys 1 game per month for 12 months.\n  \\[\n  1 \\text{ game/month} \\times 12 \\text{ months} = 12 \\text{ games}\n  \\]\n  \n- **Second Year:** Steve buys 1 game per month for 12 months.\n  \\[\n  1 \\text{ game/month} \\times 12 \\text{ months} = 12 \\text{ games}\n  \\]\n  \n- **Third Year:** Steve buys 4 games per month for 12 months.\n  \\[\n  4 \\text{ games/month} \\times 12 \\text{ months} = 48 \\text{ games}\n  \\]\n\n#### 2. Add the games he received as gifts:\n- **First Year:** Steve gets 5 games.\n- **Second Year:** Steve gets 5 games.\n- **Third Year:** Steve gets 5 games.\n  \\[\n  5 \\text{ games} + 5 \\text{ games} + 5 \\text{ games} = 15 \\text{ games}\n  \\]\n\n#### 3. Calculate the total number of games Steve has after 3 years:\n\\[\n\\text{Total games} = \\text{Games bought in the first year} + \\text{Games bought in the second year} + \\text{Games bought in the third year} + \\text{Games received as gifts}\n\\]\n\\[\n\\text{Total games} = 12 + 12 + 48 + 15 = 87 \\text{ games}\n\\]\n\n#### Final Answer:\n\\[\n\\boxed{87}\n\\]"
     },
     {
       "orig_idx": 610,
       "gold": "65960",
-      "lenient_pred": "194",
+      "lenient_pred": "65960",
       "strict_pred": "7",
       "text": "1. To find the total cost of repaving Monica's street, we multiply the cost per meter by the length of the street:\n   ####194 * 150####\n2. To find the total cost of repaving Lewis' street, we multiply the cost per meter by the length of the street:\n   ####194 * 490####\n3. To find the difference in cost between Lewis' street and Monica's street, we subtract the cost of Monica's street from the cost of Lewis' street:\n   ####(194 * 490) - (194 * 150)####\n4. Simplifying the equation, we get:\n   ####194 * (490 - 150)####\n5. Evaluating the equation, we get:\n   ####194 * 340####\n6. Multiplying 194 by 340, we get:\n   ####65960####\n7. Therefore, it costs $65,960 more to repave Lewis' street than Monica's street."
-    },
-    {
-      "orig_idx": 675,
-      "gold": "33",
-      "lenient_pred": "1",
-      "strict_pred": "9",
-      "text": "#### 1. Determine the initial number of toys:\nJames initially has 4 toys for 4 dogs.\n\n#### 2. Calculate the total number of dogs after the new arrivals:\nThere are 8 more dogs now, so the total number of dogs is:\n\\[ 4 + 8 = 12 \\text{ dogs} \\]\n\n#### 3. Determine the number of toys needed for the initial 4 dogs:\nJames needs 1 toy for each of the 4 dogs, so he needs:\n\\[ 4 \\text{ toys} \\]\n\n#### 4. Calculate the number of additional toys needed for the 8 more dogs:\nEach of the 8 more dogs needs 1 toy, so he needs:\n\\[ 8 \\text{ additional toys} \\]\n\n#### 5. Calculate the total number of toys needed after the new arrivals:\nThe total number of toys needed is:\n\\[ 4 + 8 = 12 \\text{ toys} \\]\n\n#### 6. Determine the number of toys James bought for the additional dogs:\nAfter buying these 8 toys, there are twice as many dogs as when he left, which means there are now \\( 8 \\times 2 = 16 \\) dogs. Since he had 12 dogs initially, the number of dogs added is:\n\\[ 16 - 12 = 4 \\text{ dogs} \\]\nSo, he bought 4 more toys.\n\n#### 7. Calculate the number of toys left after the additional purchases:\nJames originally had 4 toys, then bought 8 more toys, so he now has:\n\\[ 4 + 8 = 12 \\text{ toys} \\]\nSince there are now 16 dogs, he needs:\n\\[ 16 \\text{ toys} \\]\nThus, the number of toys he needs to buy now is:\n\\[ 16 - 12 = 4 \\text{ toys} \\]\n\n#### 8. Calculate the number of toys James bought for the remaining dogs:\nWhen James came back, 3 dogs were gone, so he no longer needed the toys for those 3 dogs. Therefore, he needs:\n\\[ 16 - 3 = 13 \\text{ toys} \\]\n\n#### 9. Calculate the total number of toys James needs:\nSince he bought 4 more toys after the additional dogs and now needs 13 more toys, the total number of toys he needs is:\n\\[ 12 +"
-    },
-    {
-      "orig_idx": 698,
-      "gold": "720",
-      "lenient_pred": "2",
-      "strict_pred": "4",
-      "text": "1. **Calculate the amount Greta puts into her retirement account:**\n   \\[\n   50\\% \\text{ of } \\$2400.00 = 0.50 \\times 2400 = \\$1200.00\n   \\]\n   ####\n\n2. **Calculate the amount Greta uses for her monthly car payment:**\n   \\[\n   20\\% \\text{ of } \\$2400.00 = 0.20 \\times 2400 = \\$480.00\n   \\]\n   ####\n\n3. **Calculate the total amount spent on retirement and car payments:**\n   \\[\n   \\$1200.00 \\text{ (retirement)} + \\$480.00 \\text{ (car payment)} = \\$1680.00\n   \\]\n   ####\n\n4. **Calculate the amount left for spending:**\n   \\[\n   \\$2400.00 \\text{ (total paycheck)} - \\$1680.00 \\text{ (total spent)} = \\$720.00\n   \\]\n   ####\n\nFinal Answer: Greta has \\boxed{720} dollars left to spend."
-    },
-    {
-      "orig_idx": 736,
-      "gold": "3",
-      "lenient_pred": "100",
-      "strict_pred": "90",
-      "text": "1. Calculate how many apples Beck has initially: Since Beck has 23 fewer apples than Boris, we subtract 23 from 100 apples for Boris to find out how many apples Beck has.\n   #### 100 - 23 = 77 apples ####\n2. Now, Boris gives 10 apples to Beck. Boris will have 100 - 10 apples and Beck will have 77 + 10 apples.\n   #### 100 - 10 = 90 apples ####\n   #### 77 + 10 = 87 apples ####\n3. Find out how many fewer apples Beck has than Boris now. We subtract the number of apples Beck has from the number of apples Boris has.\n   #### 90 - 87 = 3 apples ####\n\nSo, Beck now has 3 fewer apples than Boris."
     }
   ],
   "strict_vs_lenient_B": [
     {
-      "orig_idx": 4,
-      "gold": "20",
-      "lenient_pred": "20",
-      "strict_pred": "40",
-      "text": "Step 1: Calculate the total amount of feed needed for one day.\nTo determine the total amount of feed needed for one day, we need to multiply the number of chickens by the amount of feed given per chicken.\n####20 chickens \u00d7 3 cups = 60 cups####\n\nStep 2: Subtract the amount of feed given in the morning and afternoon from the total amount needed for the day.\nNow we need to subtract the amount of feed given in the morning and afternoon from the total amount of feed needed for one day.\n####60 cups - 15 cups - 25 cups = 20 cups####\n\nStep 3: Determine the amount of feed needed in the final meal.\nSince the total amount of feed needed for one day is 60 cups and 20 cups have already been given in the morning and afternoon, we need to determine the amount of feed needed in the final meal.\n####60 cups - 20 cups = 40 cups####\n\nStep 4: Determine the amount of feed needed per chicken in the final meal.\nSince there are 20 chickens in Wendi's flock, we need to determine the amount of feed needed per chicken in the final meal.\n####40 cups \u00f7 20 chickens = 2 cups per chicken####\n\nStep 5: Calculate the amount of feed needed in the final meal.\nFinally, we need to calculate the amount of feed needed in the final meal by multiplying the amount of feed needed per chicken by the total number of chickens in the flock.\n####2 cups per chicken \u00d7 20 chickens = 40 cups####\n\nThe answer is ####40 cups####."
-    },
-    {
-      "orig_idx": 40,
-      "gold": "8",
-      "lenient_pred": "2",
+      "orig_idx": 51,
+      "gold": "5",
+      "lenient_pred": "8",
       "strict_pred": "3",
-      "text": "1. Determine Suzy's iPhone age: Suzy's iPhone is 1 year old. ####\n2. Determine Ben's iPhone age: Ben's iPhone is two times older than Suzy's, so Ben's iPhone is 2 * 1 = 2 years old. ####\n3. Determine Brandon's iPhone age: Brandon's iPhone is four times as old as Ben's, so Brandon's iPhone is 4 * 2 = 8 years old. ####\nFinal Answer: 8"
+      "text": "#### 1. Calculate the distance Tom traveled from 1 PM to 4 PM.\n\nTom's ship travels at 10 miles per hour. He sails from 1 PM to 4 PM, which is a duration of 3 hours.\n\nDistance = Speed \u00d7 Time\nDistance = 10 miles/hour \u00d7 3 hours\nDistance = 30 miles\n\n#### 2. Calculate the time it takes for Tom to return from 4 PM to 1 PM.\n\nTom then travels back to his starting point at a rate of 6 miles per hour.\n\nTime = Distance \u00f7 Speed\nTime = 30 miles \u00f7 6 miles/hour\nTime = 5 hours\n\n#### 3. Calculate the total time taken for the entire round trip.\n\nTotal Time = Time to travel to the destination + Time to travel back\nTotal Time = 3 hours + 5 hours\nTotal Time = 8 hours\n\n#### Final Answer:\n\nIt takes Tom a total of **8 hours** to get back to his starting point."
     },
     {
       "orig_idx": 51,
       "gold": "5",
-      "lenient_pred": "1",
-      "strict_pred": "3",
-      "text": "#### 1. Calculate the distance Tom traveled from 1 PM to 4 PM.\n\nTom's ship travels at 10 miles per hour from 1 PM to 4 PM. The time taken is 3 hours.\n\nDistance = Speed \u00d7 Time\nDistance = 10 mph \u00d7 3 hours = 30 miles\n\n#### 2. Calculate the time it takes Tom to return to the starting point.\n\nTom travels back at 6 mph. To find the time it takes to return, divide the distance by the speed.\n\nTime = Distance / Speed\nTime = 30 miles / 6 mph = 5 hours\n\n#### 3. Add the time spent traveling to and from the destination.\n\nTotal Time = Time to go + Time to return\nTotal Time = 3 hours + 5 hours = 8 hours\n\n#### Final Answer:\n\nIt takes Tom a total of 8 hours to get back to the starting point."
+      "lenient_pred": "15",
+      "strict_pred": "4",
+      "text": "To solve this problem, we need to determine the total time it takes for Tom to travel from point 1 to point 4 (which we'll assume are two different locations) and then back, given the speeds at which he is traveling.\n\n#### Step 1: Determine the distance traveled\nFirst, we need to calculate the distance between point 1 and point 4. Since we don't have a specific distance given, we will leave it as a variable \"d.\"\n\n#### Step 2: Calculate the time taken to travel from point 1 to point 4\nTom's ship travels at a speed of 10 miles per hour. To find the time taken to travel this distance, we use the formula:\nTime = Distance / Speed\nTime1 = d / 10\n\n#### Step 3: Calculate the time taken to travel back from point 4 to point 1\nTom's ship travels back at a speed of 6 miles per hour. Using the same formula as before:\nTime2 = d / 6\n\n#### Step 4: Calculate the total time\nThe total time is the sum of the time taken to travel from point 1 to point 4 and the time taken to travel back from point 4 to point 1:\nTotal Time = Time1 + Time2\nTotal Time = (d / 10) + (d / 6)\n\nTo simplify this expression, we find a common denominator:\nTotal Time = (3d / 30) + (5d / 30)\nTotal Time = (8d / 30)\n\n#### Step 5: Simplify the expression\nThe final expression for the total time is:\nTotal Time = 8d / 30\nTotal Time = 4d / 15\n\nWithout a specific value for \"d,\" we cannot determine the exact numerical answer. However, this expression represents the time it takes for Tom to get back from point 4 to point 1, given the distances and speeds.\n\nFinal Answer:\n#### 4d / 15"
     },
     {
       "orig_idx": 61,
       "gold": "1430",
-      "lenient_pred": "500",
+      "lenient_pred": "1430",
       "strict_pred": "1300",
       "text": "Step 1: Janet pays $500 for the material to make the brooch.\n#### 500\n\nStep 2: Janet pays $800 for the jeweler to construct the brooch.\n#### 500 + 800 = 1300\n\nStep 3: Janet pays 10% of the total cost for insurance.\n#### 1300 * 0.1 = 130\n\nStep 4: Janet pays the total cost of the brooch, including the insurance.\n#### 1300 + 130 = 1430\n\n#### Final Answer: 1430"
     },
     {
-      "orig_idx": 64,
-      "gold": "300",
-      "lenient_pred": "100",
-      "strict_pred": "4",
-      "text": "#### 100 miles have been driven since last filling the tank.\n#### 4 gallons were needed to fill the tank.\n#### The tank holds 12 gallons of gas.\n#### To find the number of miles Sophia can drive on a single tank of gas, we need to calculate the total number of miles driven with 4 gallons of gas.\n#### We can set up a proportion to solve for the unknown number of miles (x) that Sophia can drive with 4 gallons of gas:\n100 miles / 4 gallons = x miles / 12 gallons\n#### Cross-multiplying, we get:\n4 gallons * x miles = 100 miles * 12 gallons\n#### Simplifying, we get:\n4x = 1200\n#### Dividing both sides by 4, we get:\nx = 300\n#### Therefore, Sophia can drive 300 miles on a single tank of gas."
-    },
-    {
-      "orig_idx": 94,
-      "gold": "348",
-      "lenient_pred": "120",
-      "strict_pred": "348",
-      "text": "Step 1: Determine the number of cats.\nNumber of dogs = 60\nNumber of cats = 2 * Number of dogs = 2 * 60 = 120\n#### 120 ####\n\nStep 2: Determine the number of rabbits.\nNumber of rabbits = Number of dogs + Number of cats - 12\nNumber of rabbits = 60 + 120 - 12 = 168\n#### 168 ####\n\nStep 3: Calculate the total number of pets.\nTotal number of pets = Number of dogs + Number of cats + Number of rabbits\nTotal number of pets = 60 + 120 + 168 = 348\n#### 348 ####"
+      "orig_idx": 71,
+      "gold": "60",
+      "lenient_pred": "60",
+      "strict_pred": "1",
+      "text": "####\n\n1. First, we need to find out how many instructions the second recipe has. Since it has twice as many instructions as the first one, we can multiply the number of instructions in the first recipe (20) by 2.\n   20 * 2 = 40\n   So, the second recipe has 40 instructions.\n\n2. Now, we need to find the total number of instructions Kelian has to read to prepare both recipes. We can add the number of instructions in the first recipe (20) to the number of instructions in the second recipe (40).\n   20 + 40 = 60\n   So, Kelian has to read 60 instructions to prepare both dishes."
     },
     {
       "orig_idx": 105,
       "gold": "20",
-      "lenient_pred": "5",
-      "strict_pred": "15",
-      "text": "Step 1: Determine the number of cookies Cody eats.\nSince Cody eats three times as many cookies as Amir, and Amir eats 5 cookies, we can calculate the number of cookies Cody eats by multiplying Amir's number of cookies by 3.\n####5 * 3 = 15####\n\nStep 2: Calculate the total number of cookies both Cody and Amir eat together.\nNow that we know Cody eats 15 cookies, we can find the total number of cookies by adding Amir's number of cookies to Cody's number of cookies.\n####15 + 5 = 20####\nSo, Cody and Amir eat a total of 20 cookies together."
-    },
-    {
-      "orig_idx": 110,
-      "gold": "45",
-      "lenient_pred": "2",
-      "strict_pred": "90",
-      "text": "First, calculate the total number of fruit roll-ups Beatrice ate by multiplying the number of wide rolls by the length of the rolls:\n####2 rolls wide \u00d7 24 rolls long = 48 rolls\nNext, calculate the total number of fruit roll-ups Marcell ate by multiplying the number of wide rolls by the length of the rolls:\n####3 rolls wide \u00d7 14 rolls long = 42 rolls\nThen, add the two totals to find the overall total number of fruit roll-ups eaten:\n####48 rolls + 42 rolls = 90 rolls\nFinally, to find the average number of fruit roll-ups they ate, divide the total number of rolls by 2:\n####90 rolls \u00f7 2 = 45 rolls\n###"
+      "lenient_pred": "20",
+      "strict_pred": "5",
+      "text": "Step 1: Determine the number of cookies Cody eats.\nSince Cody eats three times as many cookies as Amir, and Amir eats 5 cookies, we can calculate the number of cookies Cody eats by multiplying Amir's number of cookies by 3.\n####5 (Amir's cookies) * 3 = 15 (Cody's cookies)\n\nStep 2: Calculate the total number of cookies eaten by both Cody and Amir.\nTo find the total number of cookies eaten by both of them, we can simply add the number of cookies each person eats.\n####5 (Amir's cookies) + 15 (Cody's cookies) = 20 (total cookies eaten)\n\nBoth Cody and Amir eat a total of 20 cookies together."
     },
     {
       "orig_idx": 166,
       "gold": "5",
-      "lenient_pred": "3",
+      "lenient_pred": "5",
       "strict_pred": "45",
-      "text": "Step 1: Calculate the number of eggs Sandra will need to make 15 Spanish flans.\n#### 3 eggs/flan * 15 flans = 45 eggs\nStep 2: Calculate the number of times Sandra needs to babysit to earn enough eggs.\n#### 45 eggs / 9 eggs/baby = 5 babysittings\n#### Final Answer: 5"
+      "text": "Step 1: Calculate the number of eggs Sandra will need to make 15 Spanish flans.\n#### 3 eggs/flan * 15 flans = 45 eggs\n\nStep 2: Calculate the number of times Sandra needs to babysit to earn enough eggs.\n#### 45 eggs / 9 eggs/baby = 5 babysittings\n\nAnswer: Sandra needs to babysit 5 times."
+    },
+    {
+      "orig_idx": 178,
+      "gold": "122",
+      "lenient_pred": "122",
+      "strict_pred": "40",
+      "text": "Step 1: Identify the number of crabs Bo has.\nBo has 40 crabs.\n\nStep 2: Calculate the number of crabs Monic has.\nSince Monic has 4 fewer crabs than Bo, we subtract 4 from Bo's number of crabs: \nMonic's crabs = Bo's crabs - 4 = 40 - 4 = 36.\n\nStep 3: Calculate the number of crabs Rani has.\nRani has ten more crabs than Monic, so we add 10 to Monic's number of crabs: \nRani's crabs = Monic's crabs + 10 = 36 + 10 = 46.\n\nStep 4: Calculate the total number of crabs the three have together.\nWe add the number of crabs each person has: \nTotal crabs = Bo's crabs + Monic's crabs + Rani's crabs = 40 + 36 + 46.\n\n#### 40 + 36 + 46 = 122 ####"
+    },
+    {
+      "orig_idx": 189,
+      "gold": "34",
+      "lenient_pred": "102",
+      "strict_pred": "20.25",
+      "text": "Step 1: Calculate the total cost of the fair tickets.\n####20.25\n\nStep 2: Calculate the total cost of food.\n20.25 - 4.50 = 15.75\n\nStep 3: Calculate the total cost of the rides.\n33 * 2 = 66\n\nStep 4: Calculate the total cost of all expenses.\n20.25 + 15.75 + 66 = 102\n\nStep 5: Calculate the total amount of money spent by all three friends.\n102 * 3 = 306\n\nStep 6: Calculate the cost for each person.\n306 / 3 = 102\n\nEach friend paid $102."
     },
     {
       "orig_idx": 255,
       "gold": "192",
-      "lenient_pred": "10",
+      "lenient_pred": "96",
       "strict_pred": "12",
       "text": "Step 1: Calculate the total number of cows after Mr. Sylas buys the additional cows.\nStep 2: Calculate the number of cows in each of the twenty stalls.\nStep 3: Calculate the number of cows in 8 of the stalls.\n\nSolution:\nStep 1: Calculate the total number of cows after Mr. Sylas buys the additional cows.\n#### 10 * 20 = 200\nStep 2: Calculate the number of cows in each of the twenty stalls.\n#### 200 + 40 = 240\n#### 240 / 20 = 12\nStep 3: Calculate the number of cows in 8 of the stalls.\n#### 12 * 8 = 96\nSo the answer is 96."
     },
     {
       "orig_idx": 262,
       "gold": "270",
-      "lenient_pred": "50",
-      "strict_pred": "250",
-      "text": "#### 50 * 5 = 250\n#### 250 + 20 = 270\nMaddison now has 270 marbles."
+      "lenient_pred": "270",
+      "strict_pred": "2",
+      "text": "#### 1. Calculate the total number of marbles Maddison initially has.\nMaddison has 5 boxes, and each box contains 50 marbles. To find the total number of marbles, multiply the number of boxes by the number of marbles in each box:\n\\[\n5 \\text{ boxes} \\times 50 \\text{ marbles/box} = 250 \\text{ marbles}\n\\]\n\n#### 2. Add the marbles Maddison received from her friend.\nMaddison received 20 marbles from her friend. To find the total number of marbles she has now, add the marbles she received to the marbles she initially had:\n\\[\n250 \\text{ marbles} + 20 \\text{ marbles} = 270 \\text{ marbles}\n\\]\n\n#### Final Answer:\nMaddison now has **270** marbles."
     },
     {
-      "orig_idx": 336,
-      "gold": "72",
-      "lenient_pred": "8",
-      "strict_pred": "72",
-      "text": "Let's solve the problem step by step:\n\n1. Maria buys 8 shares of a stock for $8 each.\n   #### 8 * 8 = 64\n\n2. The stock price increases 50% the first year Maria holds it.\n   #### Increase in price: 64 * 0.50 = 32\n\n3. Calculate the new value of all shares after the first year.\n   #### New value: 64 + 32 = 96\n\n4. The stock price decreases 25% in the second year.\n   #### Decrease in price: 96 * 0.25 = 24\n\n5. Calculate the final value of all shares after the second year.\n   #### Final value: 96 - 24 = 72\n\nFinal Answer: #### 72"
+      "orig_idx": 318,
+      "gold": "123",
+      "lenient_pred": "3",
+      "strict_pred": "1",
+      "text": "1. The classroom has 30 boys.\n2. Since there are 3 times as many girls as boys, the number of girls is 3 * 30 = 90 girls.\n3. There are 1/10 as many nongendered children as boys, which means there are 1/10 * 30 = 3 nongendered children.\n4. The total number of children is the sum of boys, girls, and nongendered children, which is 30 + 90 + 3 = 123 children.\n####\n1. 30 boys.\n2. 90 girls (3 * 30)\n3. 3 nongendered children (1/10 * 30)\n4. 123 children (30 + 90 + 3)"
     },
     {
-      "orig_idx": 421,
-      "gold": "12",
-      "lenient_pred": "1",
-      "strict_pred": "12",
-      "text": "First, calculate the total number of cats that ran away:\n4 boats * 5 cats per boat = 20 cats\nNow, subtract the cats that ran away from the initial number of cats on the rock:\n50 cats - 20 cats = 30 cats\nNext, calculate the number of cats that ran after the mouse:\n3/5 * 30 cats = 18 cats\nFinally, subtract the number of cats that ran after the mouse from the remaining cats:\n30 cats - 18 cats = 12 cats\n####\n1. 4 boats * 5 cats per boat = 20 cats\n2. 50 cats - 20 cats = 30 cats\n3. 3/5 * 30 cats = 18 cats\n4. 30 cats - 18 cats = 12 cats\nAnswer: ####12"
+      "orig_idx": 375,
+      "gold": "48",
+      "lenient_pred": "48",
+      "strict_pred": "1",
+      "text": "1. Mrs. Sherman made a dozen bread rolls, which is 12 rolls.\n2. She fed her 6 children with one each, so she gave away 6 rolls.\n3. The remaining number of rolls is 12 - 6 = 6 rolls.\n4. She broke each of the remaining rolls into 8 pieces.\n5. The total number of pieces of rolls she fed to the chickens is 6 rolls * 8 pieces per roll = 48 pieces.\n####\n1. Mrs. Sherman made a dozen bread rolls, which is 12 rolls.\n2. She fed her 6 children with one each, so she gave away 6 rolls.\n3. The remaining number of rolls is 12 - 6 = 6 rolls.\n4. She broke each of the remaining rolls into 8 pieces.\n5. The total number of pieces of rolls she fed to the chickens is 6 rolls * 8 pieces per roll = 48 pieces."
     },
     {
-      "orig_idx": 421,
-      "gold": "12",
-      "lenient_pred": "1",
-      "strict_pred": "12",
-      "text": "#### 1.\nThere were initially 50 cats on the rock.\n#### 2.\nFour boats carried away 5 cats each, so 4 * 5 = 20 cats were taken away by the boats.\n#### 3.\nThe number of cats left after the boats took some away is 50 - 20 = 30 cats.\n#### 4.\nLater, 3/5 of the remaining 30 cats ran away. To find how many ran away, we calculate (3/5) * 30 = 18 cats.\n#### 5.\nThe number of cats left on the rock after the 18 cats ran away is 30 - 18 = 12 cats.\n#### Final Answer:\n#### 12"
+      "orig_idx": 394,
+      "gold": "92",
+      "lenient_pred": "112",
+      "strict_pred": "1",
+      "text": "1. First, calculate the total number of books needed in the shelving system: 6 rows x 6 columns = 36 books.\n2. Then, add 20 more books to the total: 36 books + 20 books = 56 books.\n3. Finally, multiply the total number of books needed by 2 to get the final answer: 56 books x 2 = 112 books.\n####\n1. Calculate the total number of books needed in the shelving system: 6 rows x 6 columns = 36 books.\n2. Add 20 more books to the total: 36 books + 20 books = 56 books.\n3. Multiply the total number of books needed by 2 to get the final answer: 56 books x 2 = 112 books."
     },
     {
       "orig_idx": 448,
       "gold": "539",
-      "lenient_pred": "576",
+      "lenient_pred": "539",
       "strict_pred": "1115",
       "text": "1. Determine the cost per pair of sneakers:\n   #### 576 / 48 = 12\n\n2. Calculate the revenue from the flash sale on Monday:\n   #### 17 * 20 = 340\n\n3. Determine the remaining number of sneakers sold to the department store:\n   #### 48 - 17 = 31\n\n4. Calculate the revenue from selling the remaining sneakers:\n   #### 31 * 25 = 775\n\n5. Calculate the total revenue from the sale of sneakers:\n   #### 340 + 775 = 1115\n\n6. Calculate the profit by subtracting the cost from the total revenue:\n   #### 1115 - 576 = 539\n\nThe salesman's profit is $\\boxed{539}$ dollars."
     },
     {
+      "orig_idx": 452,
+      "gold": "50",
+      "lenient_pred": "50",
+      "strict_pred": "1",
+      "text": "1. First, we need to calculate the distance traveled at each speed.\n2. Distance traveled at 60 mph for 2 hours = 60 mph * 2 hours = 120 miles\n3. Distance traveled at 30 mph for 1 hour = 30 mph * 1 hour = 30 miles\n4. Total distance traveled during the trip = 120 miles + 30 miles = 150 miles\n5. Total time taken for the trip = 2 hours + 1 hour = 3 hours\n6. Average speed = Total distance traveled / Total time taken\n   Average speed = 150 miles / 3 hours = 50 mph\n####\n1. Distance traveled at 60 mph for 2 hours = 60 mph * 2 hours = 120 miles\n2. Distance traveled at 30 mph for 1 hour = 30 mph * 1 hour = 30 miles\n3. Total distance traveled during the trip = 120 miles + 30 miles = 150 miles\n4. Total time taken for the trip = 2 hours + 1 hour = 3 hours\n5. Average speed = Total distance traveled / Total time taken\n   Average speed = 150 miles / 3 hours = 50 mph"
+    },
+    {
+      "orig_idx": 481,
+      "gold": "84",
+      "lenient_pred": "84",
+      "strict_pred": "2010",
+      "text": "Step 1: Calculate the weight of the 2010 penny.\n2010 pennies = (3/4) * 1959 pennies\nStep 2: Calculate the total weight of the two pennies.\nTotal weight = 2010 pennies + 1959 pennies\n\n#### 2010 pennies = (3/4) * 48 = 36 grains\n#### Total weight = 36 + 48 = 84 grains"
+    },
+    {
       "orig_idx": 563,
       "gold": "12",
-      "lenient_pred": "1",
+      "lenient_pred": "12",
       "strict_pred": "4",
-      "text": "#### 1. Determine the age of the younger son:\nThe younger son is 4 years younger than the older son. \n- Age of the older son = 12 years\n- Age of the younger son = 12 - 4 = 8 years\n\n#### 2. Calculate the total number of candles needed:\nJames has 2 sons, one 12 years old and one 8 years old. \n- Total number of candles = 12 + 8 = 20 candles\n\n#### 3. Determine the cost per candle:\nA pack of 5 candles costs $3. \n- Cost per candle = $3 \u00f7 5 = $0.60\n\n#### 4. Calculate the total cost:\n- Total cost = Number of candles \u00d7 Cost per candle\n- Total cost = 20 \u00d7 $0.60 = $12\n\nJames spends **$12** on candles."
+      "text": "#### 1. Determine the age of the younger son:\nThe younger son is 4 years younger than the older son. \n- Age of the older son: 12 years\n- Age of the younger son: \\( 12 - 4 = 8 \\) years\n\n#### 2. Calculate the total number of candles needed:\nJames has 2 sons. One is 12 years old, and the other is 8 years old. \n- Number of candles for the older son: 12 candles\n- Number of candles for the younger son: 8 candles\n- Total number of candles: \\( 12 + 8 = 20 \\) candles\n\n#### 3. Determine the cost per candle:\nA pack of 5 candles costs $3.\n- Cost per candle: \\( \\frac{3 \\text{ dollars}}{5 \\text{ candles}} = 0.6 \\text{ dollars per candle} \\)\n\n#### 4. Calculate the total cost for 20 candles:\n- Total cost: \\( 20 \\text{ candles} \\times 0.6 \\text{ dollars per candle} = 12 \\text{ dollars} \\)\n\nJames spends **12 dollars** on candles."
+    },
+    {
+      "orig_idx": 565,
+      "gold": "5",
+      "lenient_pred": "5",
+      "strict_pred": "12",
+      "text": "Cody ate 1/3 of the sandwiches, so he ate 1/3 * 12 = 4 sandwiches.\nTrevor ate 1/4 of the sandwiches, so he ate 1/4 * 12 = 3 sandwiches.\nTogether, they ate 4 + 3 = 7 sandwiches.\nSo, there are 12 - 7 = 5 sandwiches left.\n####\n12 - (1/3 * 12) - (1/4 * 12) = 12 - 4 - 3 = 5."
+    },
+    {
+      "orig_idx": 590,
+      "gold": "319",
+      "lenient_pred": "318",
+      "strict_pred": "100",
+      "text": "1. Alex invited 100 people.\n2. Each of the 100 people invited said they would invite 2 friends, so that\u2019s 100 * 2 = 200 friends.\n3. Alex also called 10 of her friends to invite them too, and each of those 10 friends will bring their spouses, so that\u2019s 10 * 2 = 20 spouses.\n4. Therefore, the total number of seats Alex needs is 100 (invited people) + 200 (friends) + 20 (spouses) = 320 seats.\n####\n100 invited people * 2 friends each = 200 friends invited\n10 friends invited + 8 friends brought their spouses = 18 people\n100 invited people + 200 friends invited + 18 people = 318 people"
     },
     {
       "orig_idx": 614,
       "gold": "312",
-      "lenient_pred": "2",
+      "lenient_pred": "312",
       "strict_pred": "2080",
-      "text": "1. Calculate the total number of laundry loads Gary does in a week:\n   #### 2 loads/week ####\n\n2. Calculate the total number of laundry loads Gary does in a year (52 weeks):\n   #### 2 loads/week * 52 weeks/year = 104 loads/year ####\n\n3. Calculate the total amount of water Gary uses in a year:\n   #### 20 gallons/load * 104 loads/year = 2080 gallons/year ####\n\n4. Calculate the total cost of water Gary uses in a year:\n   #### 2080 gallons/year * $0.15/gallon = $312/year ####"
-    },
-    {
-      "orig_idx": 805,
-      "gold": "1170",
-      "lenient_pred": "1",
-      "strict_pred": "3",
-      "text": "#### 1. Calculate the total cost of the ring:\nThe diamond costs $600 and the gold costs $300. So, the total cost is:\n$$\n600 + 300 = 900 \\text{ dollars}\n$$\n\n#### 2. Calculate the 30% premium:\nJames pays a 30% premium on the total cost. To find the premium amount:\n$$\n30\\% \\text{ of } 900 = 0.30 \\times 900 = 270 \\text{ dollars}\n$$\n\n#### 3. Calculate the total amount paid:\nAdd the premium to the total cost to get the final amount James paid:\n$$\n900 + 270 = 1170 \\text{ dollars}\n$$\n\nSo, James paid **1170** dollars for the ring."
-    },
-    {
-      "orig_idx": 850,
-      "gold": "70",
-      "lenient_pred": "10",
-      "strict_pred": "70",
-      "text": "Step 1: Find the number of goats sold from Farm X and Farm Y.\n####10 goats were sold from Farm X and 2 \u00d7 10 = 20 goats were sold from Farm Y.\n\nStep 2: Subtract the number of goats sold from the original number of goats in each farm.\n####55 - 10 = 45 goats are left in Farm X and 45 - 20 = 25 goats are left in Farm Y.\n\nStep 3: Add the remaining number of goats in both farms to find the total number of goats left.\n####45 + 25 = 70 goats are left in the two farms altogether.\n\nFinal Answer: ####70"
-    },
-    {
-      "orig_idx": 853,
-      "gold": "15",
-      "lenient_pred": "90",
-      "strict_pred": "15",
-      "text": "Step 1: Calculate one-half of the rooms.\n#### 90 / 2 = 45 rooms\n\nStep 2: Determine the time it takes to clean one room.\n#### 20 minutes\n\nStep 3: Calculate the total time to clean all 45 rooms.\n#### 45 rooms * 20 minutes per room = 900 minutes\n\nStep 4: Convert the total time from minutes to hours.\n#### 900 minutes / 60 minutes per hour = 15 hours\n\nFinal Answer: #### 15 hours"
+      "text": "1. Calculate the total number of laundry loads Gary does in a week:\n   #### 2 loads/week ####\n\n2. Calculate the total number of laundry loads Gary does in a year:\n   #### 2 loads/week \u00d7 52 weeks/year = 104 loads/year ####\n\n3. Calculate the total gallons of water used in a year:\n   #### 20 gallons/load \u00d7 104 loads/year = 2080 gallons/year ####\n\n4. Calculate the total cost of water used in a year:\n   #### 2080 gallons \u00d7 $0.15/gallon = $312/year ####"
     }
   ],
   "fallback_failures_A": [
@@ -401,7 +401,7 @@
     {
       "orig_idx": 505,
       "gold": "1600",
-      "fallback_pred": "4",
+      "fallback_pred": "2",
       "text": "To determine the maximum number of popsicle sticks Frederick can make, we need to follow these steps:\n\n1. **Calculate the cost and number of sticks per 2x4 piece:**\n   - Cost of a 2x4 piece: $4\n   - Number of sticks from a 2x4: 200\n   - Cost per stick from a 2x4: $4 / 200 = $0.02\n\n2. **Calculate the cost and number of sticks per 2x8 piece:**\n   - Cost of a 2x8 piece: $6\n   - Number of sticks from a 2x8: 400\n   - Cost per stick from a 2x8: $6 / 400 = $0.015\n\n3. **Determine the most cost-effective option:**\n   - The cost per stick from a 2x4 is higher ($0.02) than from a 2x8 ($0.015). Therefore, Frederick should prioritize using the 2x8 pieces.\n\n4. **Calculate the total number of sticks he can make with $24:**\n   - Number of 2x8 pieces he can buy: $24 / $6 = 4\n   - Total sticks from 2x8 pieces: 4 * 400 = 1600\n\n5. **Verify if the remaining budget allows for additional 2x4 pieces:**\n   - Total cost of 2x8 pieces: 4 * $6 = $24\n   - Remaining budget: $24 - $24 = $0\n   - Since there is no remaining budget, Frederick cannot buy any additional 2x4 pieces.\n\n**Final Answer:**\n#### 1600"
     }
   ],

@@ -36,7 +36,14 @@ With format taken out of both the reward and the score, does GRPO raise Qwen3-1.
 
 ## Pre-registered pass / fail (fixed before the main runs)
 Gain = lenient pass@1 at step 200 minus step 0, on the 500 GSM8K problems, 95% CI by bootstrap over problems (paired).
-Threshold T = max(3 points, 2 x the A/A gap). T is fixed after the pilot and written into the prereg commit.
+Threshold T = max(3 points, 2 x the A/A gap).
+- **Locked from refreshed A100 pilot (`2026-12-18`, ignore-`####` lenient parser):**
+  - Step-0 A/A Eval A (`seed=1001`): `lenient pass@1 = 0.7208` (`strict = 0.2790`, `fmt = 36.63%`, `trunc = 2.03%`).
+  - Step-0 A/A Eval B (`seed=2002`): `lenient pass@1 = 0.7145` (`strict = 0.2622`, `fmt = 35.10%`, `trunc = 2.08%`).
+  - **A/A Gap:** `0.0063` (`0.63` pts) -> **LOCKED `T = 0.0300` (`3.00` percentage points)**.
+  - **Filtered GSM8K Train Set (`reports/v041_grpo/pilot/v041_gsm8k_train_filtered_ids.json`):** `3,995 / 7,473` kept (`0/8: 193`, `8/8: 3,285`).
+  - **Locked Environment (`reports/v041_grpo/pilot/pinned_requirements.txt`):** `torch==2.14.0+cu130`, `transformers==5.24.1`, `trl==1.20.0`, `vllm==0.35.0`, `peft==0.22.0`, `datasets==5.2.0`, `accelerate==1.16.0`.
+  - **Pilot 20-step speed & health (`seed=0`, excluded):** `15.83 s/step` (`52.8 min` projected per 200-step run), `87.0%` median GPU util, `20.8 GB` peak VRAM, `0` stop-string violations, `entropy 0.207 -> 0.146`, `lr = 5e-5` kept (reward did not fall).
 - PASS: all 3 real seeds gain at least T with CI above 0; the real seeds' mean gain beats the random-reward gain by at least T; and GSM-Symbolic gain has CI above 0 in at least 2 of 3 seeds.
 - FAIL: real mean gain below 1 point, or real mean gain minus random-reward gain below 1 point.
 - Anything else: INCONCLUSIVE, reported as such.
