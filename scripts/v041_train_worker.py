@@ -248,6 +248,8 @@ def main() -> None:
         "reward_mode": args.reward_mode,
         "seed": args.seed,
         "model_id": MODEL_ID,
+        "resumed_from": str(resume_ckpt) if resume_ckpt else None,
+        "gsm8k_train_fingerprint": getattr(gsm8k_train, "_fingerprint", "unknown"),
         "elapsed_sec": round(elapsed, 2),
         "call_state": call_state,
         "rollouts_sha256": rollouts_sha,

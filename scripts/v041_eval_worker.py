@@ -328,22 +328,30 @@ def _eval_passk_100x64(
 
 
 def _dump_human_spotcheck_30(run_dir: Path, seed: int) -> None:
-    """Sample 30 random rewarded completions from final rollouts for human audit (Confound #9)."""
-    rollouts_path = run_dir / "train_rollouts.jsonl.gz"
+    """Sample 30 random lenient-correct completions from step_200 eval (Confound #9)."""
+    eval_path = run_dir / "eval" / "gsm8k_test500_step_200.jsonl.gz"
     out_path = run_dir / "human_spotcheck_30_step200.json"
-    if out_path.exists() or not rollouts_path.exists():
+    if out_path.exists() or not eval_path.exists():
         return
-    rewarded: list[dict[str, Any]] = []
-    with gzip.open(rollouts_path, "rt", encoding="utf-8") as f:
+    correct_pool: list[dict[str, Any]] = []
+    with gzip.open(eval_path, "rt", encoding="utf-8") as f:
         for line in f:
             if not line.strip():
                 continue
             rec = json.loads(line)
-            if float(rec.get("reward", 0.0)) >= 1.0:
-                rewarded.append(rec)
-    tail_pool = rewarded[-1000:] if len(rewarded) > 1000 else rewarded
+            for comp in rec.get("completions", []):
+                if comp.get("lenient_correct"):
+                    correct_pool.append(
+                        {
+                            "orig_idx": rec["orig_idx"],
+                            "gold": rec["gold"],
+                            "lenient_pred": comp["lenient_pred"],
+                            "strict_correct": comp["strict_correct"],
+                            "completion": comp["text"],
+                        }
+                    )
     rng = random.Random(seed)
-    picked = rng.sample(tail_pool, min(30, len(tail_pool)))
+    picked = rng.sample(correct_pool, min(30, len(correct_pool)))
     out_path.write_text(json.dumps(picked, indent=2), encoding="utf-8")
 
 
@@ -404,6 +412,10 @@ def main() -> None:
         )
         payload = {
             "step": 0,
+            "dataset_fingerprints": {
+                "gsm8k_test": getattr(gsm8k_test, "_fingerprint", "unknown"),
+                "gsm_symbolic_main_count": len(sym500_rows),
+            },
             "gsm8k_500": res_gsm,
             "gsm_symbolic_500": res_sym,
             "passk_100x64": res_pk,

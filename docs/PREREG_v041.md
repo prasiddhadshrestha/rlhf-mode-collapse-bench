@@ -36,6 +36,7 @@ With format taken out of both the reward and the score, does GRPO raise Qwen3-1.
 
 ## Pre-registered pass / fail (fixed before the main runs)
 Gain = lenient pass@1 at step 200 minus step 0, on the 500 GSM8K problems, 95% CI by bootstrap over problems (paired).
+- **Pre-run amendment (2026-12-18, before any main run):** Because GSM-Symbolic's 500 items are 100 templates x 5 consecutive variants each (correlated within template), the GSM-Symbolic 95% CI uses a **paired cluster bootstrap over the 100 templates** (averaging each template's 5 variants first), not 500 i.i.d. items.
 Threshold T = max(3 points, 2 x the A/A gap).
 - **Locked from refreshed A100 pilot (`2026-12-18`, ignore-`####` lenient parser):**
   - Step-0 A/A Eval A (`seed=1001`): `lenient pass@1 = 0.7208` (`strict = 0.2790`, `fmt = 36.63%`, `trunc = 2.03%`).
@@ -50,20 +51,20 @@ Threshold T = max(3 points, 2 x the A/A gap).
 
 ## Confounds and how each is handled
 1. Format: not rewarded, not in the primary score.
-2. Run-on answers: stop string + first-#### parser, identical at every checkpoint.
+2. Run-on answers: stop string + ignore-`####` last-number parser, identical at every checkpoint.
 3. RL nudging without learning the reward: random-reward control.
 4. Memorized test answers: GSM-Symbolic.
 5. Sampling noise: 500 x 8 eval, paired bootstrap, A/A floor.
 6. Seed luck: 3 seeds; report each seed, not just the mean.
 7. Longer answers alone: report length; a gain that only comes with much longer answers is stated as such.
 8. Truncation: masked in training; if any checkpoint truncates more than 5%, also report accuracy on non-truncated answers.
-9. Parser gaming: unit tests for the parser; Pras reads 30 random rewarded completions from the final checkpoint and labels each "real solution / lucky / gamed".
+9. Parser gaming: unit tests for the parser; Pras reads 30 random rewarded (`lenient_correct == True`) completions from the final `step_200` eval file (`eval/gsm8k_test500_step_200.jsonl.gz`) and labels each "real solution / lucky / gamed".
 10. Training-set filter: stated; it changes what the model practises on, not what it is tested on.
 11. `vllm_importance_sampling_correction=False`: required by `trl==1.20.0` to keep exact `top_p=0.95` without adding `top_k`; held identical across all 4 arms.
 12. Pilot fallback check caveat: deleting `"#### <num>"` from strict-correct completions understates last-number accuracy because removing the stated final answer leaves an earlier intermediate number last (and pilot showed `####` is often used as a step bullet).
 
 ## What gets archived, and when
-After every checkpoint, before the next step runs (written to Drive and pushed as a release asset or LFS zip, sha256 in the summary JSON):
+After every run/checkpoint on Google Drive (`MyDrive/rlhf_v041/main_runs/`, with SHA-256 hashes recorded in the summary JSONs; summary + key artifacts committed to repo / release assets after the runs):
 - all eval completions with parsed answer, lenient and strict scores;
 - all training rollouts with rewards (jsonl.gz);
 - trainer log_history (reward mean/std, frac_reward_zero_std, KL, entropy, clip ratios, completion length);
