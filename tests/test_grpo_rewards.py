@@ -55,6 +55,11 @@ def test_lenient_parser_handles_first_hash_last_number_and_runon_question() -> N
     assert extract_gsm8k_lenient_answer(runon_plain) == "1250"
     assert is_gsm8k_correct_lenient(runon_plain, "#### 1250") is True
 
+    # Leading-dot decimals and "\n\nProblem 2:" run-ons
+    assert extract_gsm8k_lenient_answer("It takes .5 hours.") == "0.5"
+    runon_problem = "The answer is 18.\n\nProblem 2: What is 4 * 5?\n20"
+    assert extract_gsm8k_lenient_answer(runon_problem) == "18"
+
     # No numbers at all -> None
     assert extract_gsm8k_lenient_answer("No numeric answer here.") is None
     assert is_gsm8k_correct_lenient("No numeric answer here.", "#### 42") is False

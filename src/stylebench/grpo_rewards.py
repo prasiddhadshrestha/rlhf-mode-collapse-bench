@@ -14,10 +14,12 @@ from collections.abc import Sequence
 
 # Matches the canonical GSM8K final-answer marker "#### <number>" (allowing commas, $, sign).
 _HASH_ANSWER_RE = re.compile(r"####\s*\$?\s*([-+]?\d[\d,]*(?:\.\d+)?)")
-# Splits off base-model run-on follow-up questions ("...answer.\nQuestion: ...").
-_NEXT_QUESTION_RE = re.compile(r"\r?\nQuestion:")
-# Matches numeric literals (optional sign, optional $, commas, decimals) for lenient fallback.
-_LENIENT_NUMBER_RE = re.compile(r"[-+]?\$?\d[\d,]*(?:\.\d+)?|\$[-+]?\d[\d,]*(?:\.\d+)?")
+# Splits off base-model run-on follow-up questions ("\nQuestion:" or "\nProblem 2:").
+_NEXT_QUESTION_RE = re.compile(r"\r?\n(?:Question|Problem)(?:\s+\d+)?\s*:")
+# Matches numeric literals including leading-dot decimals (".5", "-$1,250.00", "42").
+_LENIENT_NUMBER_RE = re.compile(
+    r"[-+]?\$?(?:\d[\d,]*(?:\.\d+)?|\.\d+)|\$[-+]?(?:\d[\d,]*(?:\.\d+)?|\.\d+)"
+)
 
 
 def normalize_numeric_answer(raw: str) -> str | None:

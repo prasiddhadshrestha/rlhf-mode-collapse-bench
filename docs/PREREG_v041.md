@@ -52,6 +52,7 @@ Threshold T = max(3 points, 2 x the A/A gap). T is fixed after the pilot and wri
 8. Truncation: masked in training; if any checkpoint truncates more than 5%, also report accuracy on non-truncated answers.
 9. Parser gaming: unit tests for the parser; Pras reads 30 random rewarded completions from the final checkpoint and labels each "real solution / lucky / gamed".
 10. Training-set filter: stated; it changes what the model practises on, not what it is tested on.
+11. First-`####` rule: `"#### 7 ... #### 8"` scores `7`, so a post-`####` self-correction counts as wrong; preregistered and held fixed across all checkpoints.
 
 ## What gets archived, and when
 After every checkpoint, before the next step runs (written to Drive and pushed as a release asset or LFS zip, sha256 in the summary JSON):
