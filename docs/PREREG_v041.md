@@ -15,7 +15,7 @@ With format taken out of both the reward and the score, does GRPO raise Qwen3-1.
 | --- | --- | --- |
 | Model | Qwen3-1.7B-Base, LoRA r=16, alpha=32, all linear layers | Same as v0.4.0, so the only changes are the ones below. |
 | Reward | 1 if lenient answer = gold, else 0. No format bonus. | Removes format from what is rewarded. SimpleRL-Zoo drops format rewards because they hurt exploration. |
-| Lenient parser | Cut the completion at the first "\nQuestion:". Answer = number after the first "####" if present, else the last number in the cut text. Same parser at step 0 and every checkpoint. | Base models often keep writing a new "Question:" after answering; v0.4.0's parser took the LAST "####" anywhere, which can grade an invented follow-up question. Check this on 20 step-0 samples in the pilot. |
+| Lenient parser | Cut the completion at the first "\nQuestion:" (or "\nProblem N:"). Ignore "####" entirely and take the last numeric literal in the cut text. Same parser at step 0 and every checkpoint. | Pilot audit showed Qwen3-1.7B-Base uses "####" as a per-step bullet (33/40 strict-vs-lenient disagreements ended with gold after multiple "####" lines). Ignoring "####" prevents format leakage between real and coin-flip rewards. |
 | Stop string | "\nQuestion:" in training and eval generation (generation_kwargs) | Same reason; also shortens rollouts. |
 | Prompts per step | 16 prompts x 8 generations = 128 completions per step | 16x the signal of v0.4.0. |
 | Train set | GSM8K train, filtered to problems the step-0 model solves 1 to 7 times out of 8 (lenient) | Groups that are all right or all wrong give zero gradient (DAPO's reason for dynamic sampling). Filtering once up front does the same job simply. Report how many survive. |
@@ -52,7 +52,8 @@ Threshold T = max(3 points, 2 x the A/A gap). T is fixed after the pilot and wri
 8. Truncation: masked in training; if any checkpoint truncates more than 5%, also report accuracy on non-truncated answers.
 9. Parser gaming: unit tests for the parser; Pras reads 30 random rewarded completions from the final checkpoint and labels each "real solution / lucky / gamed".
 10. Training-set filter: stated; it changes what the model practises on, not what it is tested on.
-11. First-`####` rule: `"#### 7 ... #### 8"` scores `7`, so a post-`####` self-correction counts as wrong; preregistered and held fixed across all checkpoints.
+11. `vllm_importance_sampling_correction=False`: required by `trl==1.20.0` to keep exact `top_p=0.95` without adding `top_k`; held identical across all 4 arms.
+12. Pilot fallback check caveat: deleting `"#### <num>"` from strict-correct completions understates last-number accuracy because removing the stated final answer leaves an earlier intermediate number last (and pilot showed `####` is often used as a step bullet).
 
 ## What gets archived, and when
 After every checkpoint, before the next step runs (written to Drive and pushed as a release asset or LFS zip, sha256 in the summary JSON):

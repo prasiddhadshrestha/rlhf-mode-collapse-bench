@@ -37,12 +37,13 @@ def test_extract_gsm8k_answer_requires_hash_marker_and_takes_last() -> None:
     assert has_gsm8k_format(no_marker) is False
 
 
-def test_lenient_parser_handles_first_hash_last_number_and_runon_question() -> None:
-    # Path 1: takes number after FIRST #### (not second #### in stray text)
-    multi_hash = "Step 1: 6 * 7 = 42.\n#### 42\nWait, maybe #### 99"
-    assert extract_gsm8k_lenient_answer(multi_hash) == "42"
+def test_lenient_parser_handles_bulleted_hash_last_number_and_runon_question() -> None:
+    # Multi-#### bulleted steps: ignores #### and takes the FINAL numeric literal
+    bulleted = "#### Step 1: 6 * 7 = 42.\n#### Step 2: 42 + 8 = 50.\n#### 50"
+    assert extract_gsm8k_lenient_answer(bulleted) == "50"
+    assert is_gsm8k_correct_lenient(bulleted, "#### 50") is True
 
-    # Path 2: no #### -> takes LAST number in the cut text
+    # Plain prose with no #### -> takes LAST number in the cut text
     plain_prose = "She bought 3 apples at $2 each, spending $6.00 total."
     assert extract_gsm8k_lenient_answer(plain_prose) == "6"
 

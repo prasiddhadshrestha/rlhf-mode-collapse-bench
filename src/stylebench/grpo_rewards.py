@@ -56,16 +56,16 @@ def extract_gsm8k_answer(text: str) -> str | None:
 
 
 def extract_gsm8k_lenient_answer(text: str) -> str | None:
-    """Format-independent v0.4.1 extractor.
+    """Format-independent v0.4.1 extractor (ignores ``####`` entirely).
 
-    1. Cut at the first ``\\nQuestion:``.
-    2. If ``#### <num>`` appears in the cut text, return the number after the FIRST ``####``.
-    3. Otherwise, return the LAST numeric literal in the cut text.
+    1. Cut at the first ``\\nQuestion:`` (or ``\\nProblem N:``) run-on boundary.
+    2. Return the LAST numeric literal in the cut text.
+
+    WHY: Step-0 pilot audit showed Qwen3-1.7B-Base uses ``####`` as a per-step
+    bullet (33/40 disagreements ended with gold after multiple ``####`` lines).
+    Ignoring ``####`` prevents format leakage between real and coin-flip rewards.
     """
     cut = cut_at_next_question(text)
-    first_hash = _HASH_ANSWER_RE.search(cut)
-    if first_hash is not None:
-        return normalize_numeric_answer(first_hash.group(1))
     all_nums = _LENIENT_NUMBER_RE.findall(cut)
     if not all_nums:
         return None
