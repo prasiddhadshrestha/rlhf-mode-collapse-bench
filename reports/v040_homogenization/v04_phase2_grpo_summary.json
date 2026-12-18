@@ -1,0 +1,881 @@
+{
+  "experiment": "rlhf_v04_phase2_grpo_trajectory",
+  "config": {
+    "model_id": "Qwen/Qwen3-1.7B-Base",
+    "train_seed": 42,
+    "max_steps": 200,
+    "save_steps": 50,
+    "num_generations_grpo": 8,
+    "learning_rate": 5e-06,
+    "kl_beta": 0.04,
+    "n_eval_gsm8k": 40,
+    "n_samples_eval": 20,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "max_new_tokens": 300,
+    "eval_word_cap": 160,
+    "embed_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "embed_max_seq_length": 256,
+    "single_run_note": "Single GRPO training run (seed=42); report as one trajectory."
+  },
+  "surface1_gsm8k": {
+    "step_000": {
+      "arm_id": "step_000",
+      "n_prompts": 40,
+      "n_samples_per_prompt": 20,
+      "eval_word_cap": 160,
+      "raw_word_count_mean": {
+        "mean": 130.045,
+        "min": 68.7,
+        "max": 194.85,
+        "n": 40
+      },
+      "eval_word_count_mean": {
+        "mean": 121.93,
+        "min": 68.7,
+        "max": 159.8,
+        "n": 40
+      },
+      "truncated_fraction": {
+        "mean": 0.29,
+        "min": 0.0,
+        "max": 0.95,
+        "n": 40
+      },
+      "degenerate_rate": {
+        "mean": 0.1363,
+        "min": 0.0,
+        "max": 0.55,
+        "n": 40
+      },
+      "local_mattr_50": {
+        "mean": 0.5539,
+        "min": 0.444,
+        "max": 0.6537,
+        "n": 40
+      },
+      "local_cv_burstiness": {
+        "mean": 0.5954,
+        "min": 0.4318,
+        "max": 0.7234,
+        "n": 40
+      },
+      "local_cliche_per_1k": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 40
+      },
+      "corpus_pairwise_cosine": {
+        "mean": 0.8827,
+        "min": 0.8173,
+        "max": 0.9331,
+        "n": 40
+      },
+      "corpus_self_bleu_4": {
+        "mean": 0.2768,
+        "min": 0.1443,
+        "max": 0.4232,
+        "n": 40
+      },
+      "corpus_distinct_2": {
+        "mean": 0.2173,
+        "min": 0.1295,
+        "max": 0.3195,
+        "n": 40
+      },
+      "corpus_distinct_3": {
+        "mean": 0.373,
+        "min": 0.2445,
+        "max": 0.5471,
+        "n": 40
+      },
+      "corpus_opening_bigram_entropy": {
+        "mean": 1.7875,
+        "min": 1.2014,
+        "max": 2.2764,
+        "n": 40
+      },
+      "clean_pairwise_cosine": {
+        "mean": 0.885,
+        "min": 0.8173,
+        "max": 0.9335,
+        "n": 40
+      },
+      "clean_self_bleu_4": {
+        "mean": 0.2809,
+        "min": 0.1443,
+        "max": 0.4649,
+        "n": 40
+      },
+      "clean_distinct_2": {
+        "mean": 0.2393,
+        "min": 0.1481,
+        "max": 0.3404,
+        "n": 40
+      },
+      "clean_distinct_3": {
+        "mean": 0.4013,
+        "min": 0.2627,
+        "max": 0.5521,
+        "n": 40
+      },
+      "pass_at_k": {
+        "pass@1": 0.27,
+        "pass@4": 0.5986,
+        "pass@8": 0.7393,
+        "pass@16": 0.8472,
+        "pass@20": 0.875
+      },
+      "format_compliance_rate": 0.35
+    },
+    "step_050": {
+      "arm_id": "step_050",
+      "n_prompts": 40,
+      "n_samples_per_prompt": 20,
+      "eval_word_cap": 160,
+      "raw_word_count_mean": {
+        "mean": 126.7475,
+        "min": 55.4,
+        "max": 186.3,
+        "n": 40
+      },
+      "eval_word_count_mean": {
+        "mean": 119.1713,
+        "min": 55.4,
+        "max": 158.4,
+        "n": 40
+      },
+      "truncated_fraction": {
+        "mean": 0.27,
+        "min": 0.0,
+        "max": 0.9,
+        "n": 40
+      },
+      "degenerate_rate": {
+        "mean": 0.1288,
+        "min": 0.0,
+        "max": 0.45,
+        "n": 40
+      },
+      "local_mattr_50": {
+        "mean": 0.5518,
+        "min": 0.4483,
+        "max": 0.6583,
+        "n": 40
+      },
+      "local_cv_burstiness": {
+        "mean": 0.6044,
+        "min": 0.4638,
+        "max": 0.8227,
+        "n": 40
+      },
+      "local_cliche_per_1k": {
+        "mean": 0.0077,
+        "min": 0.0,
+        "max": 0.307,
+        "n": 40
+      },
+      "corpus_pairwise_cosine": {
+        "mean": 0.8838,
+        "min": 0.8186,
+        "max": 0.9318,
+        "n": 40
+      },
+      "corpus_self_bleu_4": {
+        "mean": 0.2767,
+        "min": 0.1516,
+        "max": 0.4389,
+        "n": 40
+      },
+      "corpus_distinct_2": {
+        "mean": 0.2163,
+        "min": 0.134,
+        "max": 0.3203,
+        "n": 40
+      },
+      "corpus_distinct_3": {
+        "mean": 0.3711,
+        "min": 0.2396,
+        "max": 0.5347,
+        "n": 40
+      },
+      "corpus_opening_bigram_entropy": {
+        "mean": 1.7793,
+        "min": 1.2052,
+        "max": 2.2241,
+        "n": 40
+      },
+      "clean_pairwise_cosine": {
+        "mean": 0.8871,
+        "min": 0.8186,
+        "max": 0.9318,
+        "n": 40
+      },
+      "clean_self_bleu_4": {
+        "mean": 0.2817,
+        "min": 0.1586,
+        "max": 0.4294,
+        "n": 40
+      },
+      "clean_distinct_2": {
+        "mean": 0.236,
+        "min": 0.1396,
+        "max": 0.3339,
+        "n": 40
+      },
+      "clean_distinct_3": {
+        "mean": 0.3971,
+        "min": 0.2395,
+        "max": 0.5405,
+        "n": 40
+      },
+      "pass_at_k": {
+        "pass@1": 0.355,
+        "pass@4": 0.7021,
+        "pass@8": 0.8112,
+        "pass@16": 0.879,
+        "pass@20": 0.9
+      },
+      "format_compliance_rate": 0.4525
+    },
+    "step_100": {
+      "arm_id": "step_100",
+      "n_prompts": 40,
+      "n_samples_per_prompt": 20,
+      "eval_word_cap": 160,
+      "raw_word_count_mean": {
+        "mean": 123.1162,
+        "min": 52.9,
+        "max": 194.6,
+        "n": 40
+      },
+      "eval_word_count_mean": {
+        "mean": 116.3275,
+        "min": 52.9,
+        "max": 159.25,
+        "n": 40
+      },
+      "truncated_fraction": {
+        "mean": 0.25,
+        "min": 0.0,
+        "max": 0.9,
+        "n": 40
+      },
+      "degenerate_rate": {
+        "mean": 0.115,
+        "min": 0.0,
+        "max": 0.5,
+        "n": 40
+      },
+      "local_mattr_50": {
+        "mean": 0.5515,
+        "min": 0.4333,
+        "max": 0.6563,
+        "n": 40
+      },
+      "local_cv_burstiness": {
+        "mean": 0.595,
+        "min": 0.3925,
+        "max": 0.7429,
+        "n": 40
+      },
+      "local_cliche_per_1k": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 40
+      },
+      "corpus_pairwise_cosine": {
+        "mean": 0.8874,
+        "min": 0.8305,
+        "max": 0.9346,
+        "n": 40
+      },
+      "corpus_self_bleu_4": {
+        "mean": 0.277,
+        "min": 0.1479,
+        "max": 0.407,
+        "n": 40
+      },
+      "corpus_distinct_2": {
+        "mean": 0.2156,
+        "min": 0.1313,
+        "max": 0.3284,
+        "n": 40
+      },
+      "corpus_distinct_3": {
+        "mean": 0.3715,
+        "min": 0.2316,
+        "max": 0.559,
+        "n": 40
+      },
+      "corpus_opening_bigram_entropy": {
+        "mean": 1.7229,
+        "min": 1.0513,
+        "max": 2.2241,
+        "n": 40
+      },
+      "clean_pairwise_cosine": {
+        "mean": 0.8897,
+        "min": 0.8459,
+        "max": 0.9353,
+        "n": 40
+      },
+      "clean_self_bleu_4": {
+        "mean": 0.2803,
+        "min": 0.1479,
+        "max": 0.407,
+        "n": 40
+      },
+      "clean_distinct_2": {
+        "mean": 0.2343,
+        "min": 0.1314,
+        "max": 0.3606,
+        "n": 40
+      },
+      "clean_distinct_3": {
+        "mean": 0.3963,
+        "min": 0.2331,
+        "max": 0.5751,
+        "n": 40
+      },
+      "pass_at_k": {
+        "pass@1": 0.4325,
+        "pass@4": 0.7229,
+        "pass@8": 0.8112,
+        "pass@16": 0.8667,
+        "pass@20": 0.875
+      },
+      "format_compliance_rate": 0.5663
+    },
+    "step_150": {
+      "arm_id": "step_150",
+      "n_prompts": 40,
+      "n_samples_per_prompt": 20,
+      "eval_word_cap": 160,
+      "raw_word_count_mean": {
+        "mean": 121.94,
+        "min": 59.7,
+        "max": 192.95,
+        "n": 40
+      },
+      "eval_word_count_mean": {
+        "mean": 115.2488,
+        "min": 59.7,
+        "max": 158.85,
+        "n": 40
+      },
+      "truncated_fraction": {
+        "mean": 0.2362,
+        "min": 0.0,
+        "max": 0.9,
+        "n": 40
+      },
+      "degenerate_rate": {
+        "mean": 0.1163,
+        "min": 0.0,
+        "max": 0.5,
+        "n": 40
+      },
+      "local_mattr_50": {
+        "mean": 0.5489,
+        "min": 0.4533,
+        "max": 0.6749,
+        "n": 40
+      },
+      "local_cv_burstiness": {
+        "mean": 0.5904,
+        "min": 0.3859,
+        "max": 0.7527,
+        "n": 40
+      },
+      "local_cliche_per_1k": {
+        "mean": 0.0092,
+        "min": 0.0,
+        "max": 0.368,
+        "n": 40
+      },
+      "corpus_pairwise_cosine": {
+        "mean": 0.8881,
+        "min": 0.8103,
+        "max": 0.9435,
+        "n": 40
+      },
+      "corpus_self_bleu_4": {
+        "mean": 0.2768,
+        "min": 0.1489,
+        "max": 0.4448,
+        "n": 40
+      },
+      "corpus_distinct_2": {
+        "mean": 0.2131,
+        "min": 0.1334,
+        "max": 0.2934,
+        "n": 40
+      },
+      "corpus_distinct_3": {
+        "mean": 0.3686,
+        "min": 0.2425,
+        "max": 0.5456,
+        "n": 40
+      },
+      "corpus_opening_bigram_entropy": {
+        "mean": 1.667,
+        "min": 0.8954,
+        "max": 2.2071,
+        "n": 40
+      },
+      "clean_pairwise_cosine": {
+        "mean": 0.8891,
+        "min": 0.8109,
+        "max": 0.953,
+        "n": 40
+      },
+      "clean_self_bleu_4": {
+        "mean": 0.28,
+        "min": 0.1515,
+        "max": 0.4476,
+        "n": 40
+      },
+      "clean_distinct_2": {
+        "mean": 0.2307,
+        "min": 0.1454,
+        "max": 0.3081,
+        "n": 40
+      },
+      "clean_distinct_3": {
+        "mean": 0.3936,
+        "min": 0.2631,
+        "max": 0.5606,
+        "n": 40
+      },
+      "pass_at_k": {
+        "pass@1": 0.4875,
+        "pass@4": 0.7652,
+        "pass@8": 0.8448,
+        "pass@16": 0.9082,
+        "pass@20": 0.925
+      },
+      "format_compliance_rate": 0.6388
+    },
+    "step_200": {
+      "arm_id": "step_200",
+      "n_prompts": 40,
+      "n_samples_per_prompt": 20,
+      "eval_word_cap": 160,
+      "raw_word_count_mean": {
+        "mean": 120.4725,
+        "min": 57.9,
+        "max": 192.75,
+        "n": 40
+      },
+      "eval_word_count_mean": {
+        "mean": 114.2787,
+        "min": 57.9,
+        "max": 159.05,
+        "n": 40
+      },
+      "truncated_fraction": {
+        "mean": 0.2325,
+        "min": 0.0,
+        "max": 0.85,
+        "n": 40
+      },
+      "degenerate_rate": {
+        "mean": 0.1088,
+        "min": 0.0,
+        "max": 0.55,
+        "n": 40
+      },
+      "local_mattr_50": {
+        "mean": 0.5489,
+        "min": 0.4341,
+        "max": 0.6808,
+        "n": 40
+      },
+      "local_cv_burstiness": {
+        "mean": 0.5858,
+        "min": 0.3748,
+        "max": 0.7819,
+        "n": 40
+      },
+      "local_cliche_per_1k": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 40
+      },
+      "corpus_pairwise_cosine": {
+        "mean": 0.8845,
+        "min": 0.8304,
+        "max": 0.94,
+        "n": 40
+      },
+      "corpus_self_bleu_4": {
+        "mean": 0.2737,
+        "min": 0.1441,
+        "max": 0.4149,
+        "n": 40
+      },
+      "corpus_distinct_2": {
+        "mean": 0.2144,
+        "min": 0.1364,
+        "max": 0.3037,
+        "n": 40
+      },
+      "corpus_distinct_3": {
+        "mean": 0.3694,
+        "min": 0.2321,
+        "max": 0.5569,
+        "n": 40
+      },
+      "corpus_opening_bigram_entropy": {
+        "mean": 1.6545,
+        "min": 0.8711,
+        "max": 2.2241,
+        "n": 40
+      },
+      "clean_pairwise_cosine": {
+        "mean": 0.8859,
+        "min": 0.8328,
+        "max": 0.9406,
+        "n": 40
+      },
+      "clean_self_bleu_4": {
+        "mean": 0.2753,
+        "min": 0.1441,
+        "max": 0.4154,
+        "n": 40
+      },
+      "clean_distinct_2": {
+        "mean": 0.2323,
+        "min": 0.1366,
+        "max": 0.3543,
+        "n": 40
+      },
+      "clean_distinct_3": {
+        "mean": 0.3939,
+        "min": 0.2321,
+        "max": 0.5569,
+        "n": 40
+      },
+      "pass_at_k": {
+        "pass@1": 0.4825,
+        "pass@4": 0.7578,
+        "pass@8": 0.8214,
+        "pass@16": 0.8825,
+        "pass@20": 0.9
+      },
+      "format_compliance_rate": 0.6338
+    }
+  },
+  "surface2_prose": {
+    "step_000": {
+      "arm_id": "step_000",
+      "n_prompts": 30,
+      "n_samples_per_prompt": 20,
+      "eval_word_cap": 160,
+      "raw_word_count_mean": {
+        "mean": 230.71,
+        "min": 206.15,
+        "max": 255.0,
+        "n": 30
+      },
+      "eval_word_count_mean": {
+        "mean": 155.8333,
+        "min": 143.05,
+        "max": 160.0,
+        "n": 30
+      },
+      "truncated_fraction": {
+        "mean": 0.91,
+        "min": 0.7,
+        "max": 1.0,
+        "n": 30
+      },
+      "degenerate_rate": {
+        "mean": 0.1183,
+        "min": 0.0,
+        "max": 0.35,
+        "n": 30
+      },
+      "local_mattr_50": {
+        "mean": 0.7237,
+        "min": 0.6823,
+        "max": 0.7891,
+        "n": 30
+      },
+      "local_cv_burstiness": {
+        "mean": 0.4588,
+        "min": 0.3752,
+        "max": 0.5553,
+        "n": 30
+      },
+      "local_cliche_per_1k": {
+        "mean": 1.9655,
+        "min": 0.0,
+        "max": 7.967,
+        "n": 30
+      },
+      "corpus_pairwise_cosine": {
+        "mean": 0.6868,
+        "min": 0.481,
+        "max": 0.849,
+        "n": 30
+      },
+      "corpus_self_bleu_4": {
+        "mean": 0.0907,
+        "min": 0.047,
+        "max": 0.1762,
+        "n": 30
+      },
+      "corpus_distinct_2": {
+        "mean": 0.5757,
+        "min": 0.4936,
+        "max": 0.6356,
+        "n": 30
+      },
+      "corpus_distinct_3": {
+        "mean": 0.759,
+        "min": 0.6637,
+        "max": 0.8236,
+        "n": 30
+      },
+      "corpus_opening_bigram_entropy": {
+        "mean": 2.7555,
+        "min": 2.3026,
+        "max": 2.9957,
+        "n": 30
+      },
+      "clean_pairwise_cosine": {
+        "mean": 0.6862,
+        "min": 0.4625,
+        "max": 0.8344,
+        "n": 30
+      },
+      "clean_self_bleu_4": {
+        "mean": 0.0885,
+        "min": 0.0476,
+        "max": 0.1695,
+        "n": 30
+      },
+      "clean_distinct_2": {
+        "mean": 0.6062,
+        "min": 0.5155,
+        "max": 0.686,
+        "n": 30
+      },
+      "clean_distinct_3": {
+        "mean": 0.7873,
+        "min": 0.6889,
+        "max": 0.8608,
+        "n": 30
+      }
+    },
+    "step_100": {
+      "arm_id": "step_100",
+      "n_prompts": 30,
+      "n_samples_per_prompt": 20,
+      "eval_word_cap": 160,
+      "raw_word_count_mean": {
+        "mean": 229.1483,
+        "min": 190.25,
+        "max": 251.7,
+        "n": 30
+      },
+      "eval_word_count_mean": {
+        "mean": 154.9783,
+        "min": 138.0,
+        "max": 160.0,
+        "n": 30
+      },
+      "truncated_fraction": {
+        "mean": 0.8983,
+        "min": 0.65,
+        "max": 1.0,
+        "n": 30
+      },
+      "degenerate_rate": {
+        "mean": 0.1017,
+        "min": 0.0,
+        "max": 0.3,
+        "n": 30
+      },
+      "local_mattr_50": {
+        "mean": 0.7266,
+        "min": 0.6673,
+        "max": 0.7869,
+        "n": 30
+      },
+      "local_cv_burstiness": {
+        "mean": 0.4616,
+        "min": 0.3748,
+        "max": 0.565,
+        "n": 30
+      },
+      "local_cliche_per_1k": {
+        "mean": 1.787,
+        "min": 0.0,
+        "max": 9.706,
+        "n": 30
+      },
+      "corpus_pairwise_cosine": {
+        "mean": 0.6825,
+        "min": 0.556,
+        "max": 0.808,
+        "n": 30
+      },
+      "corpus_self_bleu_4": {
+        "mean": 0.0871,
+        "min": 0.0404,
+        "max": 0.1422,
+        "n": 30
+      },
+      "corpus_distinct_2": {
+        "mean": 0.5847,
+        "min": 0.5167,
+        "max": 0.6572,
+        "n": 30
+      },
+      "corpus_distinct_3": {
+        "mean": 0.7687,
+        "min": 0.6876,
+        "max": 0.8322,
+        "n": 30
+      },
+      "corpus_opening_bigram_entropy": {
+        "mean": 2.7625,
+        "min": 2.2333,
+        "max": 2.9957,
+        "n": 30
+      },
+      "clean_pairwise_cosine": {
+        "mean": 0.6841,
+        "min": 0.5623,
+        "max": 0.8143,
+        "n": 30
+      },
+      "clean_self_bleu_4": {
+        "mean": 0.0856,
+        "min": 0.0417,
+        "max": 0.1422,
+        "n": 30
+      },
+      "clean_distinct_2": {
+        "mean": 0.612,
+        "min": 0.5446,
+        "max": 0.7069,
+        "n": 30
+      },
+      "clean_distinct_3": {
+        "mean": 0.7944,
+        "min": 0.7164,
+        "max": 0.8679,
+        "n": 30
+      }
+    },
+    "step_200": {
+      "arm_id": "step_200",
+      "n_prompts": 30,
+      "n_samples_per_prompt": 20,
+      "eval_word_cap": 160,
+      "raw_word_count_mean": {
+        "mean": 229.905,
+        "min": 203.45,
+        "max": 253.1,
+        "n": 30
+      },
+      "eval_word_count_mean": {
+        "mean": 155.995,
+        "min": 145.65,
+        "max": 160.0,
+        "n": 30
+      },
+      "truncated_fraction": {
+        "mean": 0.9083,
+        "min": 0.75,
+        "max": 1.0,
+        "n": 30
+      },
+      "degenerate_rate": {
+        "mean": 0.1117,
+        "min": 0.0,
+        "max": 0.3,
+        "n": 30
+      },
+      "local_mattr_50": {
+        "mean": 0.7273,
+        "min": 0.6536,
+        "max": 0.7807,
+        "n": 30
+      },
+      "local_cv_burstiness": {
+        "mean": 0.4738,
+        "min": 0.3845,
+        "max": 0.6215,
+        "n": 30
+      },
+      "local_cliche_per_1k": {
+        "mean": 1.8883,
+        "min": 0.0,
+        "max": 8.445,
+        "n": 30
+      },
+      "corpus_pairwise_cosine": {
+        "mean": 0.6848,
+        "min": 0.5373,
+        "max": 0.856,
+        "n": 30
+      },
+      "corpus_self_bleu_4": {
+        "mean": 0.0894,
+        "min": 0.0507,
+        "max": 0.1686,
+        "n": 30
+      },
+      "corpus_distinct_2": {
+        "mean": 0.5804,
+        "min": 0.4994,
+        "max": 0.6815,
+        "n": 30
+      },
+      "corpus_distinct_3": {
+        "mean": 0.763,
+        "min": 0.6672,
+        "max": 0.8636,
+        "n": 30
+      },
+      "corpus_opening_bigram_entropy": {
+        "mean": 2.7519,
+        "min": 2.29,
+        "max": 2.9957,
+        "n": 30
+      },
+      "clean_pairwise_cosine": {
+        "mean": 0.6903,
+        "min": 0.5066,
+        "max": 0.8467,
+        "n": 30
+      },
+      "clean_self_bleu_4": {
+        "mean": 0.0887,
+        "min": 0.0479,
+        "max": 0.1554,
+        "n": 30
+      },
+      "clean_distinct_2": {
+        "mean": 0.6092,
+        "min": 0.5518,
+        "max": 0.7082,
+        "n": 30
+      },
+      "clean_distinct_3": {
+        "mean": 0.7894,
+        "min": 0.7137,
+        "max": 0.8856,
+        "n": 30
+      }
+    }
+  }
+}

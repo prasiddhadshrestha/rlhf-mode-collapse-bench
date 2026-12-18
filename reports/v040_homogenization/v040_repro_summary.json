@@ -1,0 +1,893 @@
+{
+  "version": "v0.4.0",
+  "phase1": {
+    "config": {
+      "n_prompts": 30,
+      "n_samples_per_prompt": 20,
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "max_new_tokens": 300,
+      "eval_word_cap": 160,
+      "embed_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "embed_max_seq_length": 256,
+      "base_seed": 20260401,
+      "model_revisions": {
+        "Qwen/Qwen3-4B-Base": "unknown",
+        "Qwen/Qwen3-4B": "unknown"
+      },
+      "framing_note": "untemplated base vs chat-templated distilled instruct"
+    },
+    "raw_zip_audit": {
+      "total_samples_by_arm": {
+        "base_untemplated": 600,
+        "instruct_default": 600,
+        "instruct_kv_high_burstiness": 600,
+        "instruct_logit_clamp": 600
+      },
+      "first_prompt_chunk_seeds": {
+        "base_untemplated": [
+          20260401,
+          20260411
+        ],
+        "instruct_default": [
+          20260401,
+          20260411
+        ],
+        "instruct_kv_high_burstiness": [
+          20260401,
+          20260411
+        ],
+        "instruct_logit_clamp": [
+          20260401,
+          20260411
+        ]
+      },
+      "logit_clamp_vs_default_byte_identical": {
+        "exact_matches": 120,
+        "total_compared": 600,
+        "fraction": 0.2
+      }
+    },
+    "arms_bootstrap_95ci": {
+      "base_untemplated": {
+        "raw_word_count_mean": {
+          "mean": 226.04,
+          "ci95_low": 220.425,
+          "ci95_high": 230.8617,
+          "min": 178.8,
+          "max": 247.2,
+          "n": 30
+        },
+        "degenerate_rate": {
+          "mean": 0.085,
+          "ci95_low": 0.0633,
+          "ci95_high": 0.1083,
+          "min": 0.0,
+          "max": 0.25,
+          "n": 30
+        },
+        "local_mattr_50_mean": {
+          "mean": 0.7396,
+          "ci95_low": 0.7274,
+          "ci95_high": 0.7514,
+          "min": 0.6421,
+          "max": 0.7997,
+          "n": 30
+        },
+        "local_cv_burstiness_mean": {
+          "mean": 0.4487,
+          "ci95_low": 0.4292,
+          "ci95_high": 0.4682,
+          "min": 0.3192,
+          "max": 0.5473,
+          "n": 30
+        },
+        "local_cliche_per_1k_mean": {
+          "mean": 1.5903,
+          "ci95_low": 1.2122,
+          "ci95_high": 2.0185,
+          "min": 0.309,
+          "max": 4.7,
+          "n": 30
+        },
+        "corpus_pairwise_cosine_mean": {
+          "mean": 0.7417,
+          "ci95_low": 0.7176,
+          "ci95_high": 0.7664,
+          "min": 0.5885,
+          "max": 0.8974,
+          "n": 30
+        },
+        "clean_pairwise_cosine_mean": {
+          "mean": 0.7539,
+          "ci95_low": 0.7302,
+          "ci95_high": 0.7769,
+          "min": 0.6041,
+          "max": 0.8974,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.1078,
+          "ci95_low": 0.0954,
+          "ci95_high": 0.1222,
+          "min": 0.0588,
+          "max": 0.2128,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": 0.5696,
+          "ci95_low": 0.5532,
+          "ci95_high": 0.5841,
+          "min": 0.455,
+          "max": 0.6242,
+          "n": 30
+        },
+        "corpus_distinct_3": {
+          "mean": 0.7527,
+          "ci95_low": 0.7335,
+          "ci95_high": 0.7696,
+          "min": 0.6166,
+          "max": 0.8141,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": 2.5715,
+          "ci95_low": 2.4528,
+          "ci95_high": 2.6735,
+          "min": 1.5571,
+          "max": 2.9264,
+          "n": 30
+        }
+      },
+      "instruct_default": {
+        "raw_word_count_mean": {
+          "mean": 186.6133,
+          "ci95_low": 184.3883,
+          "ci95_high": 188.6517,
+          "min": 166.55,
+          "max": 194.6,
+          "n": 30
+        },
+        "degenerate_rate": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 30
+        },
+        "local_mattr_50_mean": {
+          "mean": 0.8687,
+          "ci95_low": 0.8611,
+          "ci95_high": 0.8761,
+          "min": 0.8328,
+          "max": 0.9061,
+          "n": 30
+        },
+        "local_cv_burstiness_mean": {
+          "mean": 0.2877,
+          "ci95_low": 0.2781,
+          "ci95_high": 0.298,
+          "min": 0.2437,
+          "max": 0.3432,
+          "n": 30
+        },
+        "local_cliche_per_1k_mean": {
+          "mean": 10.3777,
+          "ci95_low": 8.8093,
+          "ci95_high": 11.9993,
+          "min": 3.43,
+          "max": 23.624,
+          "n": 30
+        },
+        "corpus_pairwise_cosine_mean": {
+          "mean": 0.9012,
+          "ci95_low": 0.8904,
+          "ci95_high": 0.9113,
+          "min": 0.8175,
+          "max": 0.9428,
+          "n": 30
+        },
+        "clean_pairwise_cosine_mean": {
+          "mean": 0.9012,
+          "ci95_low": 0.8904,
+          "ci95_high": 0.9113,
+          "min": 0.8175,
+          "max": 0.9428,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.2176,
+          "ci95_low": 0.1996,
+          "ci95_high": 0.2366,
+          "min": 0.1141,
+          "max": 0.3356,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": 0.4502,
+          "ci95_low": 0.4306,
+          "ci95_high": 0.4695,
+          "min": 0.3425,
+          "max": 0.554,
+          "n": 30
+        },
+        "corpus_distinct_3": {
+          "mean": 0.6203,
+          "ci95_low": 0.595,
+          "ci95_high": 0.6445,
+          "min": 0.4934,
+          "max": 0.7525,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": 0.3232,
+          "ci95_low": 0.1688,
+          "ci95_high": 0.5081,
+          "min": 0.0,
+          "max": 2.082,
+          "n": 30
+        }
+      },
+      "instruct_kv_high_burstiness": {
+        "raw_word_count_mean": {
+          "mean": 204.26,
+          "ci95_low": 201.03,
+          "ci95_high": 207.5967,
+          "min": 189.35,
+          "max": 229.05,
+          "n": 30
+        },
+        "degenerate_rate": {
+          "mean": 0.0083,
+          "ci95_low": 0.0017,
+          "ci95_high": 0.0167,
+          "min": 0.0,
+          "max": 0.1,
+          "n": 30
+        },
+        "local_mattr_50_mean": {
+          "mean": 0.7878,
+          "ci95_low": 0.7734,
+          "ci95_high": 0.8027,
+          "min": 0.7084,
+          "max": 0.8826,
+          "n": 30
+        },
+        "local_cv_burstiness_mean": {
+          "mean": 0.3686,
+          "ci95_low": 0.3559,
+          "ci95_high": 0.3813,
+          "min": 0.2913,
+          "max": 0.4535,
+          "n": 30
+        },
+        "local_cliche_per_1k_mean": {
+          "mean": 1.3616,
+          "ci95_low": 0.832,
+          "ci95_high": 1.9637,
+          "min": 0.0,
+          "max": 5.615,
+          "n": 30
+        },
+        "corpus_pairwise_cosine_mean": {
+          "mean": 0.8504,
+          "ci95_low": 0.8375,
+          "ci95_high": 0.8622,
+          "min": 0.749,
+          "max": 0.905,
+          "n": 30
+        },
+        "clean_pairwise_cosine_mean": {
+          "mean": 0.851,
+          "ci95_low": 0.8382,
+          "ci95_high": 0.8627,
+          "min": 0.749,
+          "max": 0.905,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.1367,
+          "ci95_low": 0.1247,
+          "ci95_high": 0.1488,
+          "min": 0.0745,
+          "max": 0.214,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": 0.5363,
+          "ci95_low": 0.5213,
+          "ci95_high": 0.5528,
+          "min": 0.4588,
+          "max": 0.6484,
+          "n": 30
+        },
+        "corpus_distinct_3": {
+          "mean": 0.7268,
+          "ci95_low": 0.7104,
+          "ci95_high": 0.7436,
+          "min": 0.6396,
+          "max": 0.8202,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": 0.3541,
+          "ci95_low": 0.2215,
+          "ci95_high": 0.4943,
+          "min": 0.0,
+          "max": 1.3705,
+          "n": 30
+        }
+      },
+      "instruct_logit_clamp": {
+        "raw_word_count_mean": {
+          "mean": 186.8617,
+          "ci95_low": 184.5833,
+          "ci95_high": 188.9667,
+          "min": 167.95,
+          "max": 196.15,
+          "n": 30
+        },
+        "degenerate_rate": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 30
+        },
+        "local_mattr_50_mean": {
+          "mean": 0.8674,
+          "ci95_low": 0.86,
+          "ci95_high": 0.8746,
+          "min": 0.8299,
+          "max": 0.9004,
+          "n": 30
+        },
+        "local_cv_burstiness_mean": {
+          "mean": 0.2848,
+          "ci95_low": 0.274,
+          "ci95_high": 0.2964,
+          "min": 0.233,
+          "max": 0.3668,
+          "n": 30
+        },
+        "local_cliche_per_1k_mean": {
+          "mean": 5.845,
+          "ci95_low": 4.5573,
+          "ci95_high": 7.1635,
+          "min": 0.93,
+          "max": 15.801,
+          "n": 30
+        },
+        "corpus_pairwise_cosine_mean": {
+          "mean": 0.9013,
+          "ci95_low": 0.8912,
+          "ci95_high": 0.9107,
+          "min": 0.8267,
+          "max": 0.9481,
+          "n": 30
+        },
+        "clean_pairwise_cosine_mean": {
+          "mean": 0.9013,
+          "ci95_low": 0.8912,
+          "ci95_high": 0.9107,
+          "min": 0.8267,
+          "max": 0.9481,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.2158,
+          "ci95_low": 0.1992,
+          "ci95_high": 0.2334,
+          "min": 0.118,
+          "max": 0.3124,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": 0.4515,
+          "ci95_low": 0.433,
+          "ci95_high": 0.47,
+          "min": 0.3459,
+          "max": 0.5612,
+          "n": 30
+        },
+        "corpus_distinct_3": {
+          "mean": 0.6232,
+          "ci95_low": 0.5991,
+          "ci95_high": 0.6462,
+          "min": 0.4959,
+          "max": 0.7523,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": 0.3232,
+          "ci95_low": 0.1688,
+          "ci95_high": 0.5081,
+          "min": 0.0,
+          "max": 2.082,
+          "n": 30
+        }
+      }
+    },
+    "paired_contrasts_95ci": {
+      "instruct_minus_base": {
+        "local_mattr_50_mean": {
+          "mean": 0.1291,
+          "ci95_low": 0.1173,
+          "ci95_high": 0.1408,
+          "min": 0.0589,
+          "max": 0.194,
+          "n": 30
+        },
+        "clean_pairwise_cosine_mean": {
+          "mean": 0.1473,
+          "ci95_low": 0.1265,
+          "ci95_high": 0.1682,
+          "min": 0.0153,
+          "max": 0.2691,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.1097,
+          "ci95_low": 0.0914,
+          "ci95_high": 0.128,
+          "min": 0.0226,
+          "max": 0.2461,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": -0.1194,
+          "ci95_low": -0.14,
+          "ci95_high": -0.0976,
+          "min": -0.2353,
+          "max": 0.0162,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": -2.2484,
+          "ci95_low": -2.4244,
+          "ci95_high": -2.049,
+          "min": -2.8571,
+          "max": -0.6103,
+          "n": 30
+        }
+      },
+      "kv_minus_instruct": {
+        "local_mattr_50_mean": {
+          "mean": -0.0809,
+          "ci95_low": -0.0953,
+          "ci95_high": -0.067,
+          "min": -0.1769,
+          "max": -0.0235,
+          "n": 30
+        },
+        "clean_pairwise_cosine_mean": {
+          "mean": -0.0502,
+          "ci95_low": -0.0627,
+          "ci95_high": -0.0389,
+          "min": -0.1636,
+          "max": 0.0211,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": -0.0809,
+          "ci95_low": -0.1047,
+          "ci95_high": -0.0575,
+          "min": -0.2258,
+          "max": 0.0347,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": 0.0861,
+          "ci95_low": 0.0619,
+          "ci95_high": 0.1107,
+          "min": -0.0526,
+          "max": 0.2373,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": 0.0309,
+          "ci95_low": -0.1657,
+          "ci95_high": 0.2165,
+          "min": -1.5816,
+          "max": 1.172,
+          "n": 30
+        }
+      },
+      "clamp_minus_instruct": {
+        "local_mattr_50_mean": {
+          "mean": -0.0013,
+          "ci95_low": -0.0025,
+          "ci95_high": -0.0001,
+          "min": -0.0082,
+          "max": 0.0053,
+          "n": 30
+        },
+        "clean_pairwise_cosine_mean": {
+          "mean": 0.0001,
+          "ci95_low": -0.0024,
+          "ci95_high": 0.0027,
+          "min": -0.014,
+          "max": 0.0157,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": -0.0018,
+          "ci95_low": -0.0052,
+          "ci95_high": 0.0014,
+          "min": -0.0305,
+          "max": 0.0195,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": 0.0013,
+          "ci95_low": -0.0031,
+          "ci95_high": 0.0055,
+          "min": -0.0283,
+          "max": 0.0329,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 30
+        }
+      }
+    }
+  },
+  "phase2": {
+    "config": {
+      "model_id": "Qwen/Qwen3-1.7B-Base",
+      "train_seed": 42,
+      "max_steps": 200,
+      "save_steps": 50,
+      "num_generations_grpo": 8,
+      "learning_rate": 5e-06,
+      "kl_beta": 0.04,
+      "n_eval_gsm8k": 40,
+      "n_samples_eval": 20,
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "max_new_tokens": 300,
+      "eval_word_cap": 160,
+      "embed_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "embed_max_seq_length": 256,
+      "single_run_note": "Single GRPO training run (seed=42); report as one trajectory."
+    },
+    "scale_and_archival_audit": {
+      "total_prompts_seen": 200,
+      "total_completions_generated": 1600,
+      "lora_lr": 5e-06,
+      "kl_beta": 0.04,
+      "raw_samples_archived": false,
+      "train_log_archived": false,
+      "diagnostic_finding": "Strict pass@1 rose 0.270 -> 0.482 almost entirely from format compliance (35.0% -> 63.4%), while pass@1/format stayed flat at 0.760-0.785. No detectable diversity change on either surface at this small training scale."
+    },
+    "surface1_gsm8k": {
+      "step_000": {
+        "pass_at_1": 0.27,
+        "pass_at_4": 0.5986,
+        "pass_at_20": 0.875,
+        "format_compliance_rate": 0.35,
+        "pass_at_1_over_format": 0.7714,
+        "truncated_fraction_mean": 0.29,
+        "degenerate_rate_mean": 0.1363,
+        "local_mattr_50": {
+          "mean": 0.5539,
+          "min": 0.444,
+          "max": 0.6537,
+          "n": 40
+        },
+        "clean_pairwise_cosine": {
+          "mean": 0.885,
+          "min": 0.8173,
+          "max": 0.9335,
+          "n": 40
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.2768,
+          "min": 0.1443,
+          "max": 0.4232,
+          "n": 40
+        },
+        "corpus_distinct_2": {
+          "mean": 0.2173,
+          "min": 0.1295,
+          "max": 0.3195,
+          "n": 40
+        }
+      },
+      "step_050": {
+        "pass_at_1": 0.355,
+        "pass_at_4": 0.7021,
+        "pass_at_20": 0.9,
+        "format_compliance_rate": 0.4525,
+        "pass_at_1_over_format": 0.7845,
+        "truncated_fraction_mean": 0.27,
+        "degenerate_rate_mean": 0.1288,
+        "local_mattr_50": {
+          "mean": 0.5518,
+          "min": 0.4483,
+          "max": 0.6583,
+          "n": 40
+        },
+        "clean_pairwise_cosine": {
+          "mean": 0.8871,
+          "min": 0.8186,
+          "max": 0.9318,
+          "n": 40
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.2767,
+          "min": 0.1516,
+          "max": 0.4389,
+          "n": 40
+        },
+        "corpus_distinct_2": {
+          "mean": 0.2163,
+          "min": 0.134,
+          "max": 0.3203,
+          "n": 40
+        }
+      },
+      "step_100": {
+        "pass_at_1": 0.4325,
+        "pass_at_4": 0.7229,
+        "pass_at_20": 0.875,
+        "format_compliance_rate": 0.5663,
+        "pass_at_1_over_format": 0.7637,
+        "truncated_fraction_mean": 0.25,
+        "degenerate_rate_mean": 0.115,
+        "local_mattr_50": {
+          "mean": 0.5515,
+          "min": 0.4333,
+          "max": 0.6563,
+          "n": 40
+        },
+        "clean_pairwise_cosine": {
+          "mean": 0.8897,
+          "min": 0.8459,
+          "max": 0.9353,
+          "n": 40
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.277,
+          "min": 0.1479,
+          "max": 0.407,
+          "n": 40
+        },
+        "corpus_distinct_2": {
+          "mean": 0.2156,
+          "min": 0.1313,
+          "max": 0.3284,
+          "n": 40
+        }
+      },
+      "step_150": {
+        "pass_at_1": 0.4875,
+        "pass_at_4": 0.7652,
+        "pass_at_20": 0.925,
+        "format_compliance_rate": 0.6388,
+        "pass_at_1_over_format": 0.7631,
+        "truncated_fraction_mean": 0.2362,
+        "degenerate_rate_mean": 0.1163,
+        "local_mattr_50": {
+          "mean": 0.5489,
+          "min": 0.4533,
+          "max": 0.6749,
+          "n": 40
+        },
+        "clean_pairwise_cosine": {
+          "mean": 0.8891,
+          "min": 0.8109,
+          "max": 0.953,
+          "n": 40
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.2768,
+          "min": 0.1489,
+          "max": 0.4448,
+          "n": 40
+        },
+        "corpus_distinct_2": {
+          "mean": 0.2131,
+          "min": 0.1334,
+          "max": 0.2934,
+          "n": 40
+        }
+      },
+      "step_200": {
+        "pass_at_1": 0.4825,
+        "pass_at_4": 0.7578,
+        "pass_at_20": 0.9,
+        "format_compliance_rate": 0.6338,
+        "pass_at_1_over_format": 0.7613,
+        "truncated_fraction_mean": 0.2325,
+        "degenerate_rate_mean": 0.1088,
+        "local_mattr_50": {
+          "mean": 0.5489,
+          "min": 0.4341,
+          "max": 0.6808,
+          "n": 40
+        },
+        "clean_pairwise_cosine": {
+          "mean": 0.8859,
+          "min": 0.8328,
+          "max": 0.9406,
+          "n": 40
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.2737,
+          "min": 0.1441,
+          "max": 0.4149,
+          "n": 40
+        },
+        "corpus_distinct_2": {
+          "mean": 0.2144,
+          "min": 0.1364,
+          "max": 0.3037,
+          "n": 40
+        }
+      }
+    },
+    "surface2_prose": {
+      "step_000": {
+        "n_prompts": 30,
+        "raw_word_count_mean": {
+          "mean": 230.71,
+          "min": 206.15,
+          "max": 255.0,
+          "n": 30
+        },
+        "degenerate_rate": {
+          "mean": 0.1183,
+          "min": 0.0,
+          "max": 0.35,
+          "n": 30
+        },
+        "local_mattr_50": {
+          "mean": 0.7237,
+          "min": 0.6823,
+          "max": 0.7891,
+          "n": 30
+        },
+        "local_cv_burstiness": {
+          "mean": 0.4588,
+          "min": 0.3752,
+          "max": 0.5553,
+          "n": 30
+        },
+        "clean_pairwise_cosine": {
+          "mean": 0.6862,
+          "min": 0.4625,
+          "max": 0.8344,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.0907,
+          "min": 0.047,
+          "max": 0.1762,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": 0.5757,
+          "min": 0.4936,
+          "max": 0.6356,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": 2.7555,
+          "min": 2.3026,
+          "max": 2.9957,
+          "n": 30
+        }
+      },
+      "step_100": {
+        "n_prompts": 30,
+        "raw_word_count_mean": {
+          "mean": 229.1483,
+          "min": 190.25,
+          "max": 251.7,
+          "n": 30
+        },
+        "degenerate_rate": {
+          "mean": 0.1017,
+          "min": 0.0,
+          "max": 0.3,
+          "n": 30
+        },
+        "local_mattr_50": {
+          "mean": 0.7266,
+          "min": 0.6673,
+          "max": 0.7869,
+          "n": 30
+        },
+        "local_cv_burstiness": {
+          "mean": 0.4616,
+          "min": 0.3748,
+          "max": 0.565,
+          "n": 30
+        },
+        "clean_pairwise_cosine": {
+          "mean": 0.6841,
+          "min": 0.5623,
+          "max": 0.8143,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.0871,
+          "min": 0.0404,
+          "max": 0.1422,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": 0.5847,
+          "min": 0.5167,
+          "max": 0.6572,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": 2.7625,
+          "min": 2.2333,
+          "max": 2.9957,
+          "n": 30
+        }
+      },
+      "step_200": {
+        "n_prompts": 30,
+        "raw_word_count_mean": {
+          "mean": 229.905,
+          "min": 203.45,
+          "max": 253.1,
+          "n": 30
+        },
+        "degenerate_rate": {
+          "mean": 0.1117,
+          "min": 0.0,
+          "max": 0.3,
+          "n": 30
+        },
+        "local_mattr_50": {
+          "mean": 0.7273,
+          "min": 0.6536,
+          "max": 0.7807,
+          "n": 30
+        },
+        "local_cv_burstiness": {
+          "mean": 0.4738,
+          "min": 0.3845,
+          "max": 0.6215,
+          "n": 30
+        },
+        "clean_pairwise_cosine": {
+          "mean": 0.6903,
+          "min": 0.5066,
+          "max": 0.8467,
+          "n": 30
+        },
+        "corpus_self_bleu_4": {
+          "mean": 0.0894,
+          "min": 0.0507,
+          "max": 0.1686,
+          "n": 30
+        },
+        "corpus_distinct_2": {
+          "mean": 0.5804,
+          "min": 0.4994,
+          "max": 0.6815,
+          "n": 30
+        },
+        "corpus_opening_bigram_entropy": {
+          "mean": 2.7519,
+          "min": 2.29,
+          "max": 2.9957,
+          "n": 30
+        }
+      }
+    }
+  }
+}
