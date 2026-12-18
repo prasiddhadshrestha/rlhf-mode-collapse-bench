@@ -347,7 +347,7 @@ def make_phase2_plot(repro: dict[str, Any]) -> Path:
     ax2.set_xlabel("GRPO Optimizer Step", fontsize=9.5)
     ax2.set_ylabel("Clean Pairwise Cosine (160-word span)", fontsize=10)
     ax2.set_title(
-        "No Detectable Diversity Shift at 200-Step LoRA Scale",
+        "Cosine Flat; GSM8K Openings Narrowed (1 Run, No CIs)",
         fontsize=11,
         fontweight="bold",
         pad=10,

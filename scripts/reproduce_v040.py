@@ -207,7 +207,8 @@ def main() -> None:
                 "diagnostic_finding": (
                     "Strict pass@1 rose 0.270 -> 0.482 almost entirely from format compliance "
                     "(35.0% -> 63.4%), while pass@1/format stayed flat at 0.760-0.785. "
-                    "No detectable diversity change on either surface at this small training scale."
+                    "Cosine flat on both surfaces; GSM8K opening-bigram entropy fell "
+                    "1.79 -> 1.65 nats (one run, untested)."
                 ),
             },
             "surface1_gsm8k": p2_s1,

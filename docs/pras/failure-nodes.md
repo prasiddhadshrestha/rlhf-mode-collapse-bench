@@ -81,11 +81,11 @@ Do not claim universal cross-family generalization. Contextual steering (`kv_hig
 ### Decision
 Lock Stage 5 as an honest preregistered **primary endpoint FAIL** based on the initial blind pass: Naturalness `45.5%` (`10/22`, `FAIL`), and Sentence Flow `61.9%` initial (`13/21`, `FAIL`; `65.0%` after one post-unblinding correction, `p = 0.26`, not significant). Surface stylometry gains did not translate into an overall human naturalness win over `matched_baseline`.
 
-## FN-07: Single 200-Step GRPO LoRA Run Raised Strict `pass@1` via Format Learning, Not Reasoning or Measurable Homogenization
+## FN-07: Single 200-Step GRPO LoRA Run Raised Strict `pass@1` via Format Learning, Not Reasoning; Diversity Effect Untested
 **Experiment:** `v0.4.0` Phase 2 diagnostic, `Qwen/Qwen3-1.7B-Base` (LoRA, `200` steps / `1,600` completions, `lr=5e-6`, `beta=0.04`, `seed=42`, Colab `L4`) evaluated on `GSM8K-40` (`####` stripped for diversity) and `30` `modern_cc` prose prompts ([v040_repro_summary.json](../../reports/v040_homogenization/v040_repro_summary.json)).
 
 ### Result
-- **Surface 1 (`GSM8K-40`, `n=40`):** Strict `pass@1` rose `0.270 -> 0.482` (`+21.2` pts) and `####` format compliance rose `35.0% -> 63.4%` (`truncated_fraction 0.290 -> 0.233`), while `pass@1 / format` stayed flat across all 5 checkpoints (`0.771, 0.784, 0.764, 0.763, 0.761`). `pass@20` moved `0.875 -> 0.900` (`1` item = `0.025`). Clean pairwise cosine stayed flat (`0.8850 -> 0.8859`).
+- **Surface 1 (`GSM8K-40`, `n=40`):** Strict `pass@1` rose `0.270 -> 0.482` (`+21.2` pts) and `####` format compliance rose `35.0% -> 63.4%` (`truncated_fraction 0.290 -> 0.233`), while `pass@1 / format` stayed flat across all 5 checkpoints (`0.771, 0.784, 0.764, 0.763, 0.761`). `pass@20` moved `0.875 -> 0.900` (`1` item = `0.025`). Clean pairwise cosine stayed flat (`0.8850 -> 0.8859`). Opening-bigram entropy fell at every checkpoint (`1.79 -> 1.65 nats`); no CI possible from the archived summary.
 - **Surface 2 (`30` prose prompts):** Clean pairwise cosine stayed flat (`0.6862 -> 0.6903`) and opening-bigram entropy stayed flat (`2.76 -> 2.75 nats`).
 
 ### Interpretation & Archival Boundary
