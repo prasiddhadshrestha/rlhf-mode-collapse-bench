@@ -56,8 +56,11 @@ def test_lenient_parser_handles_bulleted_hash_last_number_and_runon_question() -
     assert extract_gsm8k_lenient_answer(runon_plain) == "1250"
     assert is_gsm8k_correct_lenient(runon_plain, "#### 1250") is True
 
-    # Leading-dot decimals and "\n\nProblem 2:" run-ons
+    # Leading-dot decimals, negative answers, and "\n\nProblem 2:" run-ons
     assert extract_gsm8k_lenient_answer("It takes .5 hours.") == "0.5"
+    assert extract_gsm8k_lenient_answer("The temperature drops to -12.5 degrees.") == "-12.5"
+    assert extract_gsm8k_lenient_answer("Net profit = -$1,250.00") == "-1250"
+    assert extract_gsm8k_lenient_answer("In 2024-2025, output was 42.") == "42"
     runon_problem = "The answer is 18.\n\nProblem 2: What is 4 * 5?\n20"
     assert extract_gsm8k_lenient_answer(runon_problem) == "18"
 

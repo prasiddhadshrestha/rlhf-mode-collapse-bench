@@ -1,9 +1,9 @@
 """Deterministic GSM8K answer extraction and verifiable GRPO reward functions (v0.4.0 / v0.4.1).
 
 v0.4.0 used strict ``#### <num>`` extraction + a 0.2 format bonus (which produced format learning).
-v0.4.1 adds a format-independent lenient parser (cut at first ``\\nQuestion:``, take number after
-first ``####`` if present, else last number in the cut text), pure correctness reward (no format
-bonus), and a deterministic coin-flip control reward (Shao et al., 2025).
+v0.4.1 adds a format-independent lenient parser (cut at first ``\\nQuestion:`` / ``\\nProblem N:``,
+ignore ``####`` entirely, take the last numeric literal in the cut text), pure correctness reward
+(no format bonus), and a deterministic coin-flip control reward (Shao et al., 2025).
 """
 
 from __future__ import annotations
@@ -16,9 +16,11 @@ from collections.abc import Sequence
 _HASH_ANSWER_RE = re.compile(r"####\s*\$?\s*([-+]?\d[\d,]*(?:\.\d+)?)")
 # Splits off base-model run-on follow-up questions ("\nQuestion:" or "\nProblem 2:").
 _NEXT_QUESTION_RE = re.compile(r"\r?\n(?:Question|Problem)(?:\s+\d+)?\s*:")
-# Matches numeric literals including leading-dot decimals (".5", "-$1,250.00", "42").
+# Matches numeric literals including leading-dot decimals (".5", "-$1,250.00", "42"),
+# while avoiding hyphens inside hyphenated tokens/ranges (e.g. "2024-2025") and trailing commas.
 _LENIENT_NUMBER_RE = re.compile(
-    r"[-+]?\$?(?:\d[\d,]*(?:\.\d+)?|\.\d+)|\$[-+]?(?:\d[\d,]*(?:\.\d+)?|\.\d+)"
+    r"(?<!\w)[-+]?\$?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)"
+    r"|\$[-+]?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)"
 )
 
 
