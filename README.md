@@ -11,8 +11,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 * **License:** MIT
-* **Status:** `v0.3.1` (`Stages 1-5` Complete, `49/49` automated tests, `0` ruff warnings, `0` mypy errors, Colab `T4`/`L4`/`A100` telemetry archived in `reports/`)
-* **Quick Links:** [Case Study (`prasi.dev`)](https://prasi.dev/notes/rlhf-goodhart-gap) | [2-Minute Plain-English Story](docs/pras/story.md) | [Failure Nodes (`FN-01` to `FN-06`)](docs/pras/failure-nodes.md) | [Plain-English Vocab](docs/pras/vocab.md) | [Future Directions & Collab](docs/FUTURE_DIRECTIONS.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
+* **Status:** `v0.4.0` (`v0.3.1` Stages 1-5 + `v0.4.0` Within-Essay vs. Cross-Sample Homogenization & GRPO Format Diagnostic; `59/59` automated tests, `0` ruff warnings, `0` mypy errors; telemetry archived in `reports/`)
+* **Quick Links:** [Case Study (`prasi.dev`)](https://prasi.dev/notes/rlhf-goodhart-gap) | [2-Minute Plain-English Story](docs/pras/story.md) | [Failure Nodes (`FN-01` to `FN-07`)](docs/pras/failure-nodes.md) | [Plain-English Vocab](docs/pras/vocab.md) | [Future Directions & Collab](docs/FUTURE_DIRECTIONS.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
 
 ---
 
@@ -22,6 +22,10 @@
 
 ![Style vs Reasoning Trade-Off Across Models](docs/assets/style_vs_reasoning_tradeoff.png)
 
+![Phase 1 Within-Essay vs Cross-Sample Homogenization](docs/assets/v040_local_vs_corpus_homogenization.png)
+
+![Phase 2 GRPO Format Learning vs Diversity Diagnostic](docs/assets/v040_grpo_format_vs_diversity.png)
+
 ---
 
 ## What Actually Surprised Me (30 Seconds)
@@ -29,6 +33,8 @@
 1. **Sampling knobs (`Temperature`, `Min-P`, `Logit Bias`) hit a hard rhythm wall.** We expected strong logit penalties (`-3.0` on 58 cliché tokens) and `Min-P` to restore natural cadence. Instead, clichés barely moved (`3.03 -> 2.67` per 1k), burstiness stayed flat at `0.28`, and sampled outputs swapped in near-synonyms (consistent with Paech et al., Antislop, 2025, which shows surface phrase banning hits limits).
 2. **Retraining weights (`In-Place-TTT` & `DPO-286`) either memorized the prompt or tripped our guardrails.** We expected scaled, regularized DPO (`286` pairs) to beat prompting cleanly. Instead, `8`-step TTT dropped clean reasoning (`8/8 -> 6/8`), and `DPO-286` crossed our preregistered `Reasoning-50` guardrail (`47 -> 44/50`, paired 95% CI `-16` to `+4` pts) on `Qwen3-4B`, dropped `MATTR-50` to `0.722` on `Qwen3-8B` (matching Paech et al., 2025 on DPO hurting lexical diversity), and dropped `Mistral-7B` from `28 -> 11/50`.
 3. **Prompt steering cut AI clichés `75.6%` on `Qwen3-8B`, yet a single blind rater (the author) saw no Naturalness win (`11 vs. 11`, `50.0%`, `8` ties; initial blind pass `10 vs. 12`, `45.5%`).** We expected a `-75.6%` cliché drop and higher burstiness to feel clearly more natural to read; instead, automated counters celebrated a win that did not show up in blind human reading (an instance of Goodhart's Law on stylometric proxies).
+4. **Local vocabulary richness (`MATTR-50`) and cross-sample diversity moved in opposite directions (`v0.4.0`, `Qwen3-4B`, `2,400` essays).** We expected a model with higher within-essay lexical variety to also write more varied essays across runs. Instead, chat-templated distilled `Qwen3-4B` instruct raised local `MATTR-50` (`0.7396 -> 0.8687`) while cross-sample sameness jumped (`clean cosine 0.7539 -> 0.9012`, `Self-BLEU-4 0.1078 -> 0.2176`, `opening-bigram entropy 2.57 -> 0.32 nats`). `KV` steering partially recovered cross-sample diversity (`0.8510`, `Self-BLEU-4 0.1367`), while `58`-token logit clamping recovered none (`120/600` samples byte-identical to default).
+5. **In a single `200`-step GRPO LoRA run (`Qwen3-1.7B-Base`, `seed=42`, `FN-07`), a `+21.2`-point jump in strict `pass@1` (`0.270 -> 0.482`) was almost entirely format compliance.** We expected strict `pass@1` gains to reflect either improved math reasoning or measurable diversity narrowing. Instead, `####` format compliance rose `35.0% -> 63.4%`, `pass@1 / format` stayed flat (`0.761-0.784`), and neither GSM8K-40 nor `30` prose prompts showed a detectable diversity shift at this small training scale (`1,600` completions).
 
 ---
 
@@ -66,7 +72,7 @@ flowchart LR
 - **Who benefits:** Any ML engineer or eval builder deciding whether to trust automated proxy metrics vs. running a blind human sanity check before claiming a post-training or style fix works.
 
 ### Related Work
-Post-training reducing output diversity and shifting style away from human writing is established (Kirk et al., ICLR 2024; Reinhart et al., PNAS 2025), and Antislop (Paech et al., 2025) shows that surface phrase banning hits limits while standard DPO can hurt lexical diversity. This repo is a small-scale replication on distilled `Qwen3` models; the open question it raises is why local `MATTR-50` is slightly higher after post-training (`0.785` base vs. `0.794` instruct, one run) and rises further under sampling pressure (`0.823` with logit bias) while corpus-level diversity is reported to fall.
+Post-training reducing output diversity and shifting style away from human writing is established (Kirk et al., ICLR 2024; Reinhart et al., PNAS 2025), and Antislop (Paech et al., 2025) shows that surface phrase banning hits limits while standard DPO can hurt lexical diversity. This repo is a small-scale replication on distilled `Qwen3` models; `v0.4.0` descriptively answers our `v0.3.1` open question by showing on `Qwen3-4B` (`30` prompts x `20` samples, `160`-word common span) that local within-essay `MATTR-50` rises (`0.7396 -> 0.8687`) at the same time cross-sample diversity falls (`clean cosine 0.7539 -> 0.9012`, `opening-bigram entropy 2.57 -> 0.32 nats`). Because `Qwen3-4B` instruct is distilled and chat-templated, this observational contrast does not isolate RL as the cause.
 
 ---
 
@@ -144,7 +150,7 @@ Evaluated across `3` **generation seeds** (`42, 1337, 2026`; brackets show `[min
 | :--- | :--- | :--- | :--- |
 | **Lexical Richness** | Sliding-window `MATTR-50` in $O(N)$ via `Counter` | Naive `unique / total` TTR | Naive TTR artificially drops as essay length grows; `MATTR-50` is length-invariant in linear time. |
 | **Sentence Splitting** | Sentinel-protected regex with fixed-width lookbehinds | `text.split(".")` | Prevents shattering `Dr.`, `U.S.`, and `3.14` into fake fragments or deleting closing quotes. |
-| **BPE Logit Bias Guard** | Penalize all 4 case/leading-space forms with `min_alpha_chars >= 4` | Penalizing raw first subword token IDs | Protects short subword prefixes (e.g., `"in"` inside `"intricate"`) from corrupting normal grammar. |
+| **BPE Logit Bias Guard** | Penalize all 4 case/leading-space forms with `min_alpha_chars >= 4` | Penalizing raw first subword token IDs | Prevents short subword prefixes (e.g., `"in"` inside `"intricate"`) from corrupting normal grammar. |
 | **Hardware Portability (`T4` vs. `L4`/`A100`)** | Gate native `bf16` on CUDA Compute Capability `>= 8.0`; use 4-bit NF4 + pure `fp32` compute + `paged_adamw_8bit` on `T4` (`7.5`) | Calling `torch.cuda.is_bf16_supported()` or `fp16=True` GradScaler | `is_bf16_supported()` returns `True` via software emulation on `T4`, crashing `trl` Ampere GEMM kernels; pure `fp32` on 4-bit NF4 bypasses `GradScaler` completely at `~4.4 GB` training VRAM. |
 | **Copyright & Privacy Firewall** | Pre-1928 public-domain prose committed; `data/private/` & `data/external/` gitignored + tested | Committing copyrighted essays or personal drafts | Keeps the MIT repo legally clean while enabling local offline voice benchmarking (`tests/test_firewall.py`). |
 
@@ -158,16 +164,20 @@ Requires Python `3.12+` and [`uv`](https://docs.astral.sh/uv/).
 # 1. Install dev environment (pure Python, ~1 second)
 uv sync --dev
 
-# 2. Run linter and full CPU test suite (49 tests: tokenizer, metrics, corpus, stats, replay, v0.2.0 & v0.3.0 ablations)
-uv run ruff check .
+# 2. Run linter, typechecker, and full CPU test suite (59 tests: tokenizer, metrics, corpus, stats, replay, v0.2.0-v0.4.0)
+uv run ruff check src tests scripts
+uv run mypy src
 uv run pytest -v
 
-# 3. Reproduce the Module 1 stylometry baseline comparison table
+# 3. Reproduce v0.4.0 Phase 1 & Phase 2 summary tables from archived telemetry
+uv run python scripts/reproduce_v040.py
+
+# 4. Reproduce the Module 1 stylometry baseline comparison table
 uv run stylebench compare \
   --human data/public/human_public_domain.jsonl \
   --ai data/public/ai_rlhf_baseline.jsonl
 
-# 4. Inspect any local text file
+# 5. Inspect any local text file
 uv run stylebench inspect path/to/essay.txt
 ```
 
@@ -176,6 +186,8 @@ To reproduce the live GPU experiments on Google Colab (`T4` / `L4` / `A100`) or 
 * **Module 3 (`v0.1.0` Memory Ladder):** [`notebooks/module3_memory_ladder.ipynb`](notebooks/module3_memory_ladder.ipynb)
 * **`v0.2.0` Gentle `In-Place-TTT` Sweep (`T4`/`L4`, 3 seeds):** [`notebooks/v02_colab_l4_sweep.ipynb`](notebooks/v02_colab_l4_sweep.ipynb)
 * **`v0.2.0` `KV` Prompting + `70/30` QLoRA `DPO` (`T4`/`L4`, 3 seeds):** [`notebooks/v02_colab_kv_and_dpo.ipynb`](notebooks/v02_colab_kv_and_dpo.ipynb)
+* **`v0.4.0` Phase 1 Homogenization (`L4`, `30 x 20`):** [`notebooks/v04_phase1_homogenization_l4.ipynb`](notebooks/v04_phase1_homogenization_l4.ipynb)
+* **`v0.4.0` Phase 2 GRPO Diagnostic (`L4`, `Qwen3-1.7B-Base`):** [`notebooks/v04_phase2_grpo_l4.ipynb`](notebooks/v04_phase2_grpo_l4.ipynb)
 
 ---
 
@@ -190,3 +202,34 @@ Following [`docs/V03_ROADMAP.md`](docs/V03_ROADMAP.md), Stages 1-5 are complete:
   - **After post-unblinding 1-pair correction (`plos_0019`, accidental wrong-option click during fatiguing 30x2 sitting):** Naturalness `11` vs `11` (`50.00%`, `8` ties, Wilson 95% CI `[30.7%, 69.3%]`, `p = 1.0`, **FAIL**); Specificity `9` vs `13` (`40.91%`, `8` ties, `[23.3%, 61.3%]`, **FAIL**); Sentence Flow `13` vs `7` (`65.00%`, `10` ties, `[43.3%, 81.9%]`, `p = 0.26`, not distinguishable from `50%`).
   - **Fatigue split (post-hoc, not preregistered):** Trials 1-20 had `66.7%` Naturalness (`10-5`, `5` ties) and `20%` Flow ties (`4/20`), vs. Trials 21-30 at `14.3%` Naturalness (`1-6`, `3` ties) and `60%` Flow ties (`6/10`).
   - **Observation & Methodological Limits:** `kv_high_burstiness` had `Flow 61.9%` initial (`65.0%` after one post-unblinding correction, not significant, `p = 0.26`), and automated stylometric gains did not produce an overall human naturalness win (`45.5%` initial, `50.0%` post-correction). Single-rater ($n=1$), small sample ($N=30$), and semantic fatigue across `60` ~175-word passages in one sitting (Trials 1-20: Naturalness `10-5`, `66.7%`, Flow ties `4/20` vs. Trials 21-30: Naturalness `1-6`, `14.3%`, Flow ties `6/10`) are logged explicitly as limitations in [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).
+
+---
+
+## `v0.4.0` Status: Within-Essay vs. Cross-Sample Homogenization & GRPO Format Diagnostic
+
+Reproducible from [`reports/v040_homogenization/v040_repro_summary.json`](reports/v040_homogenization/v040_repro_summary.json) via `uv run python scripts/reproduce_v040.py`.
+
+### Phase 1: Local Vocabulary vs. Cross-Sample Sameness (`Qwen3-4B`, `30` Prompts x `20` Samples = `2,400` Essays)
+All four arms are evaluated on the same `160`-word common span (`sentence-transformers/all-MiniLM-L6-v2`, `chunk_seeds [20260401, 20260411]`; raw `2,400`-essay zip archived). Brackets show `95%` prompt-bootstrap CIs (`n=30` prompts). Because this uses `30` `modern_cc` prompts at a `160`-word cap, do not mix `base_untemplated` `MATTR-50` (`0.7396`) with Table 2's pre-1928 `0.785` baseline.
+
+| Arm (`Qwen3-4B`) | Local `MATTR-50` | Clean Pairwise Cosine | `Self-BLEU-4` | Opening-Bigram Entropy (nats) | Degenerate Rate |
+| :--- | :--- | :--- | :--- | :--- | ---: |
+| `base_untemplated` | `0.7396 [0.7274, 0.7514]` | `0.7539 [0.7302, 0.7769]` | `0.1078 [0.0954, 0.1222]` | `2.57 [2.45, 2.67]` | `8.5%` |
+| `instruct_default` | `0.8687 [0.8611, 0.8761]` | `0.9012 [0.8904, 0.9113]` | `0.2176 [0.1996, 0.2366]` | `0.32 [0.17, 0.51]` | `0.0%` |
+| `instruct_kv_high_burstiness` | `0.7878 [0.7734, 0.8027]` | `0.8510 [0.8382, 0.8627]` | `0.1367 [0.1247, 0.1488]` | `0.35 [0.22, 0.49]` | `0.8%` |
+| `instruct_logit_clamp` (`-3.0`, `58` tok) | `0.8674 [0.8600, 0.8746]` | `0.9013 [0.8912, 0.9107]` | `0.2158 [0.1992, 0.2334]` | `0.32 [0.17, 0.51]` | `0.0%` |
+
+- **Boundary:** Compares untemplated `Qwen3-4B-Base` against chat-templated distilled `Qwen3-4B` instruct; this descriptively shows local vs. corpus metrics diverging, and does not isolate RL as the causal mechanism. `instruct_logit_clamp` matched `instruct_default` byte-for-byte on `120/600` (`20.0%`) samples.
+
+### Phase 2 Diagnostic: Single GRPO LoRA Trajectory (`Qwen3-1.7B-Base`, `200` Steps / `1,600` Completions, `FN-07`)
+Single training run (`seed=42`, `lr=5e-6`, `beta=0.04`, `8` rollouts/step). Summary JSON is archived; raw per-step completions and `grpo_train_log` are not archived.
+
+| Checkpoint | Strict `pass@1` (`####`) | Format Compliance (`####`) | `pass@1 / format` | Truncated Fraction | `pass@20` (`n=40`) | GSM8K Clean Cosine (`####` stripped) | Prose Clean Cosine (`n=30`) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `step_000` | `0.270` | `35.0%` | `0.771` | `0.290` | `0.875` | `0.8850` | `0.6862` |
+| `step_050` | `0.355` | `45.2%` | `0.784` | `0.270` | `0.900` | `0.8871` | n/a |
+| `step_100` | `0.432` | `56.6%` | `0.764` | `0.250` | `0.875` | `0.8897` | `0.6841` |
+| `step_150` | `0.487` | `63.9%` | `0.763` | `0.236` | `0.925` | `0.8891` | n/a |
+| `step_200` | `0.482` | `63.4%` | `0.761` | `0.233` | `0.900` | `0.8859` | `0.6903` |
+
+- **Diagnostic takeaway & boundary:** Strict `pass@1` climbed `+21.2` points almost entirely because the base model learned to emit `####` (`35.0% -> 63.4%`), while conditional accuracy given format (`pass@1 / format`) stayed flat at `0.761-0.784` (`pass@20` moved by `1` item = `0.025`). Prose opening-bigram entropy stayed flat (`2.76 -> 2.75 nats`). At this small single-run LoRA scale (`200` steps), this diagnostic cannot say whether larger-scale RL causes or avoids homogenization in general, and does not show improved math reasoning.
