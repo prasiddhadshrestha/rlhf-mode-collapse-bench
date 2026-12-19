@@ -1,0 +1,212 @@
+[
+  {
+    "orig_idx": 1010,
+    "gold": "Trey can run 10 + 4 = <<10+4=14>>14 laps in one hour.\nShaelyn can run 14 / 2 = <<14/2=7>>7 laps in one hour.\nQuinn can run 7 - 2 = <<7-2=5>>5 laps.\nBethany can run 10 - 5 = <<10-5=5>>5 more laps compared to Quinn.\n#### 5",
+    "lenient_pred": "5",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Bethany's Laps:**\n   - Bethany runs **10 laps** in one hour.\n\n2. **Trey's Laps:**\n   - Trey runs **4 more laps** than Bethany.\n   - So, Trey's laps = 10 + 4 = **14 laps**.\n\n3. **Shaelyn's Laps:**\n   - Shaelyn runs **half as many laps** as Trey.\n   - So, Shaelyn's laps = 14 / 2 = **7 laps**.\n\n4. **Quinn's Laps:**\n   - Quinn runs **2 fewer laps** than Shaelyn.\n   - So, Quinn's laps = 7 - 2 = **5 laps**.\n\n5. **Difference Between Bethany and Quinn:**\n   - Bethany runs 10 laps, and Quinn runs 5 laps.\n   - The difference = 10 - 5 = **5 laps**.\n\nFinal Answer: #### 5"
+  },
+  {
+    "orig_idx": 158,
+    "gold": "Raphael spent 4 x $1.5 = $<<4*1.5=6>>6 for the pens.\nHe also spent 2 x $4 = $<<2*4=8>>8 for the notebooks.\nTherefore, Raphael spent a total of $6 + $8 + $20 = $<<6+8+20=34>>34 for the school supplies.\n#### 34",
+    "lenient_pred": "34",
+    "strict_correct": true,
+    "completion": "Let's break down the costs step by step:\n\n1. **Cost of pens**:  \n   Raphael bought 4 pens at $1.5 each.  \n   \\( 4 \\times 1.5 = 6 \\) dollars.\n\n2. **Cost of notebooks**:  \n   Raphael bought 2 notebooks at $4 each.  \n   \\( 2 \\times 4 = 8 \\) dollars.\n\n3. **Cost of bond paper**:  \n   Raphael bought one rim of bond paper at $20.  \n   \\( 20 \\) dollars.\n\n4. **Total cost**:  \n   Add up the costs of all items:  \n   \\( 6 + 8 + 20 = 34 \\) dollars.\n\n#### 34 ####"
+  },
+  {
+    "orig_idx": 39,
+    "gold": "If Dana can skip at half the speed she can run, then she can run at 3*2=<<3*2=6>>6 miles per hour.\nAnd since she can run at a speed that is 4 times faster than she can walk, this means she can walk at 6/4=1.5 miles per hour.\nIf two-thirds of the time is spent walking, then she walks for 6*(2/3)=<<6*(2/3)=4>>4 hours.\nIf one-third of the time is spent running, then she runs for 6-4=<<6-4=2>>2 hours.\nThus, she runs for 2 hours at 6 miles per hour, or 2*6=<<2*6=12>>12 miles.\nShe walks for 4 hours at 1.5 miles per hour, or 4*1.5=<<4*1.5=6>>6 miles.\nThus, altogether, she travels 12+6=<<12+6=18>>18 miles.\n#### 18",
+    "lenient_pred": "18",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Determine Dana's walking and running speeds:**\n   - Dana's skipping speed is given as 3 miles per hour.\n   - She skips at half the speed of running, so her running speed is \\( 3 \\times 2 = 6 \\) miles per hour.\n   - She can run at four times the speed of walking, so her walking speed is \\( \\frac{6}{4} = 1.5 \\) miles per hour.\n\n2. **Calculate the time spent running and walking:**\n   - Total time is 6 hours.\n   - Time spent running: \\( \\frac{1}{3} \\times 6 = 2 \\) hours.\n   - Time spent walking: \\( \\frac{2}{3} \\times 6 = 4 \\) hours.\n\n3. **Calculate the distance traveled by running and walking:**\n   - Distance run: \\( 6 \\text{ miles/hour} \\times 2 \\text{ hours} = 12 \\) miles.\n   - Distance walked: \\( 1.5 \\text{ miles/hour} \\times 4 \\text{ hours} = 6 \\) miles.\n\n4. **Total distance traveled:**\n   - Total distance = Distance run + Distance walked = \\( 12 + 6 = 18 \\) miles.\n\n### Final Answer:\n#### 18 ####"
+  },
+  {
+    "orig_idx": 1202,
+    "gold": "Amy had 2 * 4 + 3 * 6 = 8 + 18 = <<2*4+3*6=26>>26 eyeshadow colors to start.\nHer sister stole one palette of 4 colors, leaving Amy with 26 - 4 = <<26-4=22>>22 colors.\nHalf the colors from one makeup set are 6 / 2 = <<6/2=3>>3 colors.\nThus, Amy has 22 - 3 = <<22-3=19>>19 eyeshadow colors left.\n#### 19",
+    "lenient_pred": "19",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Initial Count of Eyeshadow Colors:**\n   - Amy has 2 eyeshadow palettes, each with 4 colors.\n     \\[\n     2 \\times 4 = 8 \\text{ colors}\n     \\]\n   - Amy has 3 makeup sets, each with 6 colors.\n     \\[\n     3 \\times 6 = 18 \\text{ colors}\n     \\]\n   - Total initial eyeshadow colors:\n     \\[\n     8 + 18 = 26 \\text{ colors}\n     \\]\n\n2. **After Her Sister Steals One Palette:**\n   - Amy loses 1 palette, which has 4 colors.\n     \\[\n     26 - 4 = 22 \\text{ colors}\n     \\]\n\n3. **After Using Up Half of the Colors from One Makeup Set:**\n   - Amy uses up half of the colors from one makeup set (which has 6 colors).\n     \\[\n     \\frac{6}{2} = 3 \\text{ colors used}\n     \\]\n     \\[\n     22 - 3 = 19 \\text{ colors}\n     \\]\n\n**Final Answer:**\n#### 19 ####"
+  },
+  {
+    "orig_idx": 429,
+    "gold": "I = <<6=6>>6\nSister = 6/2 + 4 = <<6/2+4=7>>7\n6 + 7 = <<6+7=13>>13 letters\nTogether Indras and her sister have 13 letters in their names.\n#### 13",
+    "lenient_pred": "13",
+    "strict_correct": true,
+    "completion": "To solve this problem, we need to determine the number of letters in Indras' sister's name and then add it to the number of letters in Indras' name.\n\n1. **Number of letters in Indras' name**:  \n   Indras has **6** letters.\n\n2. **Number of letters in Indras' sister's name**:  \n   Her sister's name has 4 more letters than half of the letters in Indras' name.  \n   Half of Indras' name is \\( \\frac{6}{2} = 3 \\).  \n   Therefore, her sister's name has \\( 3 + 4 = 7 \\) letters.\n\n3. **Total number of letters in Indras and her sister's names**:  \n   \\( 6 + 7 = 13 \\).\n\n#### 13 ####"
+  },
+  {
+    "orig_idx": 365,
+    "gold": "There are 6 girls x 2 boys/girl = <<6*2=12>>12 boys in the park.\nIn total there are 6 girls + 12 boys = <<6+12=18>>18 kids in the park\n#### 18",
+    "lenient_pred": "18",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Number of girls in the park**:  \n   There are **6 girls** in the park.\n\n2. **Number of boys in the park**:  \n   There are twice the number of boys as there are girls.  \n   So, the number of boys = \\( 2 \\times 6 = 12 \\).\n\n3. **Total number of kids in the park**:  \n   Total kids = Number of girls + Number of boys  \n   Total kids = \\( 6 + 12 = 18 \\).\n\n### Final Answer:  \n#### 18 ####"
+  },
+  {
+    "orig_idx": 333,
+    "gold": "Furniture United's offer is 1,350 + (6 *350) = $<<1350+(6*350)=3450>>3,450\nCozy Homes's offer is 1,100 + (9 * 250) = $<<1100+9*250=3350>>3,350\nThe difference is 3,450 \u2013 3,350 = $<<3450-3350=100>>100\n#### 100",
+    "lenient_pred": "100",
+    "strict_correct": true,
+    "completion": "Let's break down the cost of each offer step by step.\n\n1. **Furniture United's Offer:**\n   - Advance payment: $1,350\n   - Monthly installments: 6 payments of $350 each\n   - Total installments: \\( 6 \\times 350 = 2,100 \\) dollars\n   - **Total cost:** \\( 1,350 + 2,100 = 3,450 \\) dollars\n\n2. **Cozy Homes' Offer:**\n   - Advance payment: $1,100\n   - Monthly installments: 9 payments of $250 each\n   - Total installments: \\( 9 \\times 250 = 2,250 \\) dollars\n   - **Total cost:** \\( 1,100 + 2,250 = 3,350 \\) dollars\n\n3. **Cost Difference:**\n   - Cost difference = Total cost of Furniture United's offer - Total cost of Cozy Homes' offer\n   - Cost difference = \\( 3,450 - 3,350 = 100 \\) dollars\n\n#### 100 ####"
+  },
+  {
+    "orig_idx": 200,
+    "gold": "Baldur gets 5 x 5 = <<5*5=25>>25 liters of water in the morning.\nHe gets 6 x 5 = <<6*5=30>>30 liters of water in the afternoon.\nTherefore, the total liters of water he gets every day is 30 + 25 = <<30+25=55>>55.\n#### 55",
+    "lenient_pred": "55",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Determine the number of pails Baldur gets every day:**\n   - Morning: 5 pails\n   - Afternoon: 6 pails\n   - **Total pails per day:** \\( 5 + 6 = 11 \\) pails\n\n2. **Calculate the total liters of water per day:**\n   - Each pail contains 5 liters of water.\n   - **Total liters per day:** \\( 11 \\text{ pails} \\times 5 \\text{ liters/pail} = 55 \\text{ liters} \\)\n\n**Final Answer:** #### 55 ####"
+  },
+  {
+    "orig_idx": 1195,
+    "gold": "The number of people who came in at lunch is twice the number that came in at 10:00: 2 * 40 people = <<2*40=80>>80 people.\nAn additional 50 people * 3 = <<50*3=150>>150 people came into the restaurant by evening.\nThe total number of people who entered the restaurant was 80 people + 150 people + 50 people + 40 people = <<80+150+50+40=320>>320 people.\n#### 320",
+    "lenient_pred": "320",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Morning Enters:**\n   - 50 people entered the restaurant in the morning.\n\n2. **10:00 Enters:**\n   - 40 more people entered the restaurant.\n   - Total people at 10:00 = 50 (morning) + 40 (10:00) = 90 people.\n\n3. **After 10:00:**\n   - Twice the number of people who entered at 10:00 came in.\n   - Number of people who entered at 10:00 = 40.\n   - Twice the number = 2 * 40 = 80 people.\n   - Total people after 10:00 = 90 (before 10:00) + 80 (after 10:00) = 170 people.\n\n4. **By Evening:**\n   - An additional 3 times as many people as the number that came in first (50 people) entered the restaurant.\n   - Number of additional people = 3 * 50 = 150 people.\n   - Total people by evening = 170 (after 10:00) + 150 (by evening) = 320 people.\n\n**Final Answer:**\n#### 320 ####"
+  },
+  {
+    "orig_idx": 146,
+    "gold": "The first set had 500 pieces, and the second set had 3 times as many as the first set, so the second set has 500*3=<<500*3=1500>>1500 pieces\nThe third set had one-quarter of the 500 pieces, so that means it had 500*.25= <<500*.25=125>>125 pieces\nIn total, that means Johnny picked up 500 + 1500+ 125= <<500+1500+125=2125>>2125 blocks\n#### 2,125",
+    "lenient_pred": "2125",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Lego Boxed Set 1**:  \n   Johnny picked up all the toys from this set.  \n   Number of pieces: **500**\n\n2. **Lego Boxed Set 2**:  \n   This set has 3 times more pieces than the first set.  \n   Number of pieces: \\( 3 \\times 500 = 1500 \\)\n\n3. **Lego Boxed Set 3**:  \n   This set has \\( \\frac{1}{4} \\) the number of pieces of the first set.  \n   Number of pieces: \\( \\frac{1}{4} \\times 500 = 125 \\)\n\n4. **Total Number of Lego Pieces**:  \n   Add the number of pieces from all three sets:  \n   \\( 500 + 1500 + 125 = 2125 \\)\n\n#### Answer: #### 2125"
+  },
+  {
+    "orig_idx": 1090,
+    "gold": "The six-foot-tall first child is 12*6=<<6*12=72>>72 inches tall.\nThe second child is two inches taller than the first child, or 72+2=<<72+2=74>>74 inches tall.\nThe third child is 5 inches shorter than the second child, or 74-5=<<74-5=69>>69 inches tall.\nAnd the fourth child is three inches taller than the third child, or 69+3=<<69+3=72>>72 inches tall.\n#### 72",
+    "lenient_pred": "72",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **First child's height**:  \n   The first child is **6 feet** tall.  \n   Convert feet to inches:  \n   \\( 6 \\text{ feet} \\times 12 \\text{ inches/foot} = 72 \\text{ inches} \\)\n\n2. **Second child's height**:  \n   The second child is **2 inches** taller than the first child.  \n   \\( 72 \\text{ inches} + 2 \\text{ inches} = 74 \\text{ inches} \\)\n\n3. **Third child's height**:  \n   The third child is **5 inches** shorter than the second child.  \n   \\( 74 \\text{ inches} - 5 \\text{ inches} = 69 \\text{ inches} \\)\n\n4. **Fourth child's height**:  \n   The fourth child is **3 inches** taller than the third child.  \n   \\( 69 \\text{ inches} + 3 \\text{ inches} = 72 \\text{ inches} \\)\n\n**Final Answer:**  \n#### 72 ####"
+  },
+  {
+    "orig_idx": 1200,
+    "gold": "Let m be the number of mugs\n8+4*m=40\n4*m=40-8=32\n4m=<<32=32>>32\nm=<<8=8>>8\n#### 8",
+    "lenient_pred": "8",
+    "strict_correct": true,
+    "completion": "Let's solve the problem step by step.\n\n**Step 1:** Let \\( x \\) be the number of coffee mugs in the teacher\u2019s lounge.\n\n**Step 2:** According to the problem, eight more than four times the number of coffee mugs is 40. This can be written as the equation:\n\\[\n4x + 8 = 40\n\\]\n\n**Step 3:** Subtract 8 from both sides of the equation to isolate the term with \\( x \\):\n\\[\n4x = 40 - 8\n\\]\n\\[\n4x = 32\n\\]\n\n**Step 4:** Divide both sides by 4 to solve for \\( x \\):\n\\[\nx = \\frac{32}{4}\n\\]\n\\[\nx = 8\n\\]\n\n**Final Answer:**\n#### 8 ####"
+  },
+  {
+    "orig_idx": 866,
+    "gold": "Let x = the number of books Anne has.\nThen x + 25 + x + 12 + x = 85\n3x + 37 = 85\n3x = 48\nx = 48 / 3 = <<48/3=16>>16 books\nAnne has 12 fewer books than Fawn, so Fawn has 16 + 12 = 28 books.\n#### 28",
+    "lenient_pred": "28",
+    "strict_correct": false,
+    "completion": "Let's denote the number of books Anne has as \\( A \\).\n\nFrom the problem, we know:\n1. Sofie has 25 more books than Anne: \\( S = A + 25 \\)\n2. Anne has 12 fewer books than Fawn: \\( A = F - 12 \\)\n3. Together, they have 85 books: \\( S + A + F = 85 \\)\n\nWe can substitute the expressions for \\( S \\) and \\( A \\) in terms of \\( F \\) into the total equation:\n\n\\[\n(A + 25) + A + F = 85\n\\]\n\nSubstituting \\( A = F - 12 \\) into the equation:\n\n\\[\n((F - 12) + 25) + (F - 12) + F = 85\n\\]\n\nSimplify the equation:\n\n\\[\n(F + 13) + (F - 12) + F = 85\n\\]\n\nCombine like terms:\n\n\\[\n3F + 1 = 85\n\\]\n\nSubtract 1 from both sides:\n\n\\[\n3F = 84\n\\]\n\nDivide both sides by 3:\n\n\\[\nF = 28\n\\]\n\nSo, Fawn has \\(\\boxed{28}\\) books."
+  },
+  {
+    "orig_idx": 133,
+    "gold": "Walt\u2019s Tuesday walk was 4*6 = <<4*6=24>>24 miles.\nWalt\u2019s Monday and Tuesday walk were 4+24 = <<4+24=28>>28 miles combined.\nWalt\u2019s Wednesday walk was 41-28 = <<41-28=13>>13 miles.\n#### 13",
+    "lenient_pred": "13",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Monday**: Walt walked 4 miles.\n2. **Tuesday**: He walked 6 times as many miles as he walked on Monday.  \n   \\[\n   6 \\times 4 = 24 \\text{ miles}\n   \\]\n3. **Total for Monday and Tuesday**:  \n   \\[\n   4 + 24 = 28 \\text{ miles}\n   \\]\n4. **Total for Monday through Wednesday**: 41 miles.  \n   Let \\( W \\) be the miles Walt walked on Wednesday.  \n   \\[\n   28 + W = 41\n   \\]\n5. **Solve for \\( W \\)**:  \n   \\[\n   W = 41 - 28 = 13 \\text{ miles}\n   \\]\n\n### Final Answer: #### 13"
+  },
+  {
+    "orig_idx": 927,
+    "gold": "First find the number of calories in a mini cinnamon roll: 600 calories / 3 = <<600/3=200>>200 calories\nThen multiply that number by the number of mini cinnamon rolls: 200 calories/roll * 200 rolls = <<200*200=40000>>40000 calories\nThen find the number of calories in a mini blueberry muffin: 450 calories / 3 = <<450/3=150>>150 calories\nThen multiply that number by the number of mini blueberry muffins: 150 calories/muffin * 300 muffins = <<150*300=45000>>45000 calories\nThen add the number of calories from each type of pastry to find the total number of calories: 45000 calories + 40000 calories = <<45000+40000=85000>>85000 calories\n#### 85000",
+    "lenient_pred": "85000",
+    "strict_correct": true,
+    "completion": "To solve this problem, we need to calculate the total calories for both the mini cinnamon rolls and the mini blueberry muffins, taking into account that each mini pastry has 1/3rd of the calories of its normal counterpart.\n\n1. **Calculate the total calories for mini cinnamon rolls:**\n   - Each mini cinnamon roll has \\( \\frac{600}{3} = 200 \\) calories.\n   - Andrew bakes 200 mini cinnamon rolls.\n   - Total calories for mini cinnamon rolls: \\( 200 \\times 200 = 40,000 \\) calories.\n\n2. **Calculate the total calories for mini blueberry muffins:**\n   - Each mini blueberry muffin has \\( \\frac{450}{3} = 150 \\) calories.\n   - Andrew bakes 300 mini blueberry muffins.\n   - Total calories for mini blueberry muffins: \\( 300 \\times 150 = 45,000 \\) calories.\n\n3. **Calculate the total calories for all pastries:**\n   - Total calories = Calories for mini cinnamon rolls + Calories for mini blueberry muffins\n   - Total calories = \\( 40,000 + 45,000 = 85,000 \\) calories.\n\n#### 85000 ####\n\nAnswer: 85000"
+  },
+  {
+    "orig_idx": 664,
+    "gold": "He is in class for 4*2=<<4*2=8>>8 hours per week\nSo he takes classes for 8*6=<<8*6=48>>48 hours\nThat means he learned 48/1.5=<<48/1.5=32>>32 recipes\n#### 32",
+    "lenient_pred": "32",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Calculate the total number of class hours:**\n   - John attends the class 4 times per week.\n   - Each class lasts 2 hours.\n   - The class meets for 6 weeks.\n\n   \\[\n   \\text{Total class hours} = 4 \\, \\text{classes/week} \\times 2 \\, \\text{hours/class} \\times 6 \\, \\text{weeks} = 48 \\, \\text{hours}\n   \\]\n\n2. **Determine the number of recipes learned:**\n   - John learns a new recipe every 1.5 hours.\n\n   \\[\n   \\text{Number of recipes} = \\frac{48 \\, \\text{hours}}{1.5 \\, \\text{hours/recipe}} = 32 \\, \\text{recipes}\n   \\]\n\n### Final Answer:\n#### 32 ####"
+  },
+  {
+    "orig_idx": 45,
+    "gold": "If she wrote five articles on Monday, then on Tuesday she wrote 2/5* 5 = 2 more articles.\nThe total number of articles she wrote on Tuesday is 5+2 = <<5+2=7>>7\nOn Wednesday, the number of articles was twice the number she wrote on Tuesday, so it was 2*7 = <<2*7=14>>14 articles.\nOver the three days, she wrote 5+7 +14 = <<5+7+14=26>>26 articles.\nIf each article takes her 4 hours to research and write about, she spent 4*26 = <<4*26=104>>104 hours on all the articles.\n#### 104",
+    "lenient_pred": "104",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Monday:**\n   - Meredith wrote 5 articles.\n   - Time spent: \\( 5 \\times 4 = 20 \\) hours.\n\n2. **Tuesday:**\n   - She wrote \\( \\frac{2}{5} \\) times more articles than on Monday.\n   - Number of articles on Tuesday: \\( 5 + \\left(\\frac{2}{5} \\times 5\\right) = 5 + 2 = 7 \\) articles.\n   - Time spent: \\( 7 \\times 4 = 28 \\) hours.\n\n3. **Wednesday:**\n   - She wrote twice the number of articles she wrote on Tuesday.\n   - Number of articles on Wednesday: \\( 2 \\times 7 = 14 \\) articles.\n   - Time spent: \\( 14 \\times 4 = 56 \\) hours.\n\n4. **Total Hours:**\n   - Sum of hours from all three days: \\( 20 + 28 + 56 = 104 \\) hours.\n\n#### 104 ####"
+  },
+  {
+    "orig_idx": 43,
+    "gold": "If the total calorie target is 2000 and I have consumed 1800 calories then I have 2000-1800 = <<2000-1800=200>>200 calories left to eat\nIf each serving of chips has 250 calories and I only have 200 calories left to eat, then I can only eat 200/250 of a serving = 4/5 of a serving\nWe also know that a 300g bag of chips has 5 servings, hence each serving has 300g/5 = <<300/5=60>>60 grams\nIf I can only eat 4/5 of a serving, then I can eat only 60g * 4/5 = 240g/5 = 48 grams\n#### 48",
+    "lenient_pred": "48",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Determine the total calories in the bag:**\n   - The bag contains 5 servings.\n   - Each serving has 250 calories.\n   - Total calories in the bag: \\( 5 \\times 250 = 1250 \\) calories.\n\n2. **Determine the calories per gram of chips:**\n   - A 300g bag has 1250 calories.\n   - Calories per gram: \\( \\frac{1250}{300} \\approx 4.1667 \\) calories per gram.\n\n3. **Calculate the remaining calories to reach the daily target:**\n   - Daily calorie target: 2000 calories.\n   - Calories already consumed: 1800 calories.\n   - Remaining calories needed: \\( 2000 - 1800 = 200 \\) calories.\n\n4. **Determine how many grams can be consumed without exceeding the calorie limit:**\n   - Remaining calories needed: 200 calories.\n   - Calories per gram: 4.1667 calories per gram.\n   - Grams that can be consumed: \\( \\frac{200}{4.1667} \\approx 48 \\) grams.\n\n### Final Answer:\n#### 48"
+  },
+  {
+    "orig_idx": 139,
+    "gold": "Four times the number of blue gumballs is 12*4=<<12*4=48>>48 gumballs\nThere are 48+22=<<48+22=70>>70 pink gumballs\n#### 70",
+    "lenient_pred": "70",
+    "strict_correct": false,
+    "completion": "To solve this problem, we can set up an equation based on the information given.\n\nLet:\n- \\( P \\) = number of pink gumballs\n- \\( B \\) = number of blue gumballs\n\nWe are given:\n1. There are 22 more than four times the number of pink gumballs as there are blue gumballs.\n2. There are 12 blue gumballs.\n\nFirst, translate the first statement into an equation:\n\\[\nP = 4B + 22\n\\]\n\nWe know that \\( B = 12 \\), so substitute this value into the equation:\n\\[\nP = 4(12) + 22\n\\]\n\nNow, perform the calculations:\n\\[\nP = 48 + 22\n\\]\n\\[\nP = 70\n\\]\n\nSo, the number of pink gumballs is:\n\\[\n\\boxed{70}\n\\]"
+  },
+  {
+    "orig_idx": 326,
+    "gold": "There were 20 - 8 = <<20-8=12>>12 people on the bus before 8 people got in at the second stop.\nThere were a total of 12 + 7 =<<12+7=19>>19 people at the second stop before 7 people went down.\nSo, 19 - 5 = <<19-5=14>>14 people got on the bus at the terminal.\n#### 14",
+    "lenient_pred": "14",
+    "strict_correct": true,
+    "completion": "Let's denote the number of people who got on the bus at the terminal as \\( x \\).\n\n1. **First Bus Stop:**\n   - \\( 5 \\) more people got on the bus.\n   - Total people after the first bus stop: \\( x + 5 \\).\n\n2. **Second Bus Stop:**\n   - \\( 7 \\) people got off the bus.\n   - \\( 8 \\) more people got on the bus.\n   - Total people after the second bus stop: \\( (x + 5) - 7 + 8 = x + 6 \\).\n\n3. **Third Bus Stop:**\n   - A total of \\( 20 \\) people were heading to the third stop.\n   - This means that after the second bus stop, the number of people on the bus is \\( 20 \\).\n   - So, \\( x + 6 = 20 \\).\n\n4. **Solving for \\( x \\):**\n   \\[\n   x + 6 = 20 \\\\\n   x = 20 - 6 \\\\\n   x = 14\n   \\]\n\n### Final Answer:\n#### 14 ####"
+  },
+  {
+    "orig_idx": 339,
+    "gold": "There are 60*(2/3)=<<60*(2/3)=40>>40 chickens.\nThere are 60-40=<<60-40=20>>20 cows.\nThe chickens have 40*2=<<40*2=80>>80 legs.\nThe cows have 20*4=<<20*4=80>>80 legs.\nThey have 80+80=<<80+80=160>>160 legs altogether.\n#### 160",
+    "lenient_pred": "160",
+    "strict_correct": true,
+    "completion": "Let's define the variables first:\n- Let \\( c \\) represent the number of cows.\n- Since Farmer Brown has twice as many chickens as cows, the number of chickens is \\( 2c \\).\n\nWe know that the total number of animals is 60:\n\\[ c + 2c = 60 \\]\n\nCombine like terms:\n\\[ 3c = 60 \\]\n\nSolve for \\( c \\):\n\\[ c = \\frac{60}{3} = 20 \\]\n\nSo, the number of cows is 20, and the number of chickens is:\n\\[ 2c = 2 \\times 20 = 40 \\]\n\nNow, calculate the total number of legs:\n- Each cow has 4 legs, so the total legs from cows is \\( 20 \\times 4 = 80 \\).\n- Each chicken has 2 legs, so the total legs from chickens is \\( 40 \\times 2 = 80 \\).\n\nAdd the legs together:\n\\[ 80 + 80 = 160 \\]\n\n#### 160 ####"
+  },
+  {
+    "orig_idx": 806,
+    "gold": "First find the pass rate for the fourth graders: 40 students / 100 students = <<40/100=.4>>.4\nThen double that to find the pass rate for the fifth graders: .4 * 2 = <<.4*2=.8>>.8\nThen multiply the fifth graders' pass rate by the number of fifth graders to find the total number of fifth graders who passed: .8 * 400 fifth graders = <<.8*400=320>>320 fifth graders\nNow add up the number of passing students from each grade to find to find the total number of passing students: 320 students + 40 students + 340 students = <<320+40+340=700>>700 students\nAdd up the total number of students in each grade to find the total number of students: 400 students + 100 students + 500 students = <<400+100+500=1000>>1000 students\nFinally, divide the number of passing students by the total number of students and multiply by 100% to find the total number who passed: 700 students / 1000 students * 100% = 70%\n#### 70",
+    "lenient_pred": "70",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step to find the overall pass rate of Herbert Hoover Elementary School.\n\n1. **Third Graders:**\n   - Total number of third-graders: 500\n   - Number of third-graders who passed: 340\n   - Pass rate for third-graders: \\( \\frac{340}{500} = 0.68 \\) or 68%\n\n2. **Fourth Graders:**\n   - Total number of fourth-graders: 100\n   - Number of fourth-graders who passed: 40\n   - Pass rate for fourth-graders: \\( \\frac{40}{100} = 0.40 \\) or 40%\n\n3. **Fifth Graders:**\n   - Total number of fifth-graders: 400\n   - Pass rate for fourth-graders is 40%, so the pass rate for fifth-graders is twice that: \\( 2 \\times 0.40 = 0.80 \\) or 80%\n   - Number of fifth-graders who passed: \\( 400 \\times 0.80 = 320 \\)\n\n4. **Overall Pass Rate:**\n   - Total number of students: \\( 500 + 100 + 400 = 1000 \\)\n   - Total number of students who passed: \\( 340 + 40 + 320 = 700 \\)\n   - Overall pass rate: \\( \\frac{700}{1000} = 0.70 \\) or 70%\n\n### Final Answer:\n#### 70 ####"
+  },
+  {
+    "orig_idx": 940,
+    "gold": "Each school can have up to 8 students in 7 rows for a total of 8*7 = <<8*7=56>>56 students\nThere are 5 different schools that can bring a total of 5*56 = <<5*56=280>>280 students\n#### 280",
+    "lenient_pred": "280",
+    "strict_correct": true,
+    "completion": "To determine the total number of children in the drill, we need to multiply the number of children in each row by the number of rows and then by the number of different schools.\n\n1. **Number of children in each row**: 8\n2. **Number of rows**: 7\n3. **Number of different schools**: 5\n\nNow, multiply these numbers together:\n\n\\[\n\\text{Total number of children} = \\text{Number of children per row} \\times \\text{Number of rows} \\times \\text{Number of different schools}\n\\]\n\n\\[\n\\text{Total number of children} = 8 \\times 7 \\times 5\n\\]\n\nFirst, multiply the number of children per row by the number of rows:\n\n\\[\n8 \\times 7 = 56\n\\]\n\nNext, multiply the result by the number of different schools:\n\n\\[\n56 \\times 5 = 280\n\\]\n\nSo, the total number of children in the drill is:\n\n#### 280 ####"
+  },
+  {
+    "orig_idx": 40,
+    "gold": "Ben\u2019s iPhone is 1*2 = <<1*2=2>>2 years old.\nBrandon\u2019s iPhone is 4*2 = <<4*2=8>>8 years old.\n#### 8",
+    "lenient_pred": "8",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Suzy\u2019s iPhone age**:  \n   Suzy\u2019s iPhone is 1 year old.  \n   \\( S = 1 \\)\n\n2. **Ben\u2019s iPhone age**:  \n   Ben\u2019s iPhone is two times older than Suzy\u2019s iPhone.  \n   Since Suzy\u2019s iPhone is 1 year old, Ben\u2019s iPhone is:  \n   \\( B = 2 \\times S = 2 \\times 1 = 2 \\) years old.\n\n3. **Brandon\u2019s iPhone age**:  \n   Brandon\u2019s iPhone is four times as old as Ben\u2019s iPhone.  \n   Since Ben\u2019s iPhone is 2 years old, Brandon\u2019s iPhone is:  \n   \\( D = 4 \\times B = 4 \\times 2 = 8 \\) years old.\n\n### Final Answer: #### 8 ####"
+  },
+  {
+    "orig_idx": 885,
+    "gold": "125*2 = <<125*2=250>>250 chimichangas are made on Friday.\nIn those three days 125+125+250 = <<125+125+250=500>>500 chimichangas are made.\n#### 500",
+    "lenient_pred": "500",
+    "strict_correct": true,
+    "completion": "To find the total number of chimichangas made on Tuesdays, Wednesdays, and Fridays, we need to calculate the number of chimichangas made each day and then sum them up.\n\n1. **Tuesdays**:  \n   The shop makes **125** chimichangas.\n\n2. **Wednesdays**:  \n   The shop makes **125** chimichangas.\n\n3. **Fridays**:  \n   The shop makes twice as many chimichangas as on Tuesdays and Wednesdays.  \n   \\( 2 \\times 125 = 250 \\) chimichangas.\n\n4. **Total chimichangas**:  \n   Add the number of chimichangas made on each day:  \n   \\( 125 \\) (Tuesdays) \\( + 125 \\) (Wednesdays) \\( + 250 \\) (Fridays) \\( = 500 \\) chimichangas.\n\n### Final Answer: #### 500"
+  },
+  {
+    "orig_idx": 291,
+    "gold": "Each packet contains 5 chocolate bars so 8 packets contain a total of 8*5 = <<8*5=40>>40 bars\nEach adult gets 6 bars so 4 adults will get 6*4 = <<6*4=24>>24 bars in total\nThere are now 40-24 = <<40-24=16>>16 bars left\n16 bars are shared equally among 8 children, so each child will get 16/8 = <<16/8=2>>2 bars\n#### 2",
+    "lenient_pred": "2",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Calculate the total number of chocolate bars:**\n   - Each packet contains 5 chocolate bars.\n   - There are 8 packets.\n   \\[\n   \\text{Total chocolate bars} = 8 \\text{ packets} \\times 5 \\text{ bars/packet} = 40 \\text{ bars}\n   \\]\n\n2. **Calculate the total number of chocolate bars distributed to adults:**\n   - There are 4 adults.\n   - Each adult gets 6 chocolate bars.\n   \\[\n   \\text{Chocolate bars for adults} = 4 \\text{ adults} \\times 6 \\text{ bars/adult} = 24 \\text{ bars}\n   \\]\n\n3. **Calculate the remaining chocolate bars for children:**\n   \\[\n   \\text{Remaining chocolate bars} = \\text{Total chocolate bars} - \\text{Chocolate bars for adults} = 40 \\text{ bars} - 24 \\text{ bars} = 16 \\text{ bars}\n   \\]\n\n4. **Calculate the number of chocolate bars each child will get:**\n   - There are 8 children.\n   \\[\n   \\text{Chocolate bars per child} = \\frac{16 \\text{ bars}}{8 \\text{ children}} = 2 \\text{ bars/child}\n   \\]\n\n**Final Answer:**\n#### 2 ####"
+  },
+  {
+    "orig_idx": 1146,
+    "gold": "He can buy 20 rocks because 100 / 5 = <<100/5=20>>20\nHe sells 12 of these rocks because 20 x .6 = <<20*.6=12>>12\nHe makes $84 selling these because 12 x 7 = <<12*7=84>>84\nHe lost $16 on his business because 100 - 84 = <<100-84=16>>16\n#### 16",
+    "lenient_pred": "16",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Determine the number of rocks Adam can buy:**\n   - Adam has $100.\n   - Each rock costs $5.\n   - Number of rocks = Total money / Cost per rock = $100 / $5 = 20 rocks.\n\n2. **Determine the total revenue from selling the rocks:**\n   - Adam sells 60% of his inventory.\n   - Number of rocks sold = 60% of 20 = 0.60 * 20 = 12 rocks.\n   - Revenue = Number of rocks sold * Selling price per rock = 12 * $7 = $84.\n\n3. **Calculate the total cost of the rocks:**\n   - Total cost = Number of rocks * Cost per rock = 20 * $5 = $100.\n\n4. **Determine the loss:**\n   - Loss = Total cost - Revenue = $100 - $84 = $16.\n\n#### Final Answer: #### 16"
+  },
+  {
+    "orig_idx": 1037,
+    "gold": "The cost for buying 2 pounds of parmesan cheese is $11 x 2 = $<<11*2=22>>22.\nThe cost for buying 3 pounds of mozzarella cheese is $6 x 3 = $<<6*3=18>>18.\nThe total amount spent for the 2 kinds of cheese is $22 + $18 = $<<22+18=40>>40.\nSo, Amor still has $50 - $40 = $<<50-40=10>>10 left to buy for meat.\n#### 10",
+    "lenient_pred": "10",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Calculate the cost of Parmesan cheese:**\n   - Price per pound of Parmesan cheese = $11\n   - Amount of Parmesan cheese purchased = 2 pounds\n   - Total cost of Parmesan cheese = 2 * $11 = $22\n\n2. **Calculate the cost of mozzarella cheese:**\n   - Price per pound of mozzarella cheese = $6\n   - Amount of mozzarella cheese purchased = 3 pounds\n   - Total cost of mozzarella cheese = 3 * $6 = $18\n\n3. **Calculate the total cost of cheese:**\n   - Total cost = Cost of Parmesan + Cost of mozzarella\n   - Total cost = $22 + $18 = $40\n\n4. **Calculate the remaining money:**\n   - Initial amount of money = $50\n   - Total cost of cheese = $40\n   - Remaining money = $50 - $40 = $10\n\n#### 10 ####"
+  },
+  {
+    "orig_idx": 1125,
+    "gold": "He bought 3*10=<<3*10=30>>30 ounces of M&M\nThat means he got 30*30=<<30*30=900>>900 M&Ms\nSo he can make 900/10=<<900/10=90>>90 bags\n#### 90",
+    "lenient_pred": "90",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Calculate the total weight of the M&Ms:**\n   - John buys 3 large bags.\n   - Each large bag weighs 10 ounces.\n   - Total weight = 3 bags \u00d7 10 ounces/bag = 30 ounces.\n\n2. **Determine the total number of M&Ms:**\n   - 1 ounce of M&Ms has 30 M&Ms.\n   - Total M&Ms = 30 ounces \u00d7 30 M&Ms/ounce = 900 M&Ms.\n\n3. **Calculate the number of small bags:**\n   - John puts 10 M&Ms in each small bag.\n   - Number of small bags = Total M&Ms \u00f7 M&Ms per small bag = 900 M&Ms \u00f7 10 M&Ms/bag = 90 small bags.\n\nFinal Answer: #### 90"
+  },
+  {
+    "orig_idx": 866,
+    "gold": "Let x = the number of books Anne has.\nThen x + 25 + x + 12 + x = 85\n3x + 37 = 85\n3x = 48\nx = 48 / 3 = <<48/3=16>>16 books\nAnne has 12 fewer books than Fawn, so Fawn has 16 + 12 = 28 books.\n#### 28",
+    "lenient_pred": "28",
+    "strict_correct": false,
+    "completion": "Let's denote the number of books Anne has as \\( A \\).\n\nAccording to the problem:\n- Sofie has 25 more books than Anne, so Sofie has \\( A + 25 \\) books.\n- Anne has 12 fewer books than Fawn, so Fawn has \\( A + 12 \\) books.\n\nTogether, they have 85 books, so we can write the equation:\n\\[ (A + 25) + A + (A + 12) = 85 \\]\n\nSimplify the equation:\n\\[ 3A + 37 = 85 \\]\n\nSubtract 37 from both sides:\n\\[ 3A = 48 \\]\n\nDivide both sides by 3:\n\\[ A = 16 \\]\n\nNow, substitute \\( A = 16 \\) back into the expressions for Sofie and Fawn:\n- Sofie has \\( 16 + 25 = 41 \\) books.\n- Fawn has \\( 16 + 12 = 28 \\) books.\n\nSo, Fawn has \\(\\boxed{28}\\) books."
+  }
+]

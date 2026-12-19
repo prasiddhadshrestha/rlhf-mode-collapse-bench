@@ -1,0 +1,212 @@
+[
+  {
+    "orig_idx": 1023,
+    "gold": "The number of sandwiches they eat in one day is 5 + 4 + 2 = <<5+4+2=11>>11 sandwiches.\nThe number of sandwiches they eat in a week is 11 * 7 = <<11*7=77>>77 sandwiches.\n#### 77",
+    "lenient_pred": "77",
+    "strict_correct": true,
+    "completion": "1. Calculate the total number of sandwiches the man eats in one day:\n   - The man eats 5 sandwiches per day.\n\n2. Calculate the total number of sandwiches the wife eats in one day:\n   - The wife eats 4 sandwiches per day.\n\n3. Calculate the total number of sandwiches the son eats in one day:\n   - The son eats 2 sandwiches per day.\n\n4. Add the daily consumption of all family members to find the total number of sandwiches eaten by the family in one day:\n   - Total per day = 5 (man) + 4 (wife) + 2 (son) = 11 sandwiches.\n\n5. Calculate the total number of sandwiches eaten by the family in one week:\n   - There are 7 days in a week, so multiply the daily total by 7:\n   - Total per week = 11 (per day) \u00d7 7 (days) = 77 sandwiches.\n\nFinal Answer:\n#### 77"
+  },
+  {
+    "orig_idx": 161,
+    "gold": "Locsin caught 10 - 5 = <<10-5=5>>5 starfishes.\nThey caught 10 + 5 = <<10+5=15>>15 starfishes.\nLocsin caught 6 - 3 = <<6-3=3>>3 seahorses\nThey caught 6 + 3 = <<6+3=9>>9 seahorses\nLocsin caught 3 + 2 = <<3+2=5>>5 clownfish.\nSo, they caught 3 + 5 = <<3+5=8>>8 clownfish.\nTherefore, Anakin and Locsin were able to catch a total of 15 + 9 + 8 = <<15+9+8=32>>32 fish.\n#### 32",
+    "lenient_pred": "32",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step.\n\n### Step 1: Determine how many fish Anakin caught.\nAnakin caught:\n- 10 starfish\n- 6 sea horses\n- 3 clownfish\n\n### Step 2: Determine how many fish Locsin caught.\nLocsin caught:\n- 5 fewer starfish than Anakin: \\(10 - 5 = 5\\) starfish\n- 3 fewer sea horses than Anakin: \\(6 - 3 = 3\\) sea horses\n- 2 more clownfish than Anakin: \\(3 + 2 = 5\\) clownfish\n\n### Step 3: Calculate the total number of fish caught by Anakin.\n\\[\n10 \\text{ (starfish)} + 6 \\text{ (sea horses)} + 3 \\text{ (clownfish)} = 19 \\text{ fish}\n\\]\n\n### Step 4: Calculate the total number of fish caught by Locsin.\n\\[\n5 \\text{ (starfish)} + 3 \\text{ (sea horses)} + 5 \\text{ (clownfish)} = 13 \\text{ fish}\n\\]\n\n### Step 5: Calculate the total number of fish caught by both Anakin and Locsin.\n\\[\n19 \\text{ (Anakin)} + 13 \\text{ (Locsin)} = 32 \\text{ fish}\n\\]\n\n### Final Answer:\n\\[\n\\boxed{32}\n\\]"
+  },
+  {
+    "orig_idx": 36,
+    "gold": "He eats 2 yogurts a day so over 30 days he will need 2*30 = <<2*30=60>>60 yogurts\nThe yogurt is sold as 4 units for $5.00 and he needs 60 yogurts so that\u2019s 60/4 = <<60/4=15>>15 4-packs\nEach 4-pack is $5.00 and he needs 15 4-packs so he will spend $5*15 = $<<5*15=75.00>>75.00 on yogurt\n#### 75",
+    "lenient_pred": "75",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Determine the cost per yogurt:**\n   - The sale offers 4 yogurts for $5.00.\n   - Cost per yogurt = $5.00 / 4 = $1.25.\n\n2. **Calculate the total number of yogurts Terry eats in 30 days:**\n   - Terry eats 2 yogurts a day.\n   - Total yogurts in 30 days = 2 yogurts/day * 30 days = 60 yogurts.\n\n3. **Calculate the total cost for 60 yogurts:**\n   - Total cost = Number of yogurts * Cost per yogurt.\n   - Total cost = 60 yogurts * $1.25/yogurt = $75.00.\n\n#### Final Answer:\n#### $75.00"
+  },
+  {
+    "orig_idx": 1208,
+    "gold": "Trinity sells magazines at 11/8*$72=$<<11/8*72=99>>99.\nIf she bought the magazines at $72, she makes a profit of $99-$72=$27\n#### 27",
+    "lenient_pred": "27",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to follow these steps:\n\n1. **Determine the selling price:**\n   \n   Trinity sells the magazines at \\( \\frac{11}{8} \\) of the price she bought them for. She bought the magazines at $72.\n\n   \\[\n   \\text{Selling Price} = \\frac{11}{8} \\times 72\n   \\]\n\n2. **Calculate the selling price:**\n   \n   \\[\n   \\text{Selling Price} = \\frac{11 \\times 72}{8} = \\frac{792}{8} = 99\n   \\]\n\n3. **Calculate the profit:**\n   \n   Profit is the difference between the selling price and the cost price.\n\n   \\[\n   \\text{Profit} = \\text{Selling Price} - \\text{Cost Price} = 99 - 72 = 27\n   \\]\n\n4. **Final Answer:**\n\n   \\[\n   \\boxed{27}\n   \\]"
+  },
+  {
+    "orig_idx": 432,
+    "gold": "Prince Arthur slew three-quarters as many dragons as Prince Thaddeus, or 100*(3/4)=<<100*(3/4)=75>>75 dragons.\nPrince Walter slew twice as many dragons as Prince Arthur, or 2*75=<<2*75=150>>150 dragons.\nPrince Bruce slew one-fifth as many dragons as Prince Walter, or 150/5=<<150/5=30>>30 dragons.\n#### 30",
+    "lenient_pred": "30",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step:\n\n1. **Prince Thaddeus** slew 100 dragons.\n   \n2. **Prince Arthur** slew three quarters as many dragons as Prince Thaddeus.\n   \\[\n   \\text{Dragons slayed by Arthur} = \\frac{3}{4} \\times 100 = 75\n   \\]\n\n3. **Prince Walter** slew twice as many dragons as Prince Arthur.\n   \\[\n   \\text{Dragons slayed by Walter} = 2 \\times 75 = 150\n   \\]\n\n4. **Prince Bruce** slew one-fifth as many dragons as Prince Walter.\n   \\[\n   \\text{Dragons slayed by Bruce} = \\frac{1}{5} \\times 150 = 30\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{30}\n\\]"
+  },
+  {
+    "orig_idx": 365,
+    "gold": "There are 6 girls x 2 boys/girl = <<6*2=12>>12 boys in the park.\nIn total there are 6 girls + 12 boys = <<6+12=18>>18 kids in the park\n#### 18",
+    "lenient_pred": "18",
+    "strict_correct": false,
+    "completion": "### Step 1: Identify the given information\n- There are **6 girls** in the park.\n- There are **twice the number of boys** in the park.\n\n### Step 2: Determine the number of boys\nSince there are twice the number of boys as girls:\n\\[\n\\text{Number of boys} = 2 \\times \\text{Number of girls} = 2 \\times 6 = 12\n\\]\n\n### Step 3: Calculate the total number of kids\nAdd the number of girls and boys to find the total number of kids:\n\\[\n\\text{Total number of kids} = \\text{Number of girls} + \\text{Number of boys} = 6 + 12 = 18\n\\]\n\n### Final Answer\n\\[\n\\boxed{18}\n\\]"
+  },
+  {
+    "orig_idx": 333,
+    "gold": "Furniture United's offer is 1,350 + (6 *350) = $<<1350+(6*350)=3450>>3,450\nCozy Homes's offer is 1,100 + (9 * 250) = $<<1100+9*250=3350>>3,350\nThe difference is 3,450 \u2013 3,350 = $<<3450-3350=100>>100\n#### 100",
+    "lenient_pred": "100",
+    "strict_correct": false,
+    "completion": "Let's break down the costs for both offers step by step.\n\n### Furniture United's Offer:\n- **Advance Payment:** \\$1,350\n- **Monthly Installments:** 6 payments of \\$350 each\n\n**Calculation:**\n\\[\n\\text{Total Installments} = 6 \\times \\$350 = \\$2,100\n\\]\n\\[\n\\text{Total Cost} = \\$1,350 + \\$2,100 = \\$3,450\n\\]\n\n### Cozy Homes' Offer:\n- **Advance Payment:** \\$1,100\n- **Monthly Installments:** 9 payments of \\$250 each\n\n**Calculation:**\n\\[\n\\text{Total Installments} = 9 \\times \\$250 = \\$2,250\n\\]\n\\[\n\\text{Total Cost} = \\$1,100 + \\$2,250 = \\$3,350\n\\]\n\n### Cost Difference:\n\\[\n\\text{Difference} = \\$3,450 - \\$3,350 = \\$100\n\\]\n\n#### Final Answer:\n\\[\n\\boxed{100}\n\\]"
+  },
+  {
+    "orig_idx": 200,
+    "gold": "Baldur gets 5 x 5 = <<5*5=25>>25 liters of water in the morning.\nHe gets 6 x 5 = <<6*5=30>>30 liters of water in the afternoon.\nTherefore, the total liters of water he gets every day is 30 + 25 = <<30+25=55>>55.\n#### 55",
+    "lenient_pred": "55",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Determine the number of pails Baldur gets every day:**\n   - **Morning:** 5 pails\n   - **Afternoon:** 6 pails\n   - **Total pails per day:** \\(5 + 6 = 11\\) pails\n\n2. **Calculate the total liters of water per day:**\n   - **Liters per pail:** 5 liters\n   - **Total liters per day:** \\(11 \\text{ pails} \\times 5 \\text{ liters/pail} = 55\\) liters\n\n### Final Answer:\n#### 55"
+  },
+  {
+    "orig_idx": 1206,
+    "gold": "His loan is worth 250,000*.4=$<<250000*.4=100000>>100,000\nThat means he uses 100,000*.6=$<<100000*.6=60000>>60,000 to pay off debts\nSo he has 100,000-60,000=$<<100000-60000=40000>>40,000 leftover\n#### 40,000",
+    "lenient_pred": "40000",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step.\n\n1. **Determine the loan amount:**\n   - John's house is worth $250,000.\n   - He gets a loan worth 40% of that.\n   \n   \\[\n   \\text{Loan Amount} = 250,000 \\times 0.40 = 100,000\n   \\]\n\n2. **Determine the amount used to pay off debts:**\n   - John uses 60% of the loan amount to pay off his debts.\n   \n   \\[\n   \\text{Debt Payment} = 100,000 \\times 0.60 = 60,000\n   \\]\n\n3. **Calculate the leftover money after paying off debts:**\n   \n   \\[\n   \\text{Leftover Money} = \\text{Loan Amount} - \\text{Debt Payment} = 100,000 - 60,000 = 40,000\n   \\]\n\n**Final Answer:**\n\n\\[\n\\boxed{40000}\n\\]"
+  },
+  {
+    "orig_idx": 148,
+    "gold": "The total cost of the tickets is 12+10=<<12+10=22>>22 dollars.\nBrittany's mom gave the cashier 22+8=<<22+8=30>>30 dollars.\n#### 30",
+    "lenient_pred": "30",
+    "strict_correct": true,
+    "completion": "1. The cost of an adult ticket is $12, and Brittany's mom bought one adult ticket.\n2. The cost of a child ticket is $10, and Brittany's mom bought one child ticket.\n3. Therefore, the total amount spent is $12 (adult ticket) + $10 (child ticket) = $22.\n4. Brittany's mom received $8 in change, so the total amount she gave the cashier is $22 (total spent) + $8 (change) = $30.\n5. The final numeric answer is #### 30. ####"
+  },
+  {
+    "orig_idx": 1099,
+    "gold": "First find the ride length of the biggest slide: 300 feet / 60 feet/minute = <<300/60=5>>5 minutes\nThen find the ride length of the second biggest slide: 240 feet / 80 feet/minute = <<240/80=3>>3 minutes\nThen subtract the ride length of the second longest slide from the longest slide to find the difference: 5 minutes - 3 minutes = <<5-3=2>>2 minutes\n#### 2",
+    "lenient_pred": "2",
+    "strict_correct": true,
+    "completion": "Let's solve the problem step by step.\n\n### Step 1: Calculate the time taken to slide down the biggest slide\nThe biggest waterslide is **300 feet** long, and people slide down at **60 feet/minute**.  \nTime taken = Distance / Speed  \nTime for biggest slide = 300 feet / 60 feet/minute = **5 minutes**\n\n### Step 2: Calculate the time taken to slide down the second biggest slide\nThe second biggest waterslide is **240 feet** long, and people slide down at **80 feet/minute**.  \nTime taken = Distance / Speed  \nTime for second biggest slide = 240 feet / 80 feet/minute = **3 minutes**\n\n### Step 3: Find the difference in time\nDifference in time = Time for biggest slide - Time for second biggest slide  \nDifference in time = 5 minutes - 3 minutes = **2 minutes**\n\n### Final Answer:\n#### 2"
+  },
+  {
+    "orig_idx": 1208,
+    "gold": "Trinity sells magazines at 11/8*$72=$<<11/8*72=99>>99.\nIf she bought the magazines at $72, she makes a profit of $99-$72=$27\n#### 27",
+    "lenient_pred": "27",
+    "strict_correct": false,
+    "completion": "To determine Trinity's profit, we need to follow these steps:\n\n1. **Determine the selling price:**\n   \n   Trinity sells magazines at \\(\\frac{11}{8}\\) of the price she bought them. She bought the magazines at $72.\n\n   \\[\n   \\text{Selling Price} = \\frac{11}{8} \\times 72\n   \\]\n\n2. **Calculate the selling price:**\n   \n   \\[\n   \\text{Selling Price} = \\frac{11}{8} \\times 72 = 11 \\times 9 = 99\n   \\]\n\n3. **Calculate the profit:**\n   \n   Profit is the difference between the selling price and the cost price.\n\n   \\[\n   \\text{Profit} = \\text{Selling Price} - \\text{Cost Price} = 99 - 72 = 27\n   \\]\n\n**Final Answer:**\n\n\\(\\boxed{27}\\)"
+  },
+  {
+    "orig_idx": 873,
+    "gold": "David paid 16 * 0.03 = $<<16*0.03=0.48>>0.48 for the bolts.\nDavid has $12.48 - $0.48 = $12 left.\n#### 12",
+    "lenient_pred": "12",
+    "strict_correct": false,
+    "completion": "To determine how much money David has left after purchasing the bolts, we need to follow these steps:\n\n1. Calculate the total cost of the 16 bolts.\n2. Subtract the total cost from David's initial amount of money.\n\nLet's start with the first step:\n\n1. Calculate the total cost of the 16 bolts:\n   - Each bolt costs $0.03.\n   - David wants to buy 16 bolts.\n   - Therefore, the total cost is:\n     \\[\n     \\text{Total cost} = 16 \\times 0.03\n     \\]\n\n2. Perform the multiplication:\n   \\[\n   16 \\times 0.03 = 16 \\times \\frac{3}{100} = \\frac{16 \\times 3}{100} = \\frac{48}{100} = 0.48\n   \\]\n\nSo, the total cost of the 16 bolts is $0.48.\n\nNext, we subtract this total cost from David's initial amount of money:\n\n3. Subtract the total cost from David's initial amount:\n   - David initially has $12.48.\n   - The total cost of the bolts is $0.48.\n   - Therefore, the amount of money left is:\n     \\[\n     \\text{Money left} = 12.48 - 0.48\n     \\]\n\n4. Perform the subtraction:\n   \\[\n   12.48 - 0.48 = 12.00\n   \\]\n\nSo, after paying for the bolts, David has \\(\\boxed{12.00}\\) dollars left."
+  },
+  {
+    "orig_idx": 135,
+    "gold": "If Brian previously had 20 video games but lost 5, that means he now has 20-5=<<20-5=15>>15 video games\nBrian has 15 video games, so if Bobby has 5 fewer than 3 times as many as Brian does we must first perform 15*3=45\nWe then subtract 5 from the previous total for 45-5=40 games in total.\n#### 40",
+    "lenient_pred": "40",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Determine the number of video games Brian has after losing some:**\n   \n   - **Initial number of video games Brian has:** 20\n   - **Number of video games lost:** 5\n   \n   \\[\n   \\text{Brian's final number of video games} = 20 - 5 = 15\n   \\]\n\n2. **Calculate the number of video games Bobby has:**\n   \n   - **Bobby has 5 fewer than 3 times as many video games as Brian does after the loss.**\n   \n   Let \\( B \\) be the number of video games Brian has after the loss.\n   \n   \\[\n   \\text{Bobby's number of video games} = 3 \\times B - 5\n   \\]\n   \n   Substitute \\( B = 15 \\):\n   \n   \\[\n   \\text{Bobby's number of video games} = 3 \\times 15 - 5 = 45 - 5 = 40\n   \\]\n\n3. **Final Answer:**\n\n   \\[\n   \\boxed{40}\n   \\]"
+  },
+  {
+    "orig_idx": 929,
+    "gold": "The bus traveled 60 miles per hour * 5 hours = <<60*5=300>>300 miles.\nThe car traveled 30 miles per hour * 8 hours = <<30*8=240>>240 miles.\nSo, the bus went 300 - 240 = <<300-240=60>>60 miles farther than the car.\n#### 60",
+    "lenient_pred": "60",
+    "strict_correct": false,
+    "completion": "To determine how much farther the bus traveled compared to the car, we'll follow these steps:\n\n1. **Calculate the distance traveled by the bus:**\n   \n   The bus travels at a speed of 60 miles per hour for 5 hours.\n   \n   \\[\n   \\text{Distance}_{\\text{bus}} = \\text{Speed}_{\\text{bus}} \\times \\text{Time}_{\\text{bus}} = 60 \\, \\text{mph} \\times 5 \\, \\text{hours} = 300 \\, \\text{miles}\n   \\]\n\n2. **Calculate the distance traveled by the car:**\n   \n   The car travels at a speed of 30 miles per hour for 8 hours.\n   \n   \\[\n   \\text{Distance}_{\\text{car}} = \\text{Speed}_{\\text{car}} \\times \\text{Time}_{\\text{car}} = 30 \\, \\text{mph} \\times 8 \\, \\text{hours} = 240 \\, \\text{miles}\n   \\]\n\n3. **Determine the difference in distance:**\n   \n   Subtract the distance traveled by the car from the distance traveled by the bus.\n   \n   \\[\n   \\text{Difference} = \\text{Distance}_{\\text{bus}} - \\text{Distance}_{\\text{car}} = 300 \\, \\text{miles} - 240 \\, \\text{miles} = 60 \\, \\text{miles}\n   \\]\n\n**Final Answer:**\n\n\\[\n\\boxed{60}\n\\]"
+  },
+  {
+    "orig_idx": 676,
+    "gold": "Dylan's investment was 2/5 * $1200 = $<<2/5*1200=480>>480\nFrances and Skylers' investment was $1200 - $480 = $<<1200-480=720>>720\nFrances invested 2/3 * $720 = $<<2/3*720=480>>480\nDylan's and Frances's total investments were $480 + $480 = $<<480+480=960>>960\nSkyler invested $1200 - $960 = $<<1200-960=240>>240\n#### 240",
+    "lenient_pred": "240",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step.\n\n1. **Total Investment:**\n   \\[\n   \\text{Total} = \\$1200\n   \\]\n\n2. **Dylan's Investment:**\n   Dylan invested \\(\\frac{2}{5}\\) of the total amount.\n   \\[\n   \\text{Dylan's Investment} = \\frac{2}{5} \\times 1200 = \\$480\n   \\]\n   \\[\n   \\text{Remaining after Dylan} = 1200 - 480 = \\$720\n   \\]\n\n3. **Frances's Investment:**\n   Frances invested \\(\\frac{2}{3}\\) of the remaining amount.\n   \\[\n   \\text{Frances's Investment} = \\frac{2}{3} \\times 720 = \\$480\n   \\]\n   \\[\n   \\text{Remaining after Frances} = 720 - 480 = \\$240\n   \\]\n\n4. **Skyler's Investment:**\n   Skyler's investment is the remaining amount after Dylan and Frances have invested.\n   \\[\n   \\text{Skyler's Investment} = \\$240\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{240}\n\\]"
+  },
+  {
+    "orig_idx": 45,
+    "gold": "If she wrote five articles on Monday, then on Tuesday she wrote 2/5* 5 = 2 more articles.\nThe total number of articles she wrote on Tuesday is 5+2 = <<5+2=7>>7\nOn Wednesday, the number of articles was twice the number she wrote on Tuesday, so it was 2*7 = <<2*7=14>>14 articles.\nOver the three days, she wrote 5+7 +14 = <<5+7+14=26>>26 articles.\nIf each article takes her 4 hours to research and write about, she spent 4*26 = <<4*26=104>>104 hours on all the articles.\n#### 104",
+    "lenient_pred": "104",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to determine the total number of hours Meredith spent writing articles from Monday to Wednesday. Let's break it down step by step.\n\n### Step 1: Calculate the number of articles written each day\n\n1. **Monday**: Meredith wrote 5 articles.\n2. **Tuesday**: She wrote \\( \\frac{2}{5} \\) times more articles than on Monday. \n   \\[\n   \\text{Articles on Tuesday} = 5 + \\left(\\frac{2}{5} \\times 5\\right) = 5 + 2 = 7\n   \\]\n3. **Wednesday**: She wrote twice the number of articles she wrote on Tuesday.\n   \\[\n   \\text{Articles on Wednesday} = 2 \\times 7 = 14\n   \\]\n\n### Step 2: Calculate the total number of articles written over the three days\n\\[\n\\text{Total articles} = 5 (\\text{Monday}) + 7 (\\text{Tuesday}) + 14 (\\text{Wednesday}) = 26\n\\]\n\n### Step 3: Calculate the total time spent writing articles\nEach article takes 4 hours to write.\n\\[\n\\text{Total hours} = 26 \\times 4 = 104\n\\]\n\n### Final Answer\n\\[\n\\boxed{104}\n\\]"
+  },
+  {
+    "orig_idx": 42,
+    "gold": "To start the evening, there were 5 pies, each with 8 pieces, which is 5*8=<<5*8=40>>40 pieces of pie.\nIf only 14 remained, then 40-14=<<40-14=26>>26 pieces of pie had been taken by guests.\n#### 26",
+    "lenient_pred": "26",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Calculate the total number of pie pieces baked:**\n   - Grandma baked 5 apple pies.\n   - Each pie was cut into 8 pieces.\n   - Total pieces = 5 pies \u00d7 8 pieces per pie = **40 pieces**.\n\n2. **Determine the number of pieces eaten by the guests:**\n   - At the end of the evening, 14 pieces remained.\n   - Pieces eaten by guests = Total pieces - Remaining pieces.\n   - Pieces eaten by guests = 40 - 14 = **26 pieces**.\n\n### Final Answer:\n#### 26"
+  },
+  {
+    "orig_idx": 139,
+    "gold": "Four times the number of blue gumballs is 12*4=<<12*4=48>>48 gumballs\nThere are 48+22=<<48+22=70>>70 pink gumballs\n#### 70",
+    "lenient_pred": "70",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Define the variables:**\n   - Let \\( B \\) be the number of blue gumballs.\n   - Let \\( P \\) be the number of pink gumballs.\n\n2. **Given information:**\n   - There are 12 blue gumballs: \\( B = 12 \\).\n   - There are 22 more than four times the number of pink gumballs as there are blue gumballs: \\( P = 4B + 22 \\).\n\n3. **Substitute the known value into the equation:**\n   \\[\n   P = 4(12) + 22\n   \\]\n\n4. **Calculate the number of pink gumballs:**\n   \\[\n   P = 48 + 22 = 70\n   \\]\n\n5. **Final answer:**\n   \\[\n   \\boxed{70}\n   \\]"
+  },
+  {
+    "orig_idx": 326,
+    "gold": "There were 20 - 8 = <<20-8=12>>12 people on the bus before 8 people got in at the second stop.\nThere were a total of 12 + 7 =<<12+7=19>>19 people at the second stop before 7 people went down.\nSo, 19 - 5 = <<19-5=14>>14 people got on the bus at the terminal.\n#### 14",
+    "lenient_pred": "14",
+    "strict_correct": true,
+    "completion": "Let\u2019s solve the problem step by step.\n\n1. **Let \\( x \\) be the number of people who got on the bus at the terminal.**\n\n2. **First bus stop:**\n   - 5 more people got on.\n   - Total people on the bus: \\( x + 5 \\).\n\n3. **Second bus stop:**\n   - 7 people got off.\n   - 8 more people got on.\n   - Total people on the bus: \\( (x + 5) - 7 + 8 = x + 6 \\).\n\n4. **Final condition:**\n   - After the second bus stop, there were a total of 20 people heading to the third stop.\n   - Therefore, \\( x + 6 = 20 \\).\n\n5. **Solve for \\( x \\):**\n   \\[\n   x + 6 = 20 \\\\\n   x = 20 - 6 \\\\\n   x = 14\n   \\]\n\n**Final Answer:**  \n#### 14"
+  },
+  {
+    "orig_idx": 339,
+    "gold": "There are 60*(2/3)=<<60*(2/3)=40>>40 chickens.\nThere are 60-40=<<60-40=20>>20 cows.\nThe chickens have 40*2=<<40*2=80>>80 legs.\nThe cows have 20*4=<<20*4=80>>80 legs.\nThey have 80+80=<<80+80=160>>160 legs altogether.\n#### 160",
+    "lenient_pred": "160",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Define Variables:**\n   - Let \\( c \\) be the number of cows.\n   - Since Farmer Brown has twice as many chickens as cows, the number of chickens is \\( 2c \\).\n\n2. **Set Up the Equation:**\n   - The total number of animals is 60, so:\n     \\[\n     c + 2c = 60\n     \\]\n   \n3. **Solve for \\( c \\):**\n   \\[\n   3c = 60 \\\\\n   c = \\frac{60}{3} \\\\\n   c = 20\n   \\]\n   \n4. **Find the Number of Chickens:**\n   \\[\n   2c = 2 \\times 20 = 40\n   \\]\n   \n5. **Calculate the Total Number of Legs:**\n   - Chickens have 2 legs each, so the total number of legs from chickens is:\n     \\[\n     40 \\times 2 = 80\n     \\]\n   - Cows have 4 legs each, so the total number of legs from cows is:\n     \\[\n     20 \\times 4 = 80\n     \\]\n   - **Total legs:**\n     \\[\n     80 + 80 = 160\n     \\]\n\n**Final Answer:**\n\\[\n\\boxed{160}\n\\]"
+  },
+  {
+    "orig_idx": 810,
+    "gold": "At the end of January, the number of students doubles to 2*10=<<2*10=20>>20\nAt the end of February, the number of students increases to 2*20=<<2*20=40>>40\nBy the end of March, the number of students doubles to 2*40=<<2*40=80>>80\nBy the end of April, the number of students is 2*80=<<2*80=160>>160\nAt the end of May, the number of students has doubled to 2*160=<<2*160=320>>320\nIf there were initially 10 students, 320-10=<<320-10=310>>310 students would join the campus by the end of May.\n#### 310",
+    "lenient_pred": "310",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step:\n\n1. **Initial Number of Students:**\n   - At the beginning of the year, there are **10** students on campus.\n\n2. **Doubling at the End of Each Month:**\n   - The number of students doubles at the end of every month.\n   - This means:\n     - **End of January:** \\( 10 \\times 2 = 20 \\) students\n     - **End of February:** \\( 20 \\times 2 = 40 \\) students\n     - **End of March:** \\( 40 \\times 2 = 80 \\) students\n     - **End of April:** \\( 80 \\times 2 = 160 \\) students\n     - **End of May:** \\( 160 \\times 2 = 320 \\) students\n\n3. **Calculating Additional Students by End of May:**\n   - **Total students at end of May:** 320\n   - **Students already on campus at the beginning of the year:** 10\n   - **Additional students that joined by end of May:** \\( 320 - 10 = 310 \\)\n\n4. **Final Answer:**\n   - The number of additional students that joined by the end of May, above and beyond the number of students already on campus at the beginning of the year, is \\(\\boxed{310}\\)."
+  },
+  {
+    "orig_idx": 947,
+    "gold": "Jasmine had 15 stickers - 7 stickers = <<15-7=8>>8 stickers after losing 7.\nThen, she now has 8 stickers + 5 stickers = <<8+5=13>>13 stickers at the end.\n#### 13",
+    "lenient_pred": "13",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Initial Stickers:**\n   - Jasmine was given **15** stickers.\n\n2. **Stickers Lost:**\n   - She lost **7** stickers during playtime.\n   - Remaining stickers: \\( 15 - 7 = 8 \\)\n\n3. **Additional Stickers Received:**\n   - Her teacher gave her **5** more stickers.\n   - Total stickers: \\( 8 + 5 = 13 \\)\n\n### Final Answer:\n#### 13"
+  },
+  {
+    "orig_idx": 40,
+    "gold": "Ben\u2019s iPhone is 1*2 = <<1*2=2>>2 years old.\nBrandon\u2019s iPhone is 4*2 = <<4*2=8>>8 years old.\n#### 8",
+    "lenient_pred": "8",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Suzy\u2019s iPhone age**:  \n   Given that Suzy\u2019s iPhone is **1 year old**.\n\n2. **Ben\u2019s iPhone age**:  \n   Ben\u2019s iPhone is **two times older** than Suzy\u2019s iPhone.  \n   Since Suzy\u2019s iPhone is 1 year old, Ben\u2019s iPhone is:  \n   \\[\n   2 \\times 1 = 2 \\text{ years old}\n   \\]\n\n3. **Brandon\u2019s iPhone age**:  \n   Brandon\u2019s iPhone is **four times as old** as Ben\u2019s iPhone.  \n   Since Ben\u2019s iPhone is 2 years old, Brandon\u2019s iPhone is:  \n   \\[\n   4 \\times 2 = 8 \\text{ years old}\n   \\]\n\n#### Final Answer:  \n\\[\n\\boxed{8}\n\\]"
+  },
+  {
+    "orig_idx": 897,
+    "gold": "Since she bought 5 more to have 7, she originally had 7-5 = <<7-5=2>>2 notebooks\nJoseph had 3 times Martha's number of notebooks which is 3*2 = <<3*2=6>>6 notebooks\nMartha has 7 notebooks now which is 7-6 = <<7-6=1>>1 more than Joseph\n#### 1",
+    "lenient_pred": "1",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step.\n\n1. **Determine how many notebooks Joseph has:**\n   \n   - Martha initially has some notebooks.\n   - Joseph has 3 times as many notebooks as Martha.\n   \n   Let\u2019s denote the number of notebooks Martha initially has as \\( M \\).\n   \n   Therefore, Joseph has \\( 3M \\) notebooks.\n\n2. **Calculate Martha's total number of notebooks after buying more:**\n   \n   - Martha buys 5 more notebooks.\n   - Her total number of notebooks becomes \\( M + 5 \\).\n   \n   According to the problem, this total is 7 notebooks.\n   \n   So, \\( M + 5 = 7 \\).\n   \n   Solving for \\( M \\):\n   \\[\n   M = 7 - 5 = 2\n   \\]\n   \n   Martha initially had 2 notebooks.\n\n3. **Calculate Joseph's number of notebooks:**\n   \n   - Since Joseph has 3 times as many notebooks as Martha:\n   \\[\n   \\text{Joseph's notebooks} = 3 \\times M = 3 \\times 2 = 6\n   \\]\n\n4. **Determine how many more notebooks Martha has than Joseph:**\n   \n   - Martha now has 7 notebooks.\n   - Joseph has 6 notebooks.\n   \n   The difference is:\n   \\[\n   7 - 6 = 1\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{1}\n\\]"
+  },
+  {
+    "orig_idx": 291,
+    "gold": "Each packet contains 5 chocolate bars so 8 packets contain a total of 8*5 = <<8*5=40>>40 bars\nEach adult gets 6 bars so 4 adults will get 6*4 = <<6*4=24>>24 bars in total\nThere are now 40-24 = <<40-24=16>>16 bars left\n16 bars are shared equally among 8 children, so each child will get 16/8 = <<16/8=2>>2 bars\n#### 2",
+    "lenient_pred": "2",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Total number of chocolate bars:**\n   - Each packet contains 5 chocolate bars.\n   - There are 8 packets.\n   - Total chocolate bars = 8 packets \u00d7 5 bars/packet = **40 bars**.\n\n2. **Chocolate bars distributed to adults:**\n   - Each adult gets 6 chocolate bars.\n   - There are 4 adults.\n   - Total chocolate bars given to adults = 4 adults \u00d7 6 bars/adult = **24 bars**.\n\n3. **Remaining chocolate bars for children:**\n   - Total chocolate bars = 40 bars.\n   - Chocolate bars given to adults = 24 bars.\n   - Remaining chocolate bars = 40 bars - 24 bars = **16 bars**.\n\n4. **Number of children:**\n   - There are 8 children.\n\n5. **Chocolate bars per child:**\n   - Remaining chocolate bars = 16 bars.\n   - Number of children = 8.\n   - Chocolate bars per child = 16 bars \u00f7 8 children = **2 bars**.\n\n**Final Answer:**\n\n#### 2"
+  },
+  {
+    "orig_idx": 1160,
+    "gold": "Mon/Tues = 1907\nThur/Fri = 2136\nMon, Tues, Thur, Fri = 1907 + 2136 = <<1907+2136=4043>>4043\n5168 - 4043 = <<5168-4043=1125>>1125 reports\nThe IRS received 1125 tax reports on Wednesday of last week.\n#### 1125",
+    "lenient_pred": "1125",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Total tax reports received last week:** 5168  \n2. **Reports received on Monday and Tuesday:** 1907  \n3. **Reports received on Thursday and Friday:** 2136  \n\nFirst, we need to find the total number of reports received on Monday, Tuesday, Thursday, and Friday.  \n\\[ \\text{Total for Monday to Friday} = 1907 + 2136 = 4043 \\]\n\nNow, subtract this total from the overall number of reports received last week to find the number of reports received on Wednesday.  \n\\[ \\text{Reports on Wednesday} = 5168 - 4043 = 1125 \\]\n\n#### Final Answer: #### 1125"
+  },
+  {
+    "orig_idx": 1043,
+    "gold": "Since each country has 5 cities, then in all the 26 countries, there are 26*5 = <<26*5=130>>130 cities.\nIf each city has 1000 people, then the 130 cities have 130*1000 = 130000\n#### 130000",
+    "lenient_pred": "130000",
+    "strict_correct": false,
+    "completion": "To solve this problem, we can break it down into a few steps:\n\n1. Determine the number of cities in South America.\n2. Determine the population in each city.\n3. Calculate the total population in South America by multiplying the number of cities by the population in each city.\n\nLet's go through each step:\n\n1. There are 26 countries in South America.\n2. Each country has 5 cities.\n3. Each city has 1000 people.\n\nNow, let's calculate the total population:\n\n- Total number of cities = Number of countries * Number of cities per country\n  \\[\n  \\text{Total number of cities} = 26 \\times 5 = 130\n  \\]\n\n- Population in each city = 1000 people\n- Total population in South America = Total number of cities * Population in each city\n  \\[\n  \\text{Total population} = 130 \\times 1000 = 130000\n  \\]\n\nThe final answer is:\n\n\\[\n\\boxed{130000}\n\\]"
+  },
+  {
+    "orig_idx": 1130,
+    "gold": "First find how many boxes Nik needs. 200 crayons / 8 crayons per box = <<200/8=25>>25 boxes.\n25 boxes * 8 ounces per box = <<25*8=200>>200 ounces.\nEach crayon weighs 1 ounce, so 200 + 200 = <<200+200=400>>400 ounces.\n400 ounces / 16 ounces per pound = <<400/16=25>>25 pounds.\n#### 25",
+    "lenient_pred": "25",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Calculate the number of groups of crayons Nik can make:**\n   - Nik has 200 crayons.\n   - Each group consists of 8 crayons.\n   - Number of groups = \\( \\frac{200}{8} = 25 \\) groups.\n\n2. **Calculate the total number of boxes needed:**\n   - Each group is placed into a box.\n   - Total number of boxes = 25 boxes.\n\n3. **Calculate the total weight of the crayons:**\n   - Each crayon weighs 1 ounce.\n   - Total weight of crayons = \\( 200 \\times 1 = 200 \\) ounces.\n\n4. **Calculate the total weight of the boxes:**\n   - Each box weighs 8 ounces.\n   - Total weight of boxes = \\( 25 \\times 8 = 200 \\) ounces.\n\n5. **Calculate the combined total weight in ounces:**\n   - Combined weight = Weight of crayons + Weight of boxes\n   - Combined weight = \\( 200 + 200 = 400 \\) ounces.\n\n6. **Convert the combined weight from ounces to pounds:**\n   - There are 16 ounces in a pound.\n   - Total weight in pounds = \\( \\frac{400}{16} = 25 \\) pounds.\n\n**Final Answer:**\n\n\\boxed{25}"
+  },
+  {
+    "orig_idx": 867,
+    "gold": "She bought 5 x 2 = <<5*2=10>>10 pounds of sweet potatoes.\nDaisy bought 10 - 3 = <<10-3=7>>7 pounds of carrots.\n#### 7",
+    "lenient_pred": "7",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to follow these steps:\n\n1. **Determine the weight of the sweet potatoes:**\n   - Daisy bought a bag of potatoes that weighed 5 pounds.\n   - She also bought a bag of sweet potatoes that weighed 2 times as much as the potatoes.\n   - Therefore, the weight of the sweet potatoes is:\n     \\[\n     2 \\times 5 = 10 \\text{ pounds}\n     \\]\n\n2. **Determine the weight of the carrots:**\n   - Daisy bought a bag of carrots that weighed 3 pounds fewer than the sweet potatoes.\n   - Therefore, the weight of the carrots is:\n     \\[\n     10 - 3 = 7 \\text{ pounds}\n     \\]\n\n### Final Answer:\n\\[\n\\boxed{7}\n\\]"
+  }
+]

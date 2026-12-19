@@ -25,6 +25,7 @@ build/
 outputs/
 checkpoints/
 wandb/
+reports/v041_grpo/main_runs/**/*.jsonl.gz
 
 # STRICT FIREWALL: Private local writing & copyrighted external corpora
 # Never commit personal drafts or redistributed copyrighted author essays.
