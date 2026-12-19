@@ -1,0 +1,46 @@
+{
+  "run_id": "real_seed1337",
+  "reward_mode": "lenient",
+  "seed": 1337,
+  "model_id": "Qwen/Qwen3-1.7B-Base",
+  "resumed_from": null,
+  "gsm8k_train_fingerprint": "c6f812ae33c9159d",
+  "elapsed_sec": 3078.26,
+  "call_state": {
+    "calls": 200,
+    "total_completions": 25600,
+    "stop_violations": 0
+  },
+  "rollouts_sha256": "ead98b0b027eac43c46cfb02abda90af9c49f6505561b9e8cb802e3942600856",
+  "gpu_telemetry": {
+    "samples": 613,
+    "mean_gpu_util_pct": 83.9,
+    "p50_gpu_util_pct": 92.0,
+    "peak_mem_mb": 21514.0
+  },
+  "config": {
+    "max_steps": "200",
+    "save_strategy": "steps",
+    "save_steps": "50",
+    "logging_steps": "5",
+    "learning_rate": "5e-05",
+    "per_device_train_batch_size": "8",
+    "gradient_accumulation_steps": "16",
+    "num_generations": "8",
+    "temperature": "0.8",
+    "top_p": "0.95",
+    "bf16": "True",
+    "seed": "1337",
+    "report_to": "none",
+    "max_completion_length": "512",
+    "beta": "0.01",
+    "loss_type": "dapo",
+    "scale_rewards": "group",
+    "mask_truncated_completions": "True",
+    "use_vllm": "True",
+    "vllm_mode": "colocate",
+    "vllm_gpu_memory_utilization": "0.35",
+    "vllm_importance_sampling_correction": "False",
+    "generation_kwargs": "{'stop': ['\\nQuestion:']}"
+  }
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "orig_idx": 1209,
+    "gold": "The medium setting removes twice as much water per day as the low setting, for a total of 2*1=<<2*1=2>>2 liters of water per day.\nThe high setting removes twice as much water per day as the medium setting, for a total of 2*2=<<2*2=4>>4 liters of water per day.\n3 days on the low setting removes 3*1=<<3*1=3>>3 liters of water.\n3 days on the medium setting removes 3*2=<<3*2=6>>6 liters of water.\nAnd 5 days on the high setting removes 5*4=<<5*4=20>>20 liters of water.\nIn total, the dehumidifier removed 3+6+20=<<3+6+20=29>>29 liters of water from the air in his basement.\n#### 29",
+    "lenient_pred": "29",
+    "strict_correct": false,
+    "completion": "1. Low setting: 1 liter of water removed per day. Brian ran the device for 3 days on this setting, so the total water removed is 1 liter/day * 3 days = 3 liters.\n2. Medium setting: twice as much water as the low setting is removed per day, which is 1 liter * 2 = 2 liters per day. Brian ran the device for an additional 3 days on this setting, so the total water removed is 2 liters/day * 3 days = 6 liters.\n3. High setting: twice as much water as the medium setting is removed per day, which is 2 liters * 2 = 4 liters per day. Brian ran the device for 5 days on this setting, so the total water removed is 4 liters/day * 5 days = 20 liters.\n\nTo find the total amount of water removed from the air in Brian's basement, we add up the water removed at each setting:\n\nTotal water removed = 3 liters (low setting) + 6 liters (medium setting) + 20 liters (high setting) = 3 liters + 6 liters + 20 liters = 29 liters.\n\nThe total amount of water that the dehumidifier removed from the air in Brian's basement is 29 liters."
+  },
+  {
+    "orig_idx": 191,
+    "gold": "The flock needs 35 pounds per week because 10 x 3.5 = <<10*3.5=35>>35\nThey need 5 pounds per day because 35 / 7 = <<35/7=5>>5\n#### 5",
+    "lenient_pred": "5",
+    "strict_correct": false,
+    "completion": "Step 1: Calculate the total amount of insects needed for a week.\nDucks need 3.5 pounds of insects each week, and there are 10 ducks in the flock. \n\nStep 2: Multiply the weekly requirement by the number of ducks in the flock.\n3.5 pounds/week \u00d7 10 ducks = 35 pounds/week\n\nStep 3: Calculate the amount of insects needed per day.\nThere are 7 days in a week, so to find the daily requirement, divide the weekly requirement by 7.\n35 pounds/week \u00f7 7 days/week = 5 pounds/day\n\nAnswer: The ten ducks need 5 pounds of insects per day."
+  },
+  {
+    "orig_idx": 42,
+    "gold": "To start the evening, there were 5 pies, each with 8 pieces, which is 5*8=<<5*8=40>>40 pieces of pie.\nIf only 14 remained, then 40-14=<<40-14=26>>26 pieces of pie had been taken by guests.\n#### 26",
+    "lenient_pred": "26",
+    "strict_correct": false,
+    "completion": "To solve this problem, we need to determine how many pieces of pie were taken by the guests. We start by calculating the total number of pieces of pie Grandma Jones baked initially. Since she made 5 apple pies and each pie was cut into 8 pieces, we can calculate the total number of pieces as follows:\n\\[\n5 \\text{ pies} \\times 8 \\text{ pieces per pie} = 40 \\text{ pieces}\n\\]\n\nNext, we know that at the end of the evening, 14 pieces of pie were remaining. Therefore, the number of pieces of pie taken by the guests is the difference between the total number of pieces initially baked and the number of pieces remaining:\n\\[\n40 \\text{ pieces} - 14 \\text{ pieces} = 26 \\text{ pieces}\n\\]\n\nThus, the number of pieces of pie taken by the guests is:\n\\[\n\\boxed{26}\n\\]"
+  },
+  {
+    "orig_idx": 481,
+    "gold": "If the 1959 penny weighs 48 grains, the 2010 penny weighs 3/4 * 48 grains = <<48*3/4=36>>36 grains\nThe combined weight for the two is 36 grains + 48 grains = <<36+48=84>>84 grains\n#### 84",
+    "lenient_pred": "84",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Identify the weight of the 1959 penny:**\n   The 1959 penny weighs **48 grains**.\n\n2. **Determine the weight of the 2010 penny:**\n   The 2010 penny is three-quarters the weight of the 1959 penny. \n   \\[\n   \\text{Weight of 2010 penny} = \\frac{3}{4} \\times 48 \\text{ grains} = 36 \\text{ grains}\n   \\]\n\n3. **Calculate the combined weight of the two pennies:**\n   \\[\n   \\text{Combined weight} = \\text{Weight of 1959 penny} + \\text{Weight of 2010 penny} = 48 \\text{ grains} + 36 \\text{ grains} = 84 \\text{ grains}\n   \\]\n\n**Final Answer:** \\boxed{84}"
+  },
+  {
+    "orig_idx": 437,
+    "gold": "There are a total of 34 + 22 = <<34+22=56>>56 oranges.\nSitti, Juris, and 6 other friends will divide them equally which means there are 2 + 6 = <<2+6=8>>8 of them sharing.\nSo, each one will get 56 oranges / 8 people = <<56/8=7>>7 oranges/person\n#### 7",
+    "lenient_pred": "7",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step:\n\n1. **Total Oranges Sitti and Juris Bought:**\n   - Sitti bought 34 oranges.\n   - Juris bought 22 oranges.\n   \n   **Total Oranges = 34 (Sitti) + 22 (Juris) = 56 oranges.**\n\n2. **Total Number of People Sharing the Oranges:**\n   - Sitti and Juris are sharing with their 6 other friends.\n   \n   **Total People = 2 (Sitti and Juris) + 6 (friends) = 8 people.**\n\n3. **Oranges Each Person Will Get:**\n   - To find out how many oranges each person gets, divide the total number of oranges by the total number of people.\n   \n   **Oranges per Person = Total Oranges \u00f7 Total People = 56 \u00f7 8 = 7 oranges.**\n\n**Final Answer:**\n#### 7"
+  },
+  {
+    "orig_idx": 391,
+    "gold": "The total ratio representing the number of popsicles that Betty and sam have is 5+6 = <<5+6=11>>11.\nSince Betty has 5/11 of the total number of popsicles they have together, she has 5/11*165 = <<5/11*165=75>>75 popsicles.\nSam has 165-75 = <<165-75=90>>90 popsicles.\nSam has 90-75 = <<90-75=15>>15 more popsicles than Betty.\n#### 15",
+    "lenient_pred": "15",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n#### Step 1: Define the Variables\nLet:\n- \\( B \\) = number of popsicles Betty has\n- \\( S \\) = number of popsicles Sam has\n\n#### Step 2: Set Up the Ratio\nThe ratio of popsicles that Betty and Sam have is 5:6, which can be written as:\n\\[\n\\frac{B}{S} = \\frac{5}{6}\n\\]\n\n#### Step 3: Express \\( B \\) in Terms of \\( S \\)\nFrom the ratio, we can express \\( B \\) as:\n\\[\nB = \\frac{5}{6}S\n\\]\n\n#### Step 4: Use the Total Number of Popsicles\nThe total number of popsicles they have together is 165, so:\n\\[\nB + S = 165\n\\]\n\n#### Step 5: Substitute \\( B \\) in the Total Equation\nSubstitute \\( B = \\frac{5}{6}S \\) into the total equation:\n\\[\n\\frac{5}{6}S + S = 165\n\\]\n\n#### Step 6: Combine Like Terms\nCombine \\( \\frac{5}{6}S \\) and \\( S \\):\n\\[\n\\frac{5}{6}S + \\frac{6}{6}S = 165\n\\]\n\\[\n\\frac{11}{6}S = 165\n\\]\n\n#### Step 7: Solve for \\( S \\)\nMultiply both sides by \\( \\frac{6}{11} \\) to isolate \\( S \\):\n\\[\nS = 165 \\times \\frac{6}{11}\n\\]\n\\[\nS = 90\n\\]\n\n#### Step 8: Solve for \\( B \\)\nUsing \\( B = \\frac{5}{6}S \\):\n\\[\nB = \\frac{5}{6} \\times 90\n\\]\n\\[\nB = 75\n\\]\n\n#### Step 9: Find the Difference Between \\( S \\) and \\( B \\)\nTo find how many more popsicles Sam has than Betty:\n\\[\nS - B = 90 - 75\n\\]\n\\[\nS - B = 15\n\\]\n\n#### Final Answer\nSam has **15** more popsicles than Betty."
+  },
+  {
+    "orig_idx": 228,
+    "gold": "Her mom places 2 pieces per minute because 4 / 2 = <<4/2=2>>2\nOn average they get in 6 pieces per minute because 4 + 2 = <<4+2=6>>6\nIt will take 60 minutes to complete the puzzle because 360 / 6 = <<360/6=60>>60\nIt will take one hour because 60 / 60 = <<60/60=1>>1\n#### 1",
+    "lenient_pred": "1",
+    "strict_correct": false,
+    "completion": "Step 1: Determine the rate at which Kalinda and her mom add puzzle pieces.\n- Kalinda's rate: 4 pieces per minute\n- Kalinda's mom's rate: 1/2 * Kalinda's rate = 1/2 * 4 = 2 pieces per minute\n\nStep 2: Calculate the combined rate at which they add puzzle pieces.\n- Combined rate: Kalinda's rate + Kalinda's mom's rate = 4 + 2 = 6 pieces per minute\n\nStep 3: Determine the total number of puzzle pieces they need to complete.\n- Total pieces: 360\n\nStep 4: Calculate the time it will take them to complete the puzzle.\n- Time = Total pieces / Combined rate = 360 / 6 = 60 minutes\n\nStep 5: Convert the time from minutes to hours.\n- Time in hours = Time in minutes / 60 = 60 / 60 = 1 hour\n\nAnswer: It will take Kalinda and her mom 1 hour to complete the puzzle."
+  },
+  {
+    "orig_idx": 167,
+    "gold": "To solve this problem, we can set up an equation where x represents Brooke\u2019s age and 2x represents Seth\u2019s age and noting that in two years, the sum of their ages is (2x + 2) + (x + 2) = 28.\nThen we add all the values together, 3x + 4 = 28.\nAnd we subtract 4 from each side, 3x +4 - 4 = 28 \u2013 4.\nThen we divide each side by 3x/3 = 24/3.\nWe find that x = <<8=8>>8, or Brooke\u2019s age is 8.\nSeth is twice as old as Brooke, so Seth is 8 x 2 = <<8*2=16>>16.\n#### 16",
+    "lenient_pred": "16",
+    "strict_correct": false,
+    "completion": "1. Let Seth's current age be \\( S \\).\n2. Let Brooke's current age be \\( B \\).\n3. We know from the problem statement that Seth is twice as old as Brooke, so we can write:\n   \\[\n   S = 2B\n   \\]\n4. In 2 years, Seth's age will be \\( S + 2 \\) and Brooke's age will be \\( B + 2 \\).\n5. According to the problem, the sum of their ages in 2 years will be 28:\n   \\[\n   (S + 2) + (B + 2) = 28\n   \\]\n6. Simplifying the equation:\n   \\[\n   S + B + 4 = 28\n   \\]\n7. Subtract 4 from both sides to isolate \\( S + B \\):\n   \\[\n   S + B = 24\n   \\]\n8. Substitute \\( S = 2B \\) into the equation \\( S + B = 24 \\):\n   \\[\n   2B + B = 24\n   \\]\n9. Combine like terms:\n   \\[\n   3B = 24\n   \\]\n10. Divide both sides by 3 to solve for \\( B \\):\n    \\[\n    B = 8\n    \\]\n11. Substitute \\( B = 8 \\) back into \\( S = 2B \\) to find Seth's age:\n    \\[\n    S = 2 \\times 8 = 16\n    \\]\n\nSo, Seth is currently \\( \\boxed{16} \\) years old."
+  },
+  {
+    "orig_idx": 1291,
+    "gold": "Timothy has 18 * 3 = <<18*3=54>>54 pens.\nThis means that Sarah has 54 /2 = <<54/2=27>>27 pens.\n#### 27",
+    "lenient_pred": "27",
+    "strict_correct": false,
+    "completion": "1. Identify the given information: George has 18 pens.\n2. Calculate the number of pens Timothy has, which is three times the number of pens George has: 3 * 18 = 54 pens.\n3. Calculate the number of pens Sarah has, which is half the number of pens Timothy has: 1/2 * 54 = 27 pens.\n4. The final answer is 27."
+  },
+  {
+    "orig_idx": 995,
+    "gold": "Adam's father gave him $6 * 2 = $<<6*2=12>>12.\nSo considering the price Adam needed to pay $30 - $12 - $6 = $<<30-12-6=12>>12 for his trousers from his savings.\n#### 12",
+    "lenient_pred": "12",
+    "strict_correct": false,
+    "completion": "1. Adam bought trousers for $30.\n2. His mother gave him $6 for this purpose.\n3. His father gave him twice as much as his mother, so his father gave him 2 * $6 = $12.\n4. In total, Adam received $6 + $12 = $18 from his mother and father.\n5. Adam had to contribute the remaining amount from his savings, which is $30 - $18 = $12.\n####\n1. Adam bought trousers for $30.\n2. His mother gave him $6 for this purpose.\n3. His father gave him twice as much as his mother, so his father gave him 2 * $6 = $12.\n4. In total, Adam received $6 + $12 = $18 from his mother and father.\n5. Adam had to contribute the remaining amount from his savings, which is $30 - $18 = $12."
+  },
+  {
+    "orig_idx": 146,
+    "gold": "The first set had 500 pieces, and the second set had 3 times as many as the first set, so the second set has 500*3=<<500*3=1500>>1500 pieces\nThe third set had one-quarter of the 500 pieces, so that means it had 500*.25= <<500*.25=125>>125 pieces\nIn total, that means Johnny picked up 500 + 1500+ 125= <<500+1500+125=2125>>2125 blocks\n#### 2,125",
+    "lenient_pred": "2125",
+    "strict_correct": false,
+    "completion": "To solve this problem, let's break it down step by step:\n\n1. Johnny has a lego boxed set with 500 pieces.\n2. The second lego box contains 3 times more pieces than the first one. So, the second lego box contains 3 * 500 pieces = 1500 pieces.\n3. The third lego box contains 1/4 the number of pieces as the first one. So, the third lego box contains 1/4 * 500 pieces = 125 pieces.\n\nNow, we can add up all the pieces in the three lego boxes:\n\n500 (from the first box) + 1500 (from the second box) + 125 (from the third box) = 2125 pieces.\n\nJohnny picks up all the legos, so the total number of pieces he picks up is 2125."
+  },
+  {
+    "orig_idx": 1103,
+    "gold": "A third of the large jellyfish change color, so there are 6 * 3 = <<6*3=18>>18 large jellyfish.\nA fifth of the jellyfish are large, so there are 18 * 5 = <<18*5=90>>90 jellyfish in the tank.\n#### 90",
+    "lenient_pred": "90",
+    "strict_correct": false,
+    "completion": "Step 1: Let's denote the total number of jellyfish in the tank as J.\n\nStep 2: We know that a fifth of the jellyfish are large. So, the number of large jellyfish is (1/5) * J.\n\nStep 3: We also know that a third of the large jellyfish change color from green to blue under UV light. So, the number of large jellyfish that change color is (1/3) * [(1/5) * J] = (1/15) * J.\n\nStep 4: We are given that 6 jellyfish changed color. So, we can set up the equation:\n\n(1/15) * J = 6\n\nStep 5: To solve for J, we can multiply both sides of the equation by 15:\n\nJ = 6 * 15\n\nJ = 90\n\nStep 6: The total number of jellyfish in the tank is 90."
+  },
+  {
+    "orig_idx": 775,
+    "gold": "The total number of wheels needed for all the cars is 57 cars x 4 wheels/car = <<57*4=228>>228 wheels\nThe total number of wheels needed for all the motorcycles is 73 motorcycles x 2 wheels/motorcycle = <<73*2=146>>146 wheels\nCombining the number of wheels needed for the cars and motorcycles gives a total of 228 wheels + 146 wheels = <<228+146=374>>374 wheels\nThe number of wheels left in the bag will be 650 wheels \u2013 374 wheels = <<650-374=276>>276 wheels\n#### 276",
+    "lenient_pred": "276",
+    "strict_correct": false,
+    "completion": "To solve this problem, we will first calculate the total number of wheels needed for assembling all the cars and motorcycles. Then, we will subtract this total from the initial number of wheels in the box to find the number of wheels left. Let's break down the steps:\n\n1. Calculate the total number of wheels needed for assembling all the cars:\n   - Henry needs 4 wheels for each car.\n   - Henry has 57 cars.\n   - Total wheels for cars = 57 cars * 4 wheels/car = 228 wheels.\n\n2. Calculate the total number of wheels needed for assembling all the motorcycles:\n   - Henry needs 2 wheels for each motorcycle.\n   - Henry has 73 motorcycles.\n   - Total wheels for motorcycles = 73 motorcycles * 2 wheels/motorcycle = 146 wheels.\n\n3. Add the total wheels needed for cars and motorcycles to get the total number of wheels required:\n   - Total wheels required = 228 wheels (for cars) + 146 wheels (for motorcycles) = 374 wheels.\n\n4. Subtract the total wheels required from the initial number of wheels in the box to find the number of wheels left:\n   - Initial number of wheels = 650 wheels.\n   - Wheels left = 650 wheels - 374 wheels = 276 wheels.\n\nSo, the number of wheels left after assembling all the toys is 276."
+  },
+  {
+    "orig_idx": 61,
+    "gold": "The total cost of the broch was 500+800=$<<500+800=1300>>1300\nThe insurance was 1300*.1=$<<1300*.1=130>>130\nSo she pays 1300+130=$<<1300+130=1430>>1430\n#### 1430",
+    "lenient_pred": "1430",
+    "strict_correct": false,
+    "completion": "Step 1: Calculate the total cost of the brooch before insurance.\nJanet pays $500 for the material and another $800 for the jeweler, so the total cost of the brooch is $500 + $800 = $1300.\n\nStep 2: Calculate the cost of insurance.\nJanet pays 10% of the total cost for insurance, so the cost of insurance is 10% of $1300, which is (10/100) * $1300 = $130.\n\nStep 3: Calculate the total amount Janet paid for the brooch.\nJanet pays $1300 for the brooch and $130 for insurance, so the total amount she paid is $1300 + $130 = $1430.\n\nTherefore, Janet paid $1430 for the brooch."
+  },
+  {
+    "orig_idx": 54,
+    "gold": "Patchy has just had 3 * 7 = <<3*7=21>>21 kittens\nSince Trixie's kittens are 12, both cats have 21 +12 = <<21+12=33>>33 kittens.\nCombining the adopted kittens with those from the two cats, the Doubtfire family now has 7 + 33 = <<7+33=40>>40 kittens.\n#### 40",
+    "lenient_pred": "40",
+    "strict_correct": false,
+    "completion": "Let's solve this problem step by step.\n\n1. **Identify the initial number of kittens:**\n   The Doubtfire sisters initially had 7 kittens adopted from the local animal shelter.\n\n2. **Determine the number of kittens from Patchy:**\n   Patchy has had thrice the number of adopted kittens.\n   \\[\n   \\text{Number of kittens from Patchy} = 3 \\times 7 = 21\n   \\]\n\n3. **Determine the number of kittens from Trixie:**\n   Trixie has had 12 kittens.\n\n4. **Calculate the total number of kittens now:**\n   Add the number of kittens from both Patchy and Trixie to the initial 7 kittens.\n   \\[\n   \\text{Total number of kittens} = 7 + 21 + 12 = 40\n   \\]\n\nTherefore, the Doubtfire family now has \\(\\boxed{40}\\) kittens."
+  },
+  {
+    "orig_idx": 158,
+    "gold": "Raphael spent 4 x $1.5 = $<<4*1.5=6>>6 for the pens.\nHe also spent 2 x $4 = $<<2*4=8>>8 for the notebooks.\nTherefore, Raphael spent a total of $6 + $8 + $20 = $<<6+8+20=34>>34 for the school supplies.\n#### 34",
+    "lenient_pred": "34",
+    "strict_correct": false,
+    "completion": "1. First, we need to calculate the total cost of the pens. Raphael bought 4 pens, and each pen cost $1.5. So, the total cost of the pens is:\n4 pens \u00d7 $1.5/pen = $6\n\n2. Next, we need to calculate the total cost of the notebooks. Raphael bought 2 notebooks, and each notebook cost $4. So, the total cost of the notebooks is:\n2 notebooks \u00d7 $4/notebook = $8\n\n3. Now, we need to add the total cost of the pens, notebooks, and bond paper. The cost of the pens is $6, the cost of the notebooks is $8, and the cost of the bond paper is $20. So, the total cost of all the items is:\n$6 (pens) + $8 (notebooks) + $20 (bond paper) = $34\n\nRaphael spent $34 on everything."
+  },
+  {
+    "orig_idx": 378,
+    "gold": "Splitting the pairs shows there were 10 pairs of socks * 2 socks/pair = <<10*2=20>>20 socks paired together.\nThis means she has washed a total of 20 paired socks + 15 loose socks = <<20+15=35>>35 socks.\nShe has therefore missed 50 socks \u2013 35 socks = <<50-35=15>>15 socks.\n#### 15",
+    "lenient_pred": "15",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step.\n\n1. First, let's find out how many socks Lindsay has washed in total. We know that she has washed 10 pairs of socks. Since each pair consists of 2 socks, we can calculate the number of socks she has washed by multiplying the number of pairs by 2:\n   10 pairs * 2 socks per pair = 20 socks\n\n2. Next, we know that Lindsay has also washed 15 loose socks. So, we add these 15 socks to the 20 socks she has already washed:\n   20 socks + 15 loose socks = 35 socks\n\n3. Finally, we subtract the number of socks Lindsay has washed (35 socks) from the total number of socks that need to be washed (50 socks) to find out how many socks Lindsay has missed:\n   50 socks - 35 socks = 15 socks\n\nTherefore, Lindsay has missed 15 socks."
+  },
+  {
+    "orig_idx": 418,
+    "gold": "Zack's locker is 5*4=<<5*4=20>>20 cubic inches.\nTimothy's locker is 20*2=<<20*2=40>>40 cubic inches.\n#### 40",
+    "lenient_pred": "40",
+    "strict_correct": false,
+    "completion": "1. Let's denote the volume of Timothy's locker as \\( T \\).\n2. Zack's locker is half as big as Timothy's locker, so the volume of Zack's locker is \\( \\frac{T}{2} \\).\n3. Peter's locker is 1/4 as big as Zack's locker, so the volume of Peter's locker is \\( \\frac{1}{4} \\times \\frac{T}{2} = \\frac{T}{8} \\).\n\nWe know that Peter's locker is 5 cubic inches:\n\\[ \\frac{T}{8} = 5 \\]\n\nTo find \\( T \\), multiply both sides of the equation by 8:\n\\[ T = 5 \\times 8 \\]\n\nCalculate the value:\n\\[ T = 40 \\]\n\nSo, the volume of Timothy's locker is:\n\\[ \\boxed{40} \\]"
+  },
+  {
+    "orig_idx": 918,
+    "gold": "There are 6 x 2 = <<6*2=12>>12 students playing volleyball.\nThere are 16 + 22 = <<16+22=38>>38 students playing soccer.\nIn total there are 6 + 12 + 38 = <<6+12+38=56>>56 students.\n#### 56",
+    "lenient_pred": "56",
+    "strict_correct": false,
+    "completion": "Step 1: Determine the number of students playing volleyball.\nSince there are twice as many students playing volleyball as there are playing tennis, we can find the number of volleyball players by doubling the number of tennis players. There are 6 students playing tennis, so there are 2 * 6 = 12 students playing volleyball.\n\nStep 2: Calculate the total number of students playing tennis and volleyball.\nNow that we know there are 6 students playing tennis and 12 students playing volleyball, we can find the total number of students playing either sport by adding the two numbers together. This gives us 6 + 12 = 18 students playing either tennis or volleyball.\n\nStep 3: Determine the total number of students participating in soccer.\nWe are given that there are 16 boys and 22 girls playing soccer. To find the total number of students participating in soccer, we can simply add the number of boys and girls together. This gives us 16 + 22 = 38 students playing soccer.\n\nStep 4: Calculate the total number of students participating in tennis, volleyball, and soccer.\nTo find the total number of students participating in any of the three sports, we can add the number of students playing tennis, volleyball, and soccer together. This gives us 18 + 38 = 56 students participating in tennis, volleyball, or soccer.\n\n#### Final Answer: 56"
+  },
+  {
+    "orig_idx": 1118,
+    "gold": "Tate has a total of 4 + 3 = <<4+3=7>>7 male fishes.\nHe has a total of 7 + 5 = <<7+5=12>>12 female fishes.\nAfter the purchases, he has 7 + 2 + 2 = <<7+2+2=11>>11 male fishes.\nAfter the purchases, he has 12 + 1 + 3 = <<12+1+3=16>>16 female fishes.\nIn his pond, there are this many more female fishes than male fishes 16 - 11 = <<16-11=5>>5 fishes.\n#### 5",
+    "lenient_pred": "5",
+    "strict_correct": true,
+    "completion": "1. Calculate the total number of male and female guppies and goldfish before buying new ones:\n   - Male guppies: 4\n   - Female guppies: 7\n   - Male goldfishes: 3\n   - Female goldfishes: 5\n\n2. Calculate the total number of male and female fish after buying new ones:\n   - Male guppies: 4 (initial) + 2 (bought) = 6\n   - Female guppies: 7 (initial) + 1 (bought) = 8\n   - Male goldfishes: 3 (initial) + 2 (bought) = 5\n   - Female goldfishes: 5 (initial) + 3 (bought) = 8\n\n3. Calculate the total number of male and female fish after buying new ones:\n   - Total male fish: 6 (guppies) + 5 (goldfish) = 11\n   - Total female fish: 8 (guppies) + 8 (goldfish) = 16\n\n4. Calculate the difference between the total number of female fish and male fish:\n   - Difference: 16 (female fish) - 11 (male fish) = 5\n\nFinal Answer: #### 5"
+  },
+  {
+    "orig_idx": 45,
+    "gold": "If she wrote five articles on Monday, then on Tuesday she wrote 2/5* 5 = 2 more articles.\nThe total number of articles she wrote on Tuesday is 5+2 = <<5+2=7>>7\nOn Wednesday, the number of articles was twice the number she wrote on Tuesday, so it was 2*7 = <<2*7=14>>14 articles.\nOver the three days, she wrote 5+7 +14 = <<5+7+14=26>>26 articles.\nIf each article takes her 4 hours to research and write about, she spent 4*26 = <<4*26=104>>104 hours on all the articles.\n#### 104",
+    "lenient_pred": "104",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step:\n\n1. Determine the number of articles written each day:\n   - On Monday, Meredith wrote 5 articles.\n   - On Tuesday, she wrote 2/5 times more articles than on Monday. To find out how many more articles that is, we calculate:\n     \\[\n     \\text{Additional articles on Tuesday} = \\frac{2}{5} \\times 5 = 2\n     \\]\n     So, on Tuesday, Meredith wrote:\n     \\[\n     5 + 2 = 7 \\text{ articles}\n     \\]\n   - On Wednesday, Meredith wrote twice the number of articles she wrote on Tuesday. Therefore, the number of articles written on Wednesday is:\n     \\[\n     2 \\times 7 = 14 \\text{ articles}\n     \\]\n\n2. Calculate the total number of articles written over the three days:\n   \\[\n   \\text{Total articles} = 5 + 7 + 14 = 26\n   \\]\n\n3. Determine the total time spent writing articles. Since each article takes 4 hours to write, the total time spent is:\n   \\[\n   \\text{Total time} = 26 \\times 4 = 104 \\text{ hours}\n   \\]\n\nThe total number of hours Meredith spent writing articles in the three days is:\n\\[\n\\boxed{104}\n\\]"
+  },
+  {
+    "orig_idx": 1039,
+    "gold": "First find the length of each piece of fabric by adding 2 feet to the bed's length: 6 feet + 2 feet = <<6+2=8>>8 feet\nThen find the width of each piece of fabric by adding 2 feet to the bed's width: 8 feet + 2 feet = <<8+2=10>>10 feet\nThen find the square footage of each piece of fabric by multiplying its length and width: 8 feet * 10 feet = <<8*10=80>>80 square feet\nThen double that amount since Jim needs two pieces of fabric: 80 square feet/piece * 2 pieces = <<80*2=160>>160 square feet\n#### 160",
+    "lenient_pred": "160",
+    "strict_correct": false,
+    "completion": "To find the total amount of fabric Jim needs, we need to calculate the area of the two pieces of fabric that he requires.\n\nStep 1: Calculate the dimensions of the fabric\nThe dimensions of the bed are 6 feet long and 8 feet wide. Since the fabric is 2 feet longer and 2 feet wider than the bed, the dimensions of the fabric will be:\n- Length: 6 feet (bed) + 2 feet (additional length) = 8 feet\n- Width: 8 feet (bed) + 2 feet (additional width) = 10 feet\n\nStep 2: Calculate the area of one piece of fabric\nThe area of one piece of fabric can be calculated using the formula for the area of a rectangle:\nArea = Length \u00d7 Width\n\nFor one piece of fabric, the area is:\nArea = 8 feet \u00d7 10 feet = 80 square feet\n\nStep 3: Calculate the total amount of fabric needed\nSince Jim needs two pieces of fabric, we need to multiply the area of one piece by 2:\nTotal fabric needed = 80 square feet \u00d7 2 = 160 square feet\n\nTherefore, Jim needs to buy 160 square feet of fabric for the comforter."
+  },
+  {
+    "orig_idx": 338,
+    "gold": "If 10 is added to the smallest group (hence to the total number of students), it would make all 3 groups equal to give (200+10)/3 = <<(200+10)/3=70>>70 in each group.\nNow taking the 10 away from one group gives the number of the smallest group as 70-10 = <<70-10=60>>60 students.\n#### 60",
+    "lenient_pred": "60",
+    "strict_correct": false,
+    "completion": "Let's break down the information given:\n\n1. There are a total of 200 students.\n2. The class is split into 3 groups.\n3. Two of the groups are equal in size.\n4. The smallest group has 10 fewer students than each of the other two groups.\n\nWe will use variables to represent the sizes of the three groups:\n\n- Let x be the number of students in the largest group.\n- Let y be the number of students in the second largest group (which is equal to x).\n- Let z be the number of students in the smallest group.\n\nFrom the given information, we have the following equations:\n\n1. x + y + z = 200 (since there are 200 students in total)\n2. y = x (since two of the groups are equal in size)\n3. z = x - 10 (since the smallest group has 10 fewer students than each of the other two groups)\n\nNow, let's substitute the values from equations 2 and 3 into equation 1:\n\nx + x + (x - 10) = 200\n\nSimplifying the equation:\n\n3x - 10 = 200\n\nAdding 10 to both sides of the equation:\n\n3x = 210\n\nDividing both sides by 3:\n\nx = 70\n\nNow, we can find the number of students in the smallest group by substituting the value of x into equation 3:\n\nz = x - 10 = 70 - 10 = 60\n\nTherefore, there are 60 students in the smallest group."
+  },
+  {
+    "orig_idx": 1229,
+    "gold": "In November, the toy's price was $<<40=40>>40.\nThe 80% increment represents 40*0.8=$32\nIn December, the toy's price was 40 + 32 = $<<40+32=72>>72.\nThe 50% increment from January represents 72*0.5=<<72*0.5=36>>36\nIn January, the toy's price is 72 - 36 = $<<72-36=36>>36.\n#### 36",
+    "lenient_pred": "36",
+    "strict_correct": true,
+    "completion": "1. First, we need to find the new price of the toy after the 80% increase in December.\n   - The original price is $40.\n   - 80% of $40 is calculated as: (80/100) * $40 = $32.\n   - Therefore, the new price after the increase is: $40 + $32 = $72.\n\n2. Next, we need to find the new price of the toy after the 50% decrease in January.\n   - The price after the increase is $72.\n   - 50% of $72 is calculated as: (50/100) * $72 = $36.\n   - Therefore, the new price after the decrease is: $72 - $36 = $36.\n\nFinal Answer: #### 36"
+  },
+  {
+    "orig_idx": 995,
+    "gold": "Adam's father gave him $6 * 2 = $<<6*2=12>>12.\nSo considering the price Adam needed to pay $30 - $12 - $6 = $<<30-12-6=12>>12 for his trousers from his savings.\n#### 12",
+    "lenient_pred": "12",
+    "strict_correct": false,
+    "completion": "To determine how much money Adam had to contribute from his savings, we need to first calculate the total amount of money he received from his mother and father, and then subtract this amount from the total cost of the trousers.\n\n1. **Calculate the total amount received from parents:**\n   - Adam's mother gave him $6.\n   - Adam's father gave him twice as much as his mother, so:\n     \\[\n     2 \\times 6 = 12\n     \\]\n   - Therefore, the total amount received from both parents is:\n     \\[\n     6 + 12 = 18\n     \\]\n\n2. **Calculate the total cost of the trousers:**\n   - Adam bought the trousers for $30.\n\n3. **Calculate the amount Adam had to contribute from his savings:**\n   - Subtract the total amount received from his parents from the total cost of the trousers:\n     \\[\n     30 - 18 = 12\n     \\]\n\nThus, the amount of money Adam had to contribute from his savings is \\(\\boxed{12}\\)."
+  },
+  {
+    "orig_idx": 765,
+    "gold": "If George has 200 bananas, 45% more than that number is 45/100*200 = <<200*0.45=90>>90\nThe total number of pears that George has is 200+90 =<<200+90=290>>290\nTogether, George has 290 pears + 200 bananas = <<290+200=490>>490 fruits\n#### 490",
+    "lenient_pred": "490",
+    "strict_correct": true,
+    "completion": "1. To solve this problem, we will start by determining the number of pears that George has.\n2. We know that George has 45% more pears than bananas.\n3. We can calculate the number of pears by multiplying the number of bananas by 1.45 (since 100% + 45% = 145% = 1.45).\n4. George has 200 bananas.\n5. So, the number of pears is 200 bananas * 1.45 = 290 pears.\n6. Now, we will find the total number of fruits by adding the number of bananas and pears together.\n7. Total number of fruits = 200 bananas + 290 pears = 490 fruits.\n####490####"
+  },
+  {
+    "orig_idx": 388,
+    "gold": "First find the number of messages Mr. Yu gets: 66 messages / 3 = <<66/3=22>>22 messages\nThen add that to the number of messages Ms. Thompson gets to find the total: 66 messages + 22 messages = <<66+22=88>>88 messages\n#### 88",
+    "lenient_pred": "88",
+    "strict_correct": false,
+    "completion": "1. First, we need to determine the number of messages delivered to Mr. Yu.\n2. To do this, we take one-third of the number of messages delivered to Ms. Thompson. \n   \\[\n   \\text{Messages to Mr. Yu} = \\frac{1}{3} \\times 66\n   \\]\n3. Performing the multiplication:\n   \\[\n   \\frac{1}{3} \\times 66 = 22\n   \\]\n   So, Mr. Yu receives 22 messages.\n4. Now, we need to find the total number of messages delivered.\n5. To find the total, we add the number of messages delivered to Ms. Thompson and Mr. Yu:\n   \\[\n   \\text{Total messages} = 66 + 22\n   \\]\n6. Performing the addition:\n   \\[\n   66 + 22 = 88\n   \\]\n7. Therefore, the total number of messages delivered is:\n   \\[\n   \\boxed{88}\n   \\]"
+  },
+  {
+    "orig_idx": 824,
+    "gold": "The number of cat food tins that Kimberley has bought is 8 \u00d7 11 = <<8*11=88>>88.\nWhilst the number of dog food tins she has bought is 6 \u00d7 6 = <<6*6=36>>36.\nThere are 88 - 36 = <<88-36=52>>52 more tins of cat food than dog food.\n#### 52",
+    "lenient_pred": "52",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to follow these steps:\n\n1. Calculate the total number of tins of cat food Kimberly bought.\n2. Calculate the total number of tins of dog food Kimberly bought.\n3. Subtract the total number of dog food tins from the total number of cat food tins to find the difference.\n\nLet's start with the first step:\n\n1. Calculate the total number of tins of cat food:\n   \\[\n   \\text{Number of cat food packages} \\times \\text{Tins per cat food package} = 8 \\times 11 = 88\n   \\]\n   So, Kimberly bought 88 tins of cat food.\n\n2. Calculate the total number of tins of dog food:\n   \\[\n   \\text{Number of dog food packages} \\times \\text{Tins per dog food package} = 6 \\times 6 = 36\n   \\]\n   So, Kimberly bought 36 tins of dog food.\n\n3. Subtract the total number of dog food tins from the total number of cat food tins to find the difference:\n   \\[\n   \\text{Total cat food tins} - \\text{Total dog food tins} = 88 - 36 = 52\n   \\]\n\nTherefore, Kimberly bought \\boxed{52} more tins of cat food than dog food."
+  },
+  {
+    "orig_idx": 1103,
+    "gold": "A third of the large jellyfish change color, so there are 6 * 3 = <<6*3=18>>18 large jellyfish.\nA fifth of the jellyfish are large, so there are 18 * 5 = <<18*5=90>>90 jellyfish in the tank.\n#### 90",
+    "lenient_pred": "90",
+    "strict_correct": false,
+    "completion": "Let's solve this step by step.\n\n1. Let's denote the total number of jellyfish in the tank by \\( N \\).\n2. According to the problem, a fifth of the jellyfish are large. Therefore, the number of large jellyfish is \\( \\frac{N}{5} \\).\n3. A third of the large jellyfish change color from green to blue under UV light. This means \\( \\frac{1}{3} \\) of \\( \\frac{N}{5} \\) jellyfish change color. So, the number of jellyfish that change color is \\( \\frac{1}{3} \\times \\frac{N}{5} = \\frac{N}{15} \\).\n4. We are given that 6 jellyfish change color. Therefore, we can set up the equation \\( \\frac{N}{15} = 6 \\).\n5. Solving for \\( N \\), we multiply both sides of the equation by 15: \\( N = 6 \\times 15 \\).\n6. This gives us \\( N = 90 \\).\n\nSo, the total number of jellyfish in the tank is \\( \\boxed{90} \\)."
+  },
+  {
+    "orig_idx": 487,
+    "gold": "The four horses can consume 4 x 5 pounds = <<4*5=20>>20 pounds of oats per meal.\nThus, they can consume 2 x 20 pounds = <<2*20=40>>40 pounds of oats a day.\nSo, uncle Ben needs 5 x 40 pounds = <<5*40=200>>200 pounds of oats to fed his horses for five days.\nTherefore, uncle Ben needs 200/50 = <<200/50=4>>4 bags of oats.\n#### 4",
+    "lenient_pred": "4",
+    "strict_correct": false,
+    "completion": "To solve this problem, we need to calculate the total amount of oats required for Uncle Ben's horses over a period of five days. Here are the steps:\n\n1. Calculate the total amount of oats consumed by one horse in one day:\n   - Each horse consumes 5 pounds of oats per meal.\n   - The horses are fed twice a day.\n   - Therefore, one horse consumes 5 * 2 = 10 pounds of oats in one day.\n\n2. Calculate the total amount of oats consumed by all four horses in one day:\n   - There are four horses.\n   - So, all horses together consume 10 * 4 = 40 pounds of oats in one day.\n\n3. Calculate the total amount of oats consumed by all four horses in five days:\n   - The horses consume 40 pounds of oats per day.\n   - For five days, they will consume 40 * 5 = 200 pounds of oats.\n\n4. Determine the number of bags of oats needed:\n   - Each bag contains 50 pounds of oats.\n   - To find out how many bags are needed, divide the total amount of oats required by the weight of one bag.\n   - 200 pounds of oats / 50 pounds per bag = 4 bags.\n\nTherefore, Uncle Ben needs 4 bags of oats to feed his horses for five days."
+  }
+]

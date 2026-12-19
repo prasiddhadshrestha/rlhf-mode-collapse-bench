@@ -1,0 +1,212 @@
+[
+  {
+    "orig_idx": 1023,
+    "gold": "The number of sandwiches they eat in one day is 5 + 4 + 2 = <<5+4+2=11>>11 sandwiches.\nThe number of sandwiches they eat in a week is 11 * 7 = <<11*7=77>>77 sandwiches.\n#### 77",
+    "lenient_pred": "77",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to determine the total number of sandwiches eaten by the family in one week. Let's break it down step by step.\n\n1. **Calculate the daily sandwich consumption:**\n   - Man eats 5 sandwiches per day.\n   - Wife eats 4 sandwiches per day.\n   - Son eats 2 sandwiches per day.\n\n   Total daily consumption = 5 + 4 + 2 = 11 sandwiches.\n\n2. **Calculate the weekly sandwich consumption:**\n   - There are 7 days in a week.\n\n   Total weekly consumption = 11 sandwiches/day \u00d7 7 days = 77 sandwiches.\n\n3. **Final Answer:**\n   \\[\n   \\boxed{77}\n   \\]"
+  },
+  {
+    "orig_idx": 161,
+    "gold": "Locsin caught 10 - 5 = <<10-5=5>>5 starfishes.\nThey caught 10 + 5 = <<10+5=15>>15 starfishes.\nLocsin caught 6 - 3 = <<6-3=3>>3 seahorses\nThey caught 6 + 3 = <<6+3=9>>9 seahorses\nLocsin caught 3 + 2 = <<3+2=5>>5 clownfish.\nSo, they caught 3 + 5 = <<3+5=8>>8 clownfish.\nTherefore, Anakin and Locsin were able to catch a total of 15 + 9 + 8 = <<15+9+8=32>>32 fish.\n#### 32",
+    "lenient_pred": "32",
+    "strict_correct": true,
+    "completion": "1. **Calculate the number of starfish Locsin caught:**\n   - Anakin caught 10 starfish.\n   - Locsin caught 5 fewer starfish than Anakin: \\(10 - 5 = 5\\) starfish.\n\n2. **Calculate the number of sea horses Locsin caught:**\n   - Anakin caught 6 sea horses.\n   - Locsin caught 3 fewer sea horses than Anakin: \\(6 - 3 = 3\\) sea horses.\n\n3. **Calculate the number of clownfish Locsin caught:**\n   - Anakin caught 3 clownfish.\n   - Locsin caught 2 more clownfish than Anakin: \\(3 + 2 = 5\\) clownfish.\n\n4. **Calculate the total number of starfish caught:**\n   - Anakin caught 10 starfish.\n   - Locsin caught 5 starfish.\n   - Total starfish: \\(10 + 5 = 15\\).\n\n5. **Calculate the total number of sea horses caught:**\n   - Anakin caught 6 sea horses.\n   - Locsin caught 3 sea horses.\n   - Total sea horses: \\(6 + 3 = 9\\).\n\n6. **Calculate the total number of clownfish caught:**\n   - Anakin caught 3 clownfish.\n   - Locsin caught 5 clownfish.\n   - Total clownfish: \\(3 + 5 = 8\\).\n\n7. **Calculate the total number of fish caught:**\n   - Total fish = Total starfish + Total sea horses + Total clownfish\n   - Total fish = \\(15 + 9 + 8 = 32\\).\n\nFinal Answer: #### 32"
+  },
+  {
+    "orig_idx": 36,
+    "gold": "He eats 2 yogurts a day so over 30 days he will need 2*30 = <<2*30=60>>60 yogurts\nThe yogurt is sold as 4 units for $5.00 and he needs 60 yogurts so that\u2019s 60/4 = <<60/4=15>>15 4-packs\nEach 4-pack is $5.00 and he needs 15 4-packs so he will spend $5*15 = $<<5*15=75.00>>75.00 on yogurt\n#### 75",
+    "lenient_pred": "75",
+    "strict_correct": false,
+    "completion": "To solve this problem, we need to follow these steps:\n\n1. Determine how many yogurts Terry eats in a day.\n2. Calculate the number of yogurts Terry eats in 30 days.\n3. Determine the cost per set of 4 yogurts.\n4. Calculate the total cost for the number of yogurts Terry eats in 30 days.\n\nLet's go through each step in detail:\n\n1. Terry eats 2 yogurts a day.\n2. In 30 days, Terry eats \\(2 \\times 30 = 60\\) yogurts.\n3. The yogurts are currently on sale at 4 yogurts for $5.00.\n4. The cost per yogurt is \\(\\frac{5.00}{4} = 1.25\\) dollars.\n5. The total cost for 60 yogurts is \\(60 \\times 1.25 = 75.00\\) dollars.\n\nSo, the final answer is:\n\n\\[\n\\boxed{75}\n\\]"
+  },
+  {
+    "orig_idx": 1208,
+    "gold": "Trinity sells magazines at 11/8*$72=$<<11/8*72=99>>99.\nIf she bought the magazines at $72, she makes a profit of $99-$72=$27\n#### 27",
+    "lenient_pred": "27",
+    "strict_correct": false,
+    "completion": "To solve this problem, we need to follow these steps:\n\n1. **Determine the selling price of the magazines:**\n   Trinity sells the magazines at \\( \\frac{11}{8} \\) of the price she bought them. The cost price of the magazines is $72.\n   \\[\n   \\text{Selling price} = \\frac{11}{8} \\times 72\n   \\]\n\n2. **Calculate the selling price:**\n   \\[\n   \\text{Selling price} = \\frac{11 \\times 72}{8}\n   \\]\n   \\[\n   \\text{Selling price} = \\frac{792}{8}\n   \\]\n   \\[\n   \\text{Selling price} = 99\n   \\]\n\n3. **Calculate the profit:**\n   Profit is the difference between the selling price and the cost price.\n   \\[\n   \\text{Profit} = \\text{Selling price} - \\text{Cost price}\n   \\]\n   \\[\n   \\text{Profit} = 99 - 72\n   \\]\n   \\[\n   \\text{Profit} = 27\n   \\]\n\nTherefore, Trinity's profit is \\(\\boxed{27}\\)."
+  },
+  {
+    "orig_idx": 429,
+    "gold": "I = <<6=6>>6\nSister = 6/2 + 4 = <<6/2+4=7>>7\n6 + 7 = <<6+7=13>>13 letters\nTogether Indras and her sister have 13 letters in their names.\n#### 13",
+    "lenient_pred": "13",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to follow these steps:\n\n1. Identify the number of letters in Indras' name.\n2. Calculate the number of letters in her sister's name.\n3. Add the number of letters in both names to get the total.\n\nStep 1: Indras' name has 6 letters.\nStep 2: Her sister's name has 4 more letters than half of the letters in Indras' name. Half of Indras' name is \\( \\frac{6}{2} = 3 \\). Adding 4 to this gives \\( 3 + 4 = 7 \\). So, her sister's name has 7 letters.\nStep 3: Adding the number of letters in both names, we get \\( 6 + 7 = 13 \\).\n\nThe total number of letters in Indras and her sister's names is \\(\\boxed{13}\\)."
+  },
+  {
+    "orig_idx": 362,
+    "gold": "First, find the total amount of stuffing in one Rottweiler bed and one chihuahua bed: 2 pounds + 8 pounds = <<2+8=10>>10 pounds\nThen divide the total stuffing amount by 2 to find the average stuffing amount: 10 pounds / 2 = <<10/2=5>>5 pounds\nThen find the amount of stuffing in 4 chihuahua beds: 2 pounds/bed * 4 beds = <<2*4=8>>8 pounds\nThen find the amount of stuffing in 3 collie beds: 5 pounds/bed * 3 beds = <<5*3=15>>15 pounds\nThen add the two amounts of stuffing to find the total amount of stuffing needed: 8 pounds + 15 pounds = <<8+15=23>>23 pounds\n#### 23",
+    "lenient_pred": "23",
+    "strict_correct": true,
+    "completion": "To solve this problem, we need to determine the amount of stuffing required for each type of bed and then calculate the total amount needed for the specified quantities.\n\n1. **Stuffing required for a Rottweiler bed**: 8 pounds.\n2. **Stuffing required for a Chihuahua bed**: 2 pounds.\n3. **Stuffing required for a Collie bed**: The average amount of stuffing between a Rottweiler and a Chihuahua bed.\n\nFirst, calculate the average amount of stuffing for a Collie bed:\n\\[\n\\text{Average stuffing} = \\frac{\\text{Stuffing for a Rottweiler} + \\text{Stuffing for a Chihuahua}}{2} = \\frac{8 + 2}{2} = \\frac{10}{2} = 5 \\text{ pounds}\n\\]\n\nNext, calculate the total amount of stuffing needed for 4 Chihuahua beds:\n\\[\n\\text{Stuffing for 4 Chihuahua beds} = 4 \\times 2 = 8 \\text{ pounds}\n\\]\n\nThen, calculate the total amount of stuffing needed for 3 Collie beds:\n\\[\n\\text{Stuffing for 3 Collie beds} = 3 \\times 5 = 15 \\text{ pounds}\n\\]\n\nFinally, add the stuffing required for both types of beds to get the total amount needed:\n\\[\n\\text{Total stuffing} = \\text{Stuffing for 4 Chihuahua beds} + \\text{Stuffing for 3 Collie beds} = 8 + 15 = 23 \\text{ pounds}\n\\]\n\n#### 23 ####"
+  },
+  {
+    "orig_idx": 333,
+    "gold": "Furniture United's offer is 1,350 + (6 *350) = $<<1350+(6*350)=3450>>3,450\nCozy Homes's offer is 1,100 + (9 * 250) = $<<1100+9*250=3350>>3,350\nThe difference is 3,450 \u2013 3,350 = $<<3450-3350=100>>100\n#### 100",
+    "lenient_pred": "100",
+    "strict_correct": false,
+    "completion": "To find the cost difference between the two offers, we need to calculate the total cost for each offer and then determine the difference.\n\n**Step 1: Calculate the total cost for Furniture United.**\n- **Advance payment:** $1,350\n- **Monthly installments:** 6 installments \u00d7 $350 = $2,100\n\n**Total cost for Furniture United:**\n\\[\n1,350 + 2,100 = 3,450\n\\]\n\n**Step 2: Calculate the total cost for Cozy Homes.**\n- **Advance payment:** $1,100\n- **Monthly installments:** 9 installments \u00d7 $250 = $2,250\n\n**Total cost for Cozy Homes:**\n\\[\n1,100 + 2,250 = 3,350\n\\]\n\n**Step 3: Determine the cost difference.**\n\\[\n3,450 - 3,350 = 100\n\\]\n\n**Final Answer:**\n\\[\n\\boxed{100}\n\\]"
+  },
+  {
+    "orig_idx": 200,
+    "gold": "Baldur gets 5 x 5 = <<5*5=25>>25 liters of water in the morning.\nHe gets 6 x 5 = <<6*5=30>>30 liters of water in the afternoon.\nTherefore, the total liters of water he gets every day is 30 + 25 = <<30+25=55>>55.\n#### 55",
+    "lenient_pred": "55",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to calculate the total amount of water Baldur gets every day. Here's the step-by-step solution:\n\n1. **Calculate the daily water consumption in pails:**\n   - Morning pails: 5 pails\n   - Afternoon pails: 6 pails\n   - **Total pails per day:** \\(5 + 6 = 11\\) pails\n\n2. **Determine the total volume of water in pails:**\n   - Each pail contains 5 liters of water.\n   - **Total volume in liters:** \\(11 \\text{ pails} \\times 5 \\text{ liters/pail} = 55 \\text{ liters}\\)\n\n3. **Final Answer:**\n   \\[\n   \\boxed{55}\n   \\]"
+  },
+  {
+    "orig_idx": 1200,
+    "gold": "Let m be the number of mugs\n8+4*m=40\n4*m=40-8=32\n4m=<<32=32>>32\nm=<<8=8>>8\n#### 8",
+    "lenient_pred": "8",
+    "strict_correct": false,
+    "completion": "To solve the problem, let's follow these steps:\n\n1. **Define the variable:**\n   \n   Let \\( x \\) be the number of coffee mugs in the teacher\u2019s lounge.\n\n2. **Translate the problem into an equation:**\n   \n   The problem states: \"Eight more than four times the number of coffee mugs in the teacher\u2019s lounge is 40.\"\n   \n   This can be written as:\n   \\[\n   4x + 8 = 40\n   \\]\n\n3. **Solve for \\( x \\):**\n   \n   - **Subtract 8 from both sides:**\n     \\[\n     4x = 40 - 8\n     \\]\n     \\[\n     4x = 32\n     \\]\n   \n   - **Divide both sides by 4:**\n     \\[\n     x = \\frac{32}{4}\n     \\]\n     \\[\n     x = 8\n     \\]\n\n4. **Final Answer:**\n   \n   The number of coffee mugs in the teacher\u2019s lounge is \\(\\boxed{8}\\)."
+  },
+  {
+    "orig_idx": 148,
+    "gold": "The total cost of the tickets is 12+10=<<12+10=22>>22 dollars.\nBrittany's mom gave the cashier 22+8=<<22+8=30>>30 dollars.\n#### 30",
+    "lenient_pred": "30",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Calculate the total cost of the tickets:**\n   - Adult ticket: \\$12\n   - Child ticket: \\$10\n   - **Total cost:** \\$12 + \\$10 = \\$22\n\n2. **Determine the amount paid:**\n   - Brittany's mom received \\$8 in change.\n   - **Amount paid:** Total cost + Change = \\$22 + \\$8 = \\$30\n\n3. **Final answer:**\n   \\[\n   \\boxed{30}\n   \\]"
+  },
+  {
+    "orig_idx": 1093,
+    "gold": "The north and south walls are 80 square feet each because 10 x 8 = <<10*8=80>>80\nThe east and west walls are 40 square feet because 5 x 8 = <<5*8=40>>40\nThe south and north walls total 160 square feet because 80 x 2 = <<80*2=160>>160\nThe East and west walls total 80 square feet because 40 x 2 = <<40*2=80>>80\nAll the walls total 240 square feet because 160 + 80 = <<160+80=240>>240\nHe will need 12 gallons of paint because 240 / 20 = <<240/20=12>>12\nIt will cost $144 because 12 x 12 = <<12*12=144>>144\n#### 144",
+    "lenient_pred": "144",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to calculate the total area of the walls, determine the number of gallons of paint required, and then calculate the total cost.\n\n1. **Calculate the area of each wall:**\n   - **North and South walls:** Each is 10 feet wide and 8 feet high.\n     \\[\n     \\text{Area of one wall} = 10 \\times 8 = 80 \\text{ square feet}\n     \\]\n     Since there are two walls (north and south):\n     \\[\n     \\text{Total area for north and south walls} = 2 \\times 80 = 160 \\text{ square feet}\n     \\]\n   \n   - **East and West walls:** Each is 5 feet wide and 8 feet high.\n     \\[\n     \\text{Area of one wall} = 5 \\times 8 = 40 \\text{ square feet}\n     \\]\n     Since there are two walls (east and west):\n     \\[\n     \\text{Total area for east and west walls} = 2 \\times 40 = 80 \\text{ square feet}\n     \\]\n\n2. **Calculate the total area to be painted:**\n   \\[\n   \\text{Total area} = 160 + 80 = 240 \\text{ square feet}\n   \\]\n\n3. **Determine the number of gallons of paint required:**\n   Each gallon covers 20 square feet.\n   \\[\n   \\text{Number of gallons} = \\frac{240}{20} = 12 \\text{ gallons}\n   \\]\n\n4. **Calculate the total cost:**\n   Each gallon costs $12.\n   \\[\n   \\text{Total cost} = 12 \\times 12 = 144 \\text{ dollars}\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{144}\n\\]"
+  },
+  {
+    "orig_idx": 1207,
+    "gold": "Deandre will earn 56 x $0.50 = $<<56*0.5=28>>28 from the first tuna.\nHe will earn 46 x $0.50 = $<<46*0.5=23>>23 for the second tuna.\nAnd he will earn 26 x $0.50 = $<<26*0.5=13>>13 from the third tuna.\nTherefore, the total amount he will earn for all the tunas is $28 + $23 + $13= $<<28+23+13=64>>64.\n#### 64",
+    "lenient_pred": "64",
+    "strict_correct": false,
+    "completion": "To determine how much Deandre will earn after selling all the tunas, we need to follow these steps:\n\n1. Calculate the total weight of the tunas Deandre caught.\n2. Calculate the total earnings by multiplying the total weight by the cost per kilogram.\n\nLet's start with the first step:\n\n1. Calculate the total weight of the tunas:\n   \\[\n   \\text{Total weight} = 56 \\, \\text{kg} + 46 \\, \\text{kg} + 26 \\, \\text{kg}\n   \\]\n   \\[\n   \\text{Total weight} = 128 \\, \\text{kg}\n   \\]\n\n2. Calculate the total earnings by multiplying the total weight by the cost per kilogram:\n   \\[\n   \\text{Total earnings} = 128 \\, \\text{kg} \\times 0.50 \\, \\text{\\$/kg}\n   \\]\n   \\[\n   \\text{Total earnings} = 64 \\, \\text{\\$}\n   \\]\n\nThus, the final answer is:\n\\[\n\\boxed{64}\n\\]"
+  },
+  {
+    "orig_idx": 866,
+    "gold": "Let x = the number of books Anne has.\nThen x + 25 + x + 12 + x = 85\n3x + 37 = 85\n3x = 48\nx = 48 / 3 = <<48/3=16>>16 books\nAnne has 12 fewer books than Fawn, so Fawn has 16 + 12 = 28 books.\n#### 28",
+    "lenient_pred": "28",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Define the variables:**\n   - Let \\( F \\) be the number of books Fawn has.\n   - Anne has 12 fewer books than Fawn, so Anne has \\( F - 12 \\) books.\n   - Sofie has 25 more books than Anne, so Sofie has \\( (F - 12) + 25 = F + 13 \\) books.\n\n2. **Set up the equation:**\n   The total number of books is 85, so:\n   \\[\n   F + (F - 12) + (F + 13) = 85\n   \\]\n\n3. **Simplify the equation:**\n   Combine like terms:\n   \\[\n   3F + 1 = 85\n   \\]\n\n4. **Solve for \\( F \\):**\n   Subtract 1 from both sides:\n   \\[\n   3F = 84\n   \\]\n   Divide both sides by 3:\n   \\[\n   F = 28\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{28}\n\\]"
+  },
+  {
+    "orig_idx": 137,
+    "gold": "2 subs are $7.50 each so that\u2019s 2*7.50 = $<<2*7.5=15.00>>15.00\n2 bags of chips are $1.50 each so that\u2019s 2*1.50 = $<<2*1.50=3.00>>3.00\n2 cookies are $1.00 each so that\u2019s 2*1 = $<<2*1=2.00>>2.00\nHer delivery order will be 15+3+2= $<<15+3+2=20.00>>20.00\nThere\u2019s a 20% delivery fee on the $20.00 which adds .20*20 = $4.00 to her bill\nThe delivery order is $20.00, there\u2019s a $4.00 delivery fee and she adds a $5.00 tip for a total of 20+4+5 = $<<20+4+5=29.00>>29.00\n#### 29",
+    "lenient_pred": "29",
+    "strict_correct": false,
+    "completion": "To solve the problem step by step, we will calculate the total cost of the order, including the delivery fee and the tip, and then round it to the nearest cent.\n\n1. Calculate the cost of the subs:\n   \\[\n   2 \\text{ subs} \\times \\$7.50 \\text{ per sub} = \\$15.00\n   \\]\n\n2. Calculate the cost of the chips:\n   \\[\n   2 \\text{ bags of chips} \\times \\$1.50 \\text{ per bag} = \\$3.00\n   \\]\n\n3. Calculate the cost of the cookies:\n   \\[\n   2 \\text{ cookies} \\times \\$1.00 \\text{ per cookie} = \\$2.00\n   \\]\n\n4. Calculate the subtotal of the order:\n   \\[\n   \\$15.00 \\text{ (subs)} + \\$3.00 \\text{ (chips)} + \\$2.00 \\text{ (cookies)} = \\$20.00\n   \\]\n\n5. Calculate the delivery fee (20% of the subtotal):\n   \\[\n   0.20 \\times \\$20.00 = \\$4.00\n   \\]\n\n6. Add the delivery fee to the subtotal to get the total before the tip:\n   \\[\n   \\$20.00 + \\$4.00 = \\$24.00\n   \\]\n\n7. Add the tip to the total before the tip:\n   \\[\n   \\$24.00 + \\$5.00 = \\$29.00\n   \\]\n\nTherefore, the total cost of Rory's delivery order is:\n\\[\n\\boxed{29.00}\n\\]"
+  },
+  {
+    "orig_idx": 927,
+    "gold": "First find the number of calories in a mini cinnamon roll: 600 calories / 3 = <<600/3=200>>200 calories\nThen multiply that number by the number of mini cinnamon rolls: 200 calories/roll * 200 rolls = <<200*200=40000>>40000 calories\nThen find the number of calories in a mini blueberry muffin: 450 calories / 3 = <<450/3=150>>150 calories\nThen multiply that number by the number of mini blueberry muffins: 150 calories/muffin * 300 muffins = <<150*300=45000>>45000 calories\nThen add the number of calories from each type of pastry to find the total number of calories: 45000 calories + 40000 calories = <<45000+40000=85000>>85000 calories\n#### 85000",
+    "lenient_pred": "85000",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Calculate the calories for mini cinnamon rolls:**\n   - Andrew bakes 200 mini cinnamon rolls.\n   - Each mini cinnamon roll has \\( \\frac{1}{3} \\) of the calories of a normal cinnamon roll.\n   - A normal cinnamon roll has 600 calories.\n   - Therefore, each mini cinnamon roll has \\( \\frac{600}{3} = 200 \\) calories.\n   - Total calories for mini cinnamon rolls: \\( 200 \\times 200 = 40,000 \\) calories.\n\n2. **Calculate the calories for mini blueberry muffins:**\n   - Andrew bakes 300 mini blueberry muffins.\n   - Each mini blueberry muffin has \\( \\frac{1}{3} \\) of the calories of a normal blueberry muffin.\n   - A normal blueberry muffin has 450 calories.\n   - Therefore, each mini blueberry muffin has \\( \\frac{450}{3} = 150 \\) calories.\n   - Total calories for mini blueberry muffins: \\( 300 \\times 150 = 45,000 \\) calories.\n\n3. **Calculate the total calories for all pastries:**\n   - Total calories = Calories for mini cinnamon rolls + Calories for mini blueberry muffins\n   - Total calories = \\( 40,000 + 45,000 = 85,000 \\) calories.\n\n#### Final Answer: 85000"
+  },
+  {
+    "orig_idx": 669,
+    "gold": "5 + 3 + 0.25 = <<5+3+0.25=8.25>>8.25 tablespoons\n16 * 8.25 = <<16*8.25=132>>132 tablespoons\nSvetlana needed 132 tablespoons of dry ingredients to make 16 muffins.\n#### 132",
+    "lenient_pred": "132",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to determine the total amount of dry ingredients Svetlana would need to make 16 muffins. We will calculate the ingredients required for one muffin and then multiply by 16.\n\n1. **Calculate the ingredients for one muffin:**\n   - Flour: 5 tablespoons\n   - Sugar: 3 tablespoons\n   - Salt: 0.25 tablespoons\n\n2. **Total ingredients for one muffin:**\n   \\[\n   5 \\text{ (flour)} + 3 \\text{ (sugar)} + 0.25 \\text{ (salt)} = 8.25 \\text{ tablespoons}\n   \\]\n\n3. **Calculate the ingredients for 16 muffins:**\n   \\[\n   8.25 \\text{ tablespoons/muffin} \\times 16 \\text{ muffins} = 132 \\text{ tablespoons}\n   \\]\n\nTherefore, the total number of tablespoons of dry ingredients needed is:\n\n\\[\n\\boxed{132}\n\\]"
+  },
+  {
+    "orig_idx": 45,
+    "gold": "If she wrote five articles on Monday, then on Tuesday she wrote 2/5* 5 = 2 more articles.\nThe total number of articles she wrote on Tuesday is 5+2 = <<5+2=7>>7\nOn Wednesday, the number of articles was twice the number she wrote on Tuesday, so it was 2*7 = <<2*7=14>>14 articles.\nOver the three days, she wrote 5+7 +14 = <<5+7+14=26>>26 articles.\nIf each article takes her 4 hours to research and write about, she spent 4*26 = <<4*26=104>>104 hours on all the articles.\n#### 104",
+    "lenient_pred": "104",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to calculate the total number of hours Meredith spent writing articles over the three days: Monday, Tuesday, and Wednesday.\n\n1. **Calculate the number of articles written on Monday:**\n   \n   Meredith wrote 5 articles on Monday.\n\n2. **Calculate the number of articles written on Tuesday:**\n   \n   She wrote \\( \\frac{2}{5} \\) times more articles on Tuesday than on Monday.\n   \n   \\[\n   \\text{Articles on Tuesday} = 5 + \\left(\\frac{2}{5} \\times 5\\right) = 5 + 2 = 7 \\text{ articles}\n   \\]\n\n3. **Calculate the number of articles written on Wednesday:**\n   \n   She wrote twice the number of articles she wrote on Tuesday.\n   \n   \\[\n   \\text{Articles on Wednesday} = 2 \\times 7 = 14 \\text{ articles}\n   \\]\n\n4. **Calculate the total number of articles written over the three days:**\n   \n   \\[\n   \\text{Total articles} = 5 + 7 + 14 = 26 \\text{ articles}\n   \\]\n\n5. **Calculate the total number of hours spent writing:**\n   \n   Each article takes 4 hours to write.\n   \n   \\[\n   \\text{Total hours} = 26 \\times 4 = 104 \\text{ hours}\n   \\]\n\n**Final Answer:**\n\n\\[\n\\boxed{104}\n\\]"
+  },
+  {
+    "orig_idx": 42,
+    "gold": "To start the evening, there were 5 pies, each with 8 pieces, which is 5*8=<<5*8=40>>40 pieces of pie.\nIf only 14 remained, then 40-14=<<40-14=26>>26 pieces of pie had been taken by guests.\n#### 26",
+    "lenient_pred": "26",
+    "strict_correct": true,
+    "completion": "Let's break down the problem step by step.\n\n1. **Calculate the total number of pie pieces baked:**\n   - Grandma baked 5 apple pies.\n   - Each pie was cut into 8 pieces.\n   - Total pieces = \\( 5 \\times 8 = 40 \\) pieces.\n\n2. **Determine the number of pieces eaten by the guests:**\n   - There were 14 pieces remaining after the guests took their share.\n   - Pieces eaten by guests = Total pieces - Remaining pieces.\n   - Pieces eaten by guests = \\( 40 - 14 = 26 \\) pieces.\n\n3. **Find out how many guests participated:**\n   - Each guest took a certain number of pieces.\n   - However, the problem doesn't specify the number of guests, so we assume that the total number of pieces eaten is directly related to the guests.\n\nSince the problem asks for the number of pieces taken by the guests, and we've calculated that 26 pieces were eaten, the final answer is:\n\n#### 26 ####"
+  },
+  {
+    "orig_idx": 140,
+    "gold": "12 + 4 = <<12+4=16>>16 cars are either automatic or manual.\nSo, 20 - 16 = <<20-16=4>>4 cars are semi-automatic.\nTherefore, the percentage of semi-automatic cars is 4/20 x 100% = 20%.\n#### 20",
+    "lenient_pred": "20",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to determine the number of semi-automatic cars and then calculate what percentage they represent of the total number of cars available for rent.\n\n1. **Total number of cars available for rent**: 20\n\n2. **Number of automatic cars**: 12\n\n3. **Number of manual cars**: 4\n\n4. **Number of semi-automatic cars**: Total cars - (Automatic cars + Manual cars)\n   \\[\n   20 - (12 + 4) = 20 - 16 = 4\n   \\]\n\n5. **Calculate the percentage of semi-automatic cars**:\n   \\[\n   \\left( \\frac{\\text{Number of semi-automatic cars}}{\\text{Total number of cars}} \\right) \\times 100 = \\left( \\frac{4}{20} \\right) \\times 100 = 20\\%\n   \\]\n\n**Final Answer:**\n\\boxed{20}"
+  },
+  {
+    "orig_idx": 326,
+    "gold": "There were 20 - 8 = <<20-8=12>>12 people on the bus before 8 people got in at the second stop.\nThere were a total of 12 + 7 =<<12+7=19>>19 people at the second stop before 7 people went down.\nSo, 19 - 5 = <<19-5=14>>14 people got on the bus at the terminal.\n#### 14",
+    "lenient_pred": "14",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Let \\( x \\) be the number of people who got on the bus at the terminal.**\n\n2. **First bus stop:**\n   - 5 more people got on.\n   - Total people on the bus: \\( x + 5 \\).\n\n3. **Second bus stop:**\n   - 7 people got off.\n   - 8 more people got on.\n   - Total people on the bus: \\( (x + 5) - 7 + 8 = x + 6 \\).\n\n4. **Final condition:**\n   - After the second bus stop, there were 20 people heading to the third stop.\n   - So, \\( x + 6 = 20 \\).\n\n5. **Solve for \\( x \\):**\n   \\[\n   x + 6 = 20 \\\\\n   x = 20 - 6 \\\\\n   x = 14\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{14}\n\\]"
+  },
+  {
+    "orig_idx": 339,
+    "gold": "There are 60*(2/3)=<<60*(2/3)=40>>40 chickens.\nThere are 60-40=<<60-40=20>>20 cows.\nThe chickens have 40*2=<<40*2=80>>80 legs.\nThe cows have 20*4=<<20*4=80>>80 legs.\nThey have 80+80=<<80+80=160>>160 legs altogether.\n#### 160",
+    "lenient_pred": "160",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Define Variables:**\n   - Let \\( C \\) represent the number of cows.\n   - Since Farmer Brown has twice as many chickens as cows, the number of chickens is \\( 2C \\).\n\n2. **Set Up the Equation:**\n   - The total number of animals is 60. Therefore:\n     \\[\n     C + 2C = 60\n     \\]\n   - Combine like terms:\n     \\[\n     3C = 60\n     \\]\n\n3. **Solve for \\( C \\):**\n   \\[\n   C = \\frac{60}{3} = 20\n   \\]\n   So, there are 20 cows.\n\n4. **Find the Number of Chickens:**\n   \\[\n   \\text{Number of chickens} = 2C = 2 \\times 20 = 40\n   \\]\n\n5. **Calculate the Total Number of Legs:**\n   - Each cow has 4 legs, so the total number of legs from cows is:\n     \\[\n     20 \\times 4 = 80\n     \\]\n   - Each chicken has 2 legs, so the total number of legs from chickens is:\n     \\[\n     40 \\times 2 = 80\n     \\]\n   - Therefore, the total number of legs is:\n     \\[\n     80 + 80 = 160\n     \\]\n\n**Final Answer:**\n\\[\n\\boxed{160}\n\\]"
+  },
+  {
+    "orig_idx": 806,
+    "gold": "First find the pass rate for the fourth graders: 40 students / 100 students = <<40/100=.4>>.4\nThen double that to find the pass rate for the fifth graders: .4 * 2 = <<.4*2=.8>>.8\nThen multiply the fifth graders' pass rate by the number of fifth graders to find the total number of fifth graders who passed: .8 * 400 fifth graders = <<.8*400=320>>320 fifth graders\nNow add up the number of passing students from each grade to find to find the total number of passing students: 320 students + 40 students + 340 students = <<320+40+340=700>>700 students\nAdd up the total number of students in each grade to find the total number of students: 400 students + 100 students + 500 students = <<400+100+500=1000>>1000 students\nFinally, divide the number of passing students by the total number of students and multiply by 100% to find the total number who passed: 700 students / 1000 students * 100% = 70%\n#### 70",
+    "lenient_pred": "70",
+    "strict_correct": true,
+    "completion": "To find the overall pass rate, we need to determine the total number of students who passed and the total number of students who took the test, then calculate the pass rate.\n\n1. **Third Graders:**\n   - Number of third-graders: 500\n   - Number of third-graders who passed: 340\n   - Pass rate for third graders: \\( \\frac{340}{500} = 0.68 \\) or 68%\n\n2. **Fourth Graders:**\n   - Number of fourth-graders: 100\n   - Number of fourth-graders who passed: 40\n   - Pass rate for fourth graders: \\( \\frac{40}{100} = 0.40 \\) or 40%\n\n3. **Fifth Graders:**\n   - Number of fifth-graders: 400\n   - The pass rate for fifth graders is twice the fourth graders' pass rate.\n   - Pass rate for fifth graders: \\( 2 \\times 0.40 = 0.80 \\) or 80%\n   - Number of fifth-graders who passed: \\( 400 \\times 0.80 = 320 \\)\n\n4. **Total Students Who Passed:**\n   - Third graders: 340\n   - Fourth graders: 40\n   - Fifth graders: 320\n   - Total passed: \\( 340 + 40 + 320 = 700 \\)\n\n5. **Total Students Who Took the Test:**\n   - Third graders: 500\n   - Fourth graders: 100\n   - Fifth graders: 400\n   - Total students: \\( 500 + 100 + 400 = 1000 \\)\n\n6. **Overall Pass Rate:**\n   - Overall pass rate: \\( \\frac{700}{1000} = 0.70 \\) or 70%\n\n#### 70.0"
+  },
+  {
+    "orig_idx": 946,
+    "gold": "If Sam had seventy loaves of bread last Friday, seven times that number is 7*70 = 490 loaves.\nSince the bakery has 40 less than seven times as many loaves of bread as Sam had last Friday, the bakery has 490-40 = 450 loaves of bread\n#### 450",
+    "lenient_pred": "450",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step.\n\n1. **Identify the given information:**\n   - Sam had **70** loaves of bread last Friday.\n   - The bakery has **40 less than seven times** as many loaves as Sam had last Friday.\n\n2. **Translate the information into a mathematical expression:**\n   \n   Let \\( S \\) represent the number of loaves Sam had last Friday, which is **70**.\n   \n   The number of loaves the bakery has is:\n   \\[\n   7S - 40\n   \\]\n\n3. **Substitute the value of \\( S \\) into the expression:**\n   \\[\n   7 \\times 70 - 40\n   \\]\n\n4. **Perform the multiplication and subtraction:**\n   \\[\n   490 - 40 = 450\n   \\]\n\n5. **Final Answer:**\n   \\[\n   \\boxed{450}\n   \\]"
+  },
+  {
+    "orig_idx": 40,
+    "gold": "Ben\u2019s iPhone is 1*2 = <<1*2=2>>2 years old.\nBrandon\u2019s iPhone is 4*2 = <<4*2=8>>8 years old.\n#### 8",
+    "lenient_pred": "8",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Suzy\u2019s iPhone age**:  \n   Given that Suzy\u2019s iPhone is **1 year old**.\n\n2. **Ben\u2019s iPhone age**:  \n   Ben\u2019s iPhone is two times older than Suzy\u2019s iPhone.  \n   \\( \\text{Ben\u2019s age} = 2 \\times \\text{Suzy\u2019s age} = 2 \\times 1 = 2 \\) years.\n\n3. **Brandon\u2019s iPhone age**:  \n   Brandon\u2019s iPhone is four times as old as Ben\u2019s iPhone.  \n   \\( \\text{Brandon\u2019s age} = 4 \\times \\text{Ben\u2019s age} = 4 \\times 2 = 8 \\) years.\n\n**Final Answer:**  \n\\boxed{8}"
+  },
+  {
+    "orig_idx": 890,
+    "gold": "There are 100 x 1/4 = <<100*1/4=25>>25 indoor plants.\nSo, 100 - 25 = <<100-25=75>>75 plants are not indoor plants.\nThere are 75 x 2/3 = <<75*2/3=50>>50 outdoor plants.\nAnd 75 - 50 = <<75-50=25>>25 flowering plants.\nThus, 25/100 x 100% = 25% of the plants are flowering plants.\n#### 25",
+    "lenient_pred": "25",
+    "strict_correct": false,
+    "completion": "Let's break down the problem step by step.\n\n1. **Total number of plants in the garden:**  \n   \\( 100 \\)\n\n2. **Number of indoor plants:**  \n   \\( \\frac{1}{4} \\times 100 = 25 \\)\n\n3. **Remaining plants after indoor plants:**  \n   \\( 100 - 25 = 75 \\)\n\n4. **Number of outdoor plants:**  \n   \\( \\frac{2}{3} \\times 75 = 50 \\)\n\n5. **Number of flowering plants:**  \n   \\( 75 - 50 = 25 \\)\n\n6. **Percentage of flowering plants:**  \n   \\( \\frac{25}{100} \\times 100\\% = 25\\% \\)\n\n#### Final Answer: 25"
+  },
+  {
+    "orig_idx": 291,
+    "gold": "Each packet contains 5 chocolate bars so 8 packets contain a total of 8*5 = <<8*5=40>>40 bars\nEach adult gets 6 bars so 4 adults will get 6*4 = <<6*4=24>>24 bars in total\nThere are now 40-24 = <<40-24=16>>16 bars left\n16 bars are shared equally among 8 children, so each child will get 16/8 = <<16/8=2>>2 bars\n#### 2",
+    "lenient_pred": "2",
+    "strict_correct": true,
+    "completion": "To solve this problem, we need to determine how many chocolate bars are available and then distribute them according to the given conditions.\n\n1. **Calculate the total number of chocolate bars:**\n   - There are 8 packets.\n   - Each packet contains 5 chocolate bars.\n   - Total chocolate bars = 8 packets \u00d7 5 bars/packet = 40 bars.\n\n2. **Calculate the total number of chocolate bars distributed to the adults:**\n   - Each adult gets 6 chocolate bars.\n   - Number of adults = 4.\n   - Total chocolate bars distributed to adults = 4 adults \u00d7 6 bars/adult = 24 bars.\n\n3. **Calculate the remaining chocolate bars for the children:**\n   - Remaining chocolate bars = Total chocolate bars - Chocolate bars distributed to adults.\n   - Remaining chocolate bars = 40 bars - 24 bars = 16 bars.\n\n4. **Calculate the number of chocolate bars each child gets:**\n   - Number of children = 8.\n   - Chocolate bars per child = Remaining chocolate bars \u00f7 Number of children.\n   - Chocolate bars per child = 16 bars \u00f7 8 children = 2 bars.\n\n**Final Answer:**\n#### 2"
+  },
+  {
+    "orig_idx": 1151,
+    "gold": "After traveling 110 miles at first, Sid traveled 110 + 140 = <<110+140=250>>250 miles in total\nSince he spends 3 hours traveling after the first 2 hours, he traveled 3 + 2 = <<3+2=5>>5 hours\nOn average, Sid traveled 250 miles / 5 hours = <<250/5=50>>50 miles per hour.\n#### 50",
+    "lenient_pred": "50",
+    "strict_correct": true,
+    "completion": "To find the average speed Sid was traveling, we need to calculate the total distance traveled and the total time taken, then divide the total distance by the total time.\n\n1. **Calculate the total distance traveled:**\n   \\[\n   110 \\text{ miles} + 140 \\text{ miles} = 250 \\text{ miles}\n   \\]\n\n2. **Calculate the total time taken:**\n   \\[\n   2 \\text{ hours} + 3 \\text{ hours} = 5 \\text{ hours}\n   \\]\n\n3. **Calculate the average speed:**\n   \\[\n   \\text{Average speed} = \\frac{\\text{Total distance}}{\\text{Total time}} = \\frac{250 \\text{ miles}}{5 \\text{ hours}} = 50 \\text{ miles per hour}\n   \\]\n\n#### 50 ####"
+  },
+  {
+    "orig_idx": 1040,
+    "gold": "Monday = <<425=425>>425 letters\nTuesday = (1/5) * 425 + 17 = <<(1/5)*425+17=102>>102 letters\nWednesday = 2 * 102 + 5 = <<2*102+5=209>>209 letters\nTotal = 425 + 102 + 209 = <<425+102+209=736>>736 letters\nThe post office delivered 736 letters on Monday - Wednesday.\n#### 736",
+    "lenient_pred": "736",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Monday's deliveries**:  \n   The post office delivered **425** letters on Monday.\n\n2. **Tuesday's deliveries**:  \n   On Tuesday, they delivered 17 more than one-fifth as many as Monday.  \n   First, calculate one-fifth of Monday's deliveries:  \n   \\[\n   \\frac{1}{5} \\times 425 = 85\n   \\]  \n   Then, add 17:  \n   \\[\n   85 + 17 = 102\n   \\]  \n   So, **102** letters were delivered on Tuesday.\n\n3. **Wednesday's deliveries**:  \n   On Wednesday, they delivered 5 more than twice as many as they delivered on Tuesday.  \n   First, calculate twice Tuesday's deliveries:  \n   \\[\n   2 \\times 102 = 204\n   \\]  \n   Then, add 5:  \n   \\[\n   204 + 5 = 209\n   \\]  \n   So, **209** letters were delivered on Wednesday.\n\n4. **Total deliveries from Monday to Wednesday**:  \n   Add the number of letters delivered each day:  \n   \\[\n   425 + 102 + 209 = 736\n   \\]\n\n#### Final Answer:  \n736"
+  },
+  {
+    "orig_idx": 1126,
+    "gold": "Half of 40,000 kilometers is 40,000/2=<<40000/2=20000>>20,000 kilometers.\nAt 400 kilometers per day, it will take Alfie 20,000/400=50 days to fly a distance equal to half the earth's circumference.\n#### 50",
+    "lenient_pred": "50",
+    "strict_correct": false,
+    "completion": "To solve the problem, we need to determine how many days it will take Alfie, the albatross, to fly a distance equal to half of the circumference of the Earth.\n\n1. **Calculate half of the Earth's circumference:**\n   \n   The circumference of the Earth is 40,000 kilometers. Half of this distance is:\n   \\[\n   \\frac{40,000 \\text{ km}}{2} = 20,000 \\text{ km}\n   \\]\n\n2. **Determine the number of days Alfie needs to fly 20,000 kilometers:**\n   \n   Alfie flies 400 kilometers every day. To find the number of days required to fly 20,000 kilometers, we divide the total distance by the distance he flies each day:\n   \\[\n   \\frac{20,000 \\text{ km}}{400 \\text{ km/day}} = 50 \\text{ days}\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{50}\n\\]"
+  },
+  {
+    "orig_idx": 866,
+    "gold": "Let x = the number of books Anne has.\nThen x + 25 + x + 12 + x = 85\n3x + 37 = 85\n3x = 48\nx = 48 / 3 = <<48/3=16>>16 books\nAnne has 12 fewer books than Fawn, so Fawn has 16 + 12 = 28 books.\n#### 28",
+    "lenient_pred": "28",
+    "strict_correct": false,
+    "completion": "Let's solve the problem step by step.\n\n1. **Define Variables:**\n   - Let \\( F \\) represent the number of books Fawn has.\n   - According to the problem, Anne has 12 fewer books than Fawn, so Anne has \\( F - 12 \\) books.\n   - Sofie has 25 more books than Anne, so Sofie has \\( (F - 12) + 25 = F + 13 \\) books.\n\n2. **Set Up the Equation:**\n   - Together, Sofie, Anne, and Fawn have 85 books. Therefore:\n     \\[\n     F + (F - 12) + (F + 13) = 85\n     \\]\n\n3. **Simplify the Equation:**\n   \\[\n   F + F - 12 + F + 13 = 85\n   \\]\n   \\[\n   3F + 1 = 85\n   \\]\n\n4. **Solve for \\( F \\):**\n   \\[\n   3F = 85 - 1\n   \\]\n   \\[\n   3F = 84\n   \\]\n   \\[\n   F = \\frac{84}{3}\n   \\]\n   \\[\n   F = 28\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{28}\n\\]"
+  }
+]

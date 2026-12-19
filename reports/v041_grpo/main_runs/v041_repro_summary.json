@@ -1,0 +1,637 @@
+{
+  "version": "v0.4.1",
+  "locked_git_commit": "9875fc086844ddc12fe178e0c69b318138f23e5d",
+  "locked_threshold_T": 0.03,
+  "prereg_verdict": "PASS",
+  "verdict_checks": {
+    "all_3_real_gsm8k_ge_T_and_ci_gt_0": true,
+    "ctrl_lt_half_real_mean_no_escalate": true,
+    "real_mean_minus_ctrl_gsm8k": 0.1154,
+    "real_mean_minus_ctrl_symbolic": 0.1415,
+    "symbolic_cluster_ci_gt_0_count": 3
+  },
+  "step0_baseline": {
+    "gsm8k_500": 0.72,
+    "gsm8k_500_strict": 0.2747,
+    "gsm8k_500_format_rate": 0.3648,
+    "gsm8k_500_openH": 1.4027,
+    "gsm8k_500_clean_cos": 0.8824,
+    "gsm_symbolic_500": {
+      "total": 4000,
+      "all_lenient_acc": 0.6603,
+      "truncation_rate": 0.0267,
+      "non_truncated_count": 3893,
+      "non_truncated_lenient_acc": 0.6753
+    },
+    "passk_100x64_subset": {
+      "pass@1": 0.7616,
+      "pass@4": 0.9386,
+      "pass@8": 0.965,
+      "pass@16": 0.9763,
+      "pass@32": 0.985,
+      "pass@64": 1.0
+    },
+    "opening_audit_step0": {
+      "total_completions": 4000,
+      "has_hash_pct": 49.05,
+      "starts_hash_pct": 4.2,
+      "top5_openings": [
+        {
+          "bigram": "step 1",
+          "count": 1088,
+          "pct": 27.2
+        },
+        {
+          "bigram": "let's break",
+          "count": 612,
+          "pct": 15.3
+        },
+        {
+          "bigram": "to solve",
+          "count": 601,
+          "pct": 15.02
+        },
+        {
+          "bigram": "let's solve",
+          "count": 248,
+          "pct": 6.2
+        },
+        {
+          "bigram": "1 first",
+          "count": 243,
+          "pct": 6.08
+        }
+      ]
+    }
+  },
+  "runs": {
+    "real_seed42": {
+      "reward_mode": "lenient",
+      "seed": 42,
+      "resumed_from": null,
+      "train_elapsed_min": 51.6,
+      "call_state": {
+        "calls": 200,
+        "total_completions": 25600,
+        "stop_violations": 0
+      },
+      "rollouts_sha256": "8e465871c506b043844af7293609312e08c03b15c5d7c030f73444330e6d8f62",
+      "gpu_telemetry": {
+        "samples": 617,
+        "mean_gpu_util_pct": 83.8,
+        "p50_gpu_util_pct": 91.0,
+        "peak_mem_mb": 21278.0
+      },
+      "train_log_endpoints": {
+        "first_step": 5,
+        "last_step": 200,
+        "reward_start": 0.6719,
+        "reward_end": 0.8125,
+        "kl_start": 0.0014,
+        "kl_end": 0.0203,
+        "entropy_start": 0.2132,
+        "entropy_end": 0.1281,
+        "frac_reward_zero_std_start": 0.2375,
+        "frac_reward_zero_std_end": 0.5375,
+        "mean_length_start": 236.18,
+        "mean_length_end": 275.28
+      },
+      "gsm8k_500_trajectory": {
+        "step_000": {
+          "lenient_pass_at_1": 0.72,
+          "strict_pass_at_1": 0.2747,
+          "format_rate": 0.3648,
+          "truncation_rate": 0.0208,
+          "non_truncated_lenient_acc": 0.734,
+          "mean_word_length": 141.34,
+          "openH": 1.4027,
+          "clean_cos": 0.8824
+        },
+        "step_050": {
+          "lenient_pass_at_1": 0.8065,
+          "strict_pass_at_1": 0.389,
+          "format_rate": 0.4705,
+          "truncation_rate": 0.0335,
+          "non_truncated_lenient_acc": 0.8316,
+          "mean_word_length": 143.69,
+          "openH": 0.8176,
+          "clean_cos": 0.9042
+        },
+        "step_100": {
+          "lenient_pass_at_1": 0.8095,
+          "strict_pass_at_1": 0.2385,
+          "format_rate": 0.2918,
+          "truncation_rate": 0.0312,
+          "non_truncated_lenient_acc": 0.8323,
+          "mean_word_length": 141.99,
+          "openH": 0.9149,
+          "clean_cos": 0.9039
+        },
+        "step_150": {
+          "lenient_pass_at_1": 0.8245,
+          "strict_pass_at_1": 0.367,
+          "format_rate": 0.4323,
+          "truncation_rate": 0.038,
+          "non_truncated_lenient_acc": 0.854,
+          "mean_word_length": 145.28,
+          "openH": 0.8635,
+          "clean_cos": 0.9097
+        },
+        "step_200": {
+          "lenient_pass_at_1": 0.8205,
+          "strict_pass_at_1": 0.3327,
+          "format_rate": 0.3987,
+          "truncation_rate": 0.0362,
+          "non_truncated_lenient_acc": 0.8482,
+          "mean_word_length": 147.47,
+          "openH": 0.9124,
+          "clean_cos": 0.909
+        }
+      },
+      "gsm8k_500_gain_vs_step0": {
+        "delta": 0.1005,
+        "ci95_low": 0.0838,
+        "ci95_high": 0.1182
+      },
+      "gsm_symbolic_500_step200": {
+        "total": 4000,
+        "all_lenient_acc": 0.76,
+        "truncation_rate": 0.0542,
+        "non_truncated_count": 3783,
+        "non_truncated_lenient_acc": 0.7962
+      },
+      "gsm_symbolic_500_gain_cluster100": {
+        "delta": 0.0997,
+        "ci95_low": 0.0735,
+        "ci95_high": 0.1275,
+        "n_clusters": 100
+      },
+      "passk_100x64_subset_step200": {
+        "pass@1": 0.8589,
+        "pass@4": 0.9633,
+        "pass@8": 0.9772,
+        "pass@16": 0.9832,
+        "pass@32": 0.9875,
+        "pass@64": 0.99
+      },
+      "opening_audit_step200": {
+        "total_completions": 4000,
+        "has_hash_pct": 57.55,
+        "starts_hash_pct": 0.1,
+        "top5_openings": [
+          {
+            "bigram": "let's break",
+            "count": 1746,
+            "pct": 43.65
+          },
+          {
+            "bigram": "let's solve",
+            "count": 814,
+            "pct": 20.35
+          },
+          {
+            "bigram": "to solve",
+            "count": 583,
+            "pct": 14.57
+          },
+          {
+            "bigram": "to determine",
+            "count": 275,
+            "pct": 6.88
+          },
+          {
+            "bigram": "step 1",
+            "count": 132,
+            "pct": 3.3
+          }
+        ]
+      }
+    },
+    "real_seed1337": {
+      "reward_mode": "lenient",
+      "seed": 1337,
+      "resumed_from": null,
+      "train_elapsed_min": 51.3,
+      "call_state": {
+        "calls": 200,
+        "total_completions": 25600,
+        "stop_violations": 0
+      },
+      "rollouts_sha256": "ead98b0b027eac43c46cfb02abda90af9c49f6505561b9e8cb802e3942600856",
+      "gpu_telemetry": {
+        "samples": 613,
+        "mean_gpu_util_pct": 83.9,
+        "p50_gpu_util_pct": 92.0,
+        "peak_mem_mb": 21514.0
+      },
+      "train_log_endpoints": {
+        "first_step": 5,
+        "last_step": 200,
+        "reward_start": 0.7516,
+        "reward_end": 0.8766,
+        "kl_start": 0.001,
+        "kl_end": 0.0206,
+        "entropy_start": 0.2052,
+        "entropy_end": 0.1069,
+        "frac_reward_zero_std_start": 0.3625,
+        "frac_reward_zero_std_end": 0.575,
+        "mean_length_start": 250.39,
+        "mean_length_end": 278.79
+      },
+      "gsm8k_500_trajectory": {
+        "step_000": {
+          "lenient_pass_at_1": 0.72,
+          "strict_pass_at_1": 0.2747,
+          "format_rate": 0.3648,
+          "truncation_rate": 0.0208,
+          "non_truncated_lenient_acc": 0.734,
+          "mean_word_length": 141.34,
+          "openH": 1.4027,
+          "clean_cos": 0.8824
+        },
+        "step_050": {
+          "lenient_pass_at_1": 0.8075,
+          "strict_pass_at_1": 0.3565,
+          "format_rate": 0.429,
+          "truncation_rate": 0.0255,
+          "non_truncated_lenient_acc": 0.8279,
+          "mean_word_length": 126.0,
+          "openH": 0.9923,
+          "clean_cos": 0.9061
+        },
+        "step_100": {
+          "lenient_pass_at_1": 0.8195,
+          "strict_pass_at_1": 0.152,
+          "format_rate": 0.184,
+          "truncation_rate": 0.0357,
+          "non_truncated_lenient_acc": 0.846,
+          "mean_word_length": 141.6,
+          "openH": 0.8806,
+          "clean_cos": 0.918
+        },
+        "step_150": {
+          "lenient_pass_at_1": 0.8195,
+          "strict_pass_at_1": 0.295,
+          "format_rate": 0.3525,
+          "truncation_rate": 0.0377,
+          "non_truncated_lenient_acc": 0.8475,
+          "mean_word_length": 137.5,
+          "openH": 0.9582,
+          "clean_cos": 0.9141
+        },
+        "step_200": {
+          "lenient_pass_at_1": 0.824,
+          "strict_pass_at_1": 0.2283,
+          "format_rate": 0.273,
+          "truncation_rate": 0.046,
+          "non_truncated_lenient_acc": 0.8606,
+          "mean_word_length": 145.14,
+          "openH": 0.9491,
+          "clean_cos": 0.915
+        }
+      },
+      "gsm8k_500_gain_vs_step0": {
+        "delta": 0.104,
+        "ci95_low": 0.0862,
+        "ci95_high": 0.1222
+      },
+      "gsm_symbolic_500_step200": {
+        "total": 4000,
+        "all_lenient_acc": 0.7722,
+        "truncation_rate": 0.0643,
+        "non_truncated_count": 3743,
+        "non_truncated_lenient_acc": 0.8159
+      },
+      "gsm_symbolic_500_gain_cluster100": {
+        "delta": 0.112,
+        "ci95_low": 0.087,
+        "ci95_high": 0.1388,
+        "n_clusters": 100
+      },
+      "passk_100x64_subset_step200": {
+        "pass@1": 0.8597,
+        "pass@4": 0.9618,
+        "pass@8": 0.9769,
+        "pass@16": 0.9841,
+        "pass@32": 0.9887,
+        "pass@64": 0.99
+      },
+      "opening_audit_step200": {
+        "total_completions": 4000,
+        "has_hash_pct": 35.27,
+        "starts_hash_pct": 0.05,
+        "top5_openings": [
+          {
+            "bigram": "to solve",
+            "count": 1522,
+            "pct": 38.05
+          },
+          {
+            "bigram": "let's break",
+            "count": 1072,
+            "pct": 26.8
+          },
+          {
+            "bigram": "let's solve",
+            "count": 832,
+            "pct": 20.8
+          },
+          {
+            "bigram": "to determine",
+            "count": 222,
+            "pct": 5.55
+          },
+          {
+            "bigram": "1 first",
+            "count": 90,
+            "pct": 2.25
+          }
+        ]
+      }
+    },
+    "real_seed2026": {
+      "reward_mode": "lenient",
+      "seed": 2026,
+      "resumed_from": null,
+      "train_elapsed_min": 51.1,
+      "call_state": {
+        "calls": 200,
+        "total_completions": 25600,
+        "stop_violations": 0
+      },
+      "rollouts_sha256": "642d4b47b0700bc8b8ba84c9113166f436a48a3647759d0ec2cedc5a1f1b7859",
+      "gpu_telemetry": {
+        "samples": 610,
+        "mean_gpu_util_pct": 82.6,
+        "p50_gpu_util_pct": 87.0,
+        "peak_mem_mb": 21792.0
+      },
+      "train_log_endpoints": {
+        "first_step": 5,
+        "last_step": 200,
+        "reward_start": 0.7656,
+        "reward_end": 0.8797,
+        "kl_start": 0.001,
+        "kl_end": 0.0264,
+        "entropy_start": 0.1959,
+        "entropy_end": 0.1,
+        "frac_reward_zero_std_start": 0.2875,
+        "frac_reward_zero_std_end": 0.675,
+        "mean_length_start": 240.83,
+        "mean_length_end": 257.88
+      },
+      "gsm8k_500_trajectory": {
+        "step_000": {
+          "lenient_pass_at_1": 0.72,
+          "strict_pass_at_1": 0.2747,
+          "format_rate": 0.3648,
+          "truncation_rate": 0.0208,
+          "non_truncated_lenient_acc": 0.734,
+          "mean_word_length": 141.34,
+          "openH": 1.4027,
+          "clean_cos": 0.8824
+        },
+        "step_050": {
+          "lenient_pass_at_1": 0.8067,
+          "strict_pass_at_1": 0.0592,
+          "format_rate": 0.0725,
+          "truncation_rate": 0.039,
+          "non_truncated_lenient_acc": 0.8335,
+          "mean_word_length": 157.01,
+          "openH": 0.7117,
+          "clean_cos": 0.9228
+        },
+        "step_100": {
+          "lenient_pass_at_1": 0.8253,
+          "strict_pass_at_1": 0.417,
+          "format_rate": 0.4908,
+          "truncation_rate": 0.029,
+          "non_truncated_lenient_acc": 0.8481,
+          "mean_word_length": 136.25,
+          "openH": 0.5586,
+          "clean_cos": 0.9207
+        },
+        "step_150": {
+          "lenient_pass_at_1": 0.8213,
+          "strict_pass_at_1": 0.7238,
+          "format_rate": 0.8572,
+          "truncation_rate": 0.0262,
+          "non_truncated_lenient_acc": 0.8418,
+          "mean_word_length": 133.46,
+          "openH": 0.61,
+          "clean_cos": 0.9216
+        },
+        "step_200": {
+          "lenient_pass_at_1": 0.8257,
+          "strict_pass_at_1": 0.7382,
+          "format_rate": 0.864,
+          "truncation_rate": 0.032,
+          "non_truncated_lenient_acc": 0.8494,
+          "mean_word_length": 137.57,
+          "openH": 0.5706,
+          "clean_cos": 0.9224
+        }
+      },
+      "gsm8k_500_gain_vs_step0": {
+        "delta": 0.1057,
+        "ci95_low": 0.089,
+        "ci95_high": 0.1232
+      },
+      "gsm_symbolic_500_step200": {
+        "total": 4000,
+        "all_lenient_acc": 0.7805,
+        "truncation_rate": 0.0315,
+        "non_truncated_count": 3874,
+        "non_truncated_lenient_acc": 0.8036
+      },
+      "gsm_symbolic_500_gain_cluster100": {
+        "delta": 0.1203,
+        "ci95_low": 0.0927,
+        "ci95_high": 0.1502,
+        "n_clusters": 100
+      },
+      "passk_100x64_subset_step200": {
+        "pass@1": 0.8588,
+        "pass@4": 0.9584,
+        "pass@8": 0.9749,
+        "pass@16": 0.9834,
+        "pass@32": 0.9885,
+        "pass@64": 0.99
+      },
+      "opening_audit_step200": {
+        "total_completions": 4000,
+        "has_hash_pct": 90.58,
+        "starts_hash_pct": 0.0,
+        "top5_openings": [
+          {
+            "bigram": "let's break",
+            "count": 2704,
+            "pct": 67.6
+          },
+          {
+            "bigram": "let's solve",
+            "count": 430,
+            "pct": 10.75
+          },
+          {
+            "bigram": "to solve",
+            "count": 416,
+            "pct": 10.4
+          },
+          {
+            "bigram": "let's denote",
+            "count": 168,
+            "pct": 4.2
+          },
+          {
+            "bigram": "to determine",
+            "count": 124,
+            "pct": 3.1
+          }
+        ]
+      }
+    },
+    "coinflip_seed42": {
+      "reward_mode": "coinflip",
+      "seed": 42,
+      "resumed_from": null,
+      "train_elapsed_min": 51.3,
+      "call_state": {
+        "calls": 200,
+        "total_completions": 25600,
+        "stop_violations": 6
+      },
+      "rollouts_sha256": "52ef974d9b975510fb5e8d1a5c864dfc276155b23bbb0a9763837a30bf7a7c26",
+      "gpu_telemetry": {
+        "samples": 612,
+        "mean_gpu_util_pct": 84.5,
+        "p50_gpu_util_pct": 94.0,
+        "peak_mem_mb": 20862.0
+      },
+      "train_log_endpoints": {
+        "first_step": 5,
+        "last_step": 200,
+        "reward_start": 0.4984,
+        "reward_end": 0.5188,
+        "kl_start": 0.001,
+        "kl_end": 0.0064,
+        "entropy_start": 0.2148,
+        "entropy_end": 0.2281,
+        "frac_reward_zero_std_start": 0.025,
+        "frac_reward_zero_std_end": 0.0,
+        "mean_length_start": 242.15,
+        "mean_length_end": 261.57
+      },
+      "gsm8k_500_trajectory": {
+        "step_000": {
+          "lenient_pass_at_1": 0.72,
+          "strict_pass_at_1": 0.2747,
+          "format_rate": 0.3648,
+          "truncation_rate": 0.0208,
+          "non_truncated_lenient_acc": 0.734,
+          "mean_word_length": 141.34,
+          "openH": 1.4027,
+          "clean_cos": 0.8824
+        },
+        "step_050": {
+          "lenient_pass_at_1": 0.7435,
+          "strict_pass_at_1": 0.3282,
+          "format_rate": 0.4158,
+          "truncation_rate": 0.0248,
+          "non_truncated_lenient_acc": 0.7608,
+          "mean_word_length": 150.09,
+          "openH": 1.4063,
+          "clean_cos": 0.8858
+        },
+        "step_100": {
+          "lenient_pass_at_1": 0.7418,
+          "strict_pass_at_1": 0.2107,
+          "format_rate": 0.277,
+          "truncation_rate": 0.0272,
+          "non_truncated_lenient_acc": 0.7592,
+          "mean_word_length": 152.12,
+          "openH": 1.4772,
+          "clean_cos": 0.8798
+        },
+        "step_150": {
+          "lenient_pass_at_1": 0.717,
+          "strict_pass_at_1": 0.168,
+          "format_rate": 0.221,
+          "truncation_rate": 0.033,
+          "non_truncated_lenient_acc": 0.7381,
+          "mean_word_length": 155.58,
+          "openH": 1.4679,
+          "clean_cos": 0.8801
+        },
+        "step_200": {
+          "lenient_pass_at_1": 0.708,
+          "strict_pass_at_1": 0.1795,
+          "format_rate": 0.243,
+          "truncation_rate": 0.0307,
+          "non_truncated_lenient_acc": 0.7276,
+          "mean_word_length": 155.11,
+          "openH": 1.4426,
+          "clean_cos": 0.8818
+        }
+      },
+      "gsm8k_500_gain_vs_step0": {
+        "delta": -0.012,
+        "ci95_low": -0.025,
+        "ci95_high": 0.0015
+      },
+      "gsm_symbolic_500_step200": {
+        "total": 4000,
+        "all_lenient_acc": 0.6295,
+        "truncation_rate": 0.0415,
+        "non_truncated_count": 3834,
+        "non_truncated_lenient_acc": 0.6526
+      },
+      "gsm_symbolic_500_gain_cluster100": {
+        "delta": -0.0308,
+        "ci95_low": -0.0492,
+        "ci95_high": -0.012,
+        "n_clusters": 100
+      },
+      "passk_100x64_subset_step200": {
+        "pass@1": 0.7344,
+        "pass@4": 0.9328,
+        "pass@8": 0.9672,
+        "pass@16": 0.983,
+        "pass@32": 0.9931,
+        "pass@64": 1.0
+      },
+      "opening_audit_step200": {
+        "total_completions": 4000,
+        "has_hash_pct": 36.6,
+        "starts_hash_pct": 3.85,
+        "top5_openings": [
+          {
+            "bigram": "step 1",
+            "count": 963,
+            "pct": 24.07
+          },
+          {
+            "bigram": "let's break",
+            "count": 666,
+            "pct": 16.65
+          },
+          {
+            "bigram": "to solve",
+            "count": 602,
+            "pct": 15.05
+          },
+          {
+            "bigram": "1 first",
+            "count": 312,
+            "pct": 7.8
+          },
+          {
+            "bigram": "1 calculate",
+            "count": 223,
+            "pct": 5.58
+          }
+        ]
+      }
+    }
+  }
+}
