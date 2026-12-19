@@ -11,8 +11,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 * **License:** MIT
-* **Status:** `v0.4.0` (`v0.3.1` Stages 1-5 + `v0.4.0` Within-Essay vs. Cross-Sample Homogenization & GRPO Format Diagnostic; `59/59` automated tests, `0` ruff warnings, `0` mypy errors; telemetry archived in `reports/`)
-* **Quick Links:** [Case Study (`prasi.dev`)](https://prasi.dev/notes/rlhf-goodhart-gap) | [2-Minute Plain-English Story](docs/pras/story.md) | [Failure Nodes (`FN-01` to `FN-07`)](docs/pras/failure-nodes.md) | [Plain-English Vocab](docs/pras/vocab.md) | [Future Directions & Collab](docs/FUTURE_DIRECTIONS.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
+* **Status:** `v0.4.1` (`v0.3.1` Stages 1-5 + `v0.4.0` Homogenization + `v0.4.1` Preregistered Format-Free GRPO vs. Coin-Flip Control: `PASS`; `60/60` automated tests, `0` ruff warnings, `0` mypy errors; telemetry archived in `reports/`)
+* **Quick Links:** [Case Study (`prasi.dev`)](https://prasi.dev/notes/rlhf-goodhart-gap) | [2-Minute Plain-English Story](docs/pras/story.md) | [Failure Nodes (`FN-01` to `FN-08`)](docs/pras/failure-nodes.md) | [Plain-English Vocab](docs/pras/vocab.md) | [`v0.4.1` Preregistration](docs/PREREG_v041.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
 
 ---
 
@@ -26,6 +26,10 @@
 
 ![Phase 2 GRPO Format Learning vs Diversity Diagnostic](docs/assets/v040_grpo_format_vs_diversity.png)
 
+![v0.4.1 Format-Free GRPO vs Coin-Flip Control](docs/assets/v041_grpo_math_vs_coinflip.png)
+
+![v0.4.1 Format Drift and Opening-Phrase Concentration](docs/assets/v041_format_drift_and_openings.png)
+
 ---
 
 ## What Actually Surprised Me (30 Seconds)
@@ -35,6 +39,7 @@
 3. **Prompt steering cut AI clichés `75.6%` on `Qwen3-8B`, yet a single blind rater (the author) saw no Naturalness win (`11 vs. 11`, `50.0%`, `8` ties; initial blind pass `10 vs. 12`, `45.5%`).** We expected a `-75.6%` cliché drop and higher burstiness to feel clearly more natural to read; instead, automated counters celebrated a win that did not show up in blind human reading (an instance of Goodhart's Law on stylometric proxies).
 4. **Local vocabulary richness (`MATTR-50`) and cross-sample diversity moved in opposite directions (`v0.4.0`, `Qwen3-4B`, `2,400` essays).** We expected a model with higher within-essay lexical variety to also write more varied essays across runs. Instead, chat-templated distilled `Qwen3-4B` instruct raised local `MATTR-50` (`0.7396 -> 0.8687`) while cross-sample sameness jumped (`clean cosine 0.7539 -> 0.9012`, `Self-BLEU-4 0.1078 -> 0.2176`, `opening-bigram entropy 2.57 -> 0.32 nats`). `KV` steering recovered some cross-sample diversity (`clean cosine 0.8510`, `Self-BLEU-4 0.1367`) but not opening diversity (`0.35` vs `0.32 nats`), while `58`-token logit clamping recovered none (`120/600` samples byte-identical to default).
 5. **In a single `200`-step GRPO LoRA run (`Qwen3-1.7B-Base`, `seed=42`, `FN-07`), a `+21.2`-point jump in strict `pass@1` (`0.270 -> 0.482`) was almost entirely format compliance.** We expected strict `pass@1` gains to reflect either improved math reasoning or measurable diversity narrowing. Instead, `####` format compliance rose `35.0% -> 63.4%`, `pass@1 / format` stayed flat (`0.761-0.784`). Diversity is unsettled at this scale (`1,600` completions): GSM8K cosine stayed flat (`0.885 -> 0.886`), but GSM8K opening-bigram entropy fell at every checkpoint (`1.79 -> 1.65 nats`), and with one run and no per-prompt data archived we cannot test whether that drop is real.
+6. **When format was removed from both reward and score (`v0.4.1`, preregistered `PASS`), GRPO beat a coin-flip control by `+11.5` pts on GSM8K-500 and `+14.2` pts on GSM-Symbolic, while collapsing answer openings.** Across 3 seeds (`Qwen3-1.7B-Base`, `25,600` completions/run, A100), real correctness reward raised lenient GSM8K-500 `+10.05` to `+10.57` pts and GSM-Symbolic `+9.97` to `+12.03` pts (all CIs above 0, above locked threshold `T = 3.00` pts). Meanwhile the `n=1` coin-flip control lost `-1.20` pts on GSM8K-500 and `-3.08` pts on GSM-Symbolic (`[-4.92, -1.20]`, CI excludes 0). Answer-opening diversity fell on real runs (`openH 1.40 -> 0.57-0.95 nats`) even as `starts_####` dropped to `<= 0.1%`, driven by opening-phrase concentration (`"let's break"` up to `67.6%`, `"to solve"` `38.1%`).
 
 ---
 
@@ -164,13 +169,14 @@ Requires Python `3.12+` and [`uv`](https://docs.astral.sh/uv/).
 # 1. Install dev environment (pure Python, ~1 second)
 uv sync --dev
 
-# 2. Run linter, typechecker, and full CPU test suite (59 tests: tokenizer, metrics, corpus, stats, replay, v0.2.0-v0.4.0)
+# 2. Run linter, typechecker, and full CPU test suite (60 tests: tokenizer, metrics, corpus, stats, replay, v0.2.0-v0.4.1)
 uv run ruff check src tests scripts
 uv run mypy src
 uv run pytest -v
 
-# 3. Reproduce v0.4.0 Phase 1 & Phase 2 summary tables from archived telemetry
+# 3. Reproduce v0.4.0 and v0.4.1 summary tables from archived telemetry
 uv run python scripts/reproduce_v040.py
+uv run python scripts/reproduce_v041.py
 
 # 4. Reproduce the Module 1 stylometry baseline comparison table
 uv run stylebench compare \
@@ -188,6 +194,7 @@ To reproduce the live GPU experiments on Google Colab (`T4` / `L4` / `A100`) or 
 * **`v0.2.0` `KV` Prompting + `70/30` QLoRA `DPO` (`T4`/`L4`, 3 seeds):** [`notebooks/v02_colab_kv_and_dpo.ipynb`](notebooks/v02_colab_kv_and_dpo.ipynb)
 * **`v0.4.0` Phase 1 Homogenization (`L4`, `30 x 20`):** [`notebooks/v04_phase1_homogenization_l4.ipynb`](notebooks/v04_phase1_homogenization_l4.ipynb)
 * **`v0.4.0` Phase 2 GRPO Diagnostic (`L4`, `Qwen3-1.7B-Base`):** [`notebooks/v04_phase2_grpo_l4.ipynb`](notebooks/v04_phase2_grpo_l4.ipynb)
+* **`v0.4.1` Preregistered 4-Run GRPO vs. Coin-Flip Control (`A100`):** [`docs/PREREG_v041.md`](docs/PREREG_v041.md) | [`scripts/v041_train_worker.py`](scripts/v041_train_worker.py) | [`scripts/v041_eval_worker.py`](scripts/v041_eval_worker.py)
 
 ---
 
@@ -232,4 +239,43 @@ Single training run (`seed=42`, `lr=5e-6`, `beta=0.04`, `8` rollouts/step). Summ
 | `step_150` | `0.487` | `63.9%` | `0.763` | `0.236` | `0.925` | `0.8891` | n/a |
 | `step_200` | `0.482` | `63.4%` | `0.761` | `0.233` | `0.900` | `0.8859` | `0.6903` |
 
-- **Diagnostic takeaway & boundary:** Strict `pass@1` climbed `+21.2` points almost entirely because the base model learned to emit `####` (`35.0% -> 63.4%`), while conditional accuracy given format (`pass@1 / format`) stayed flat at `0.761-0.784` (`pass@20` moved by `1` item = `0.025`). Prose opening-bigram entropy stayed flat (`2.76 -> 2.75 nats`); GSM8K opening-bigram entropy fell at every checkpoint (`1.79 -> 1.65 nats`), not tested for significance (one run, per-prompt values not archived). At this small single-run LoRA scale (`200` steps), this diagnostic cannot say whether larger-scale RL causes or avoids homogenization in general, and does not show improved math reasoning.
+- **Diagnostic takeaway & boundary:** Strict `pass@1` climbed `+21.2` points almost entirely because the base model learned to emit `####` (`35.0% -> 63.4%`), while conditional accuracy given format (`pass@1 / format`) stayed flat at `0.761-0.784` (`pass@20` moved by `1` item = `0.025`). Prose opening-bigram entropy stayed flat (`2.76 -> 2.75 nats`); GSM8K opening-bigram entropy fell at every checkpoint (`1.79 -> 1.65 nats`), not tested for significance (one run, per-prompt values not archived). At this small single-run LoRA scale (`200` steps), this diagnostic could not say whether GRPO improves math accuracy independent of format or causes homogenization in general (tested directly in `v0.4.1` below).
+
+---
+
+## `v0.4.1` Status: Preregistered Format-Free GRPO vs. Coin-Flip Control (`PASS`)
+
+Reproducible from [`reports/v041_grpo/main_runs/v041_repro_summary.json`](reports/v041_grpo/main_runs/v041_repro_summary.json) via `uv run python scripts/reproduce_v041.py`. Pre-run protocol locked in [`docs/PREREG_v041.md`](docs/PREREG_v041.md) before the main runs (`058c28d` ignore-`####` parser, `02c2abd` locked threshold `T = 3.00 pts`, `5a16e87` cluster-100 bootstrap amendment, all predating `locked_git_commit = 9875fc0`).
+
+- **Pinned environment:** `torch==2.14.0+cu130`, `transformers==5.24.1`, `trl==1.20.0`, `vllm==0.35.0`, `peft==0.22.0`, `datasets==5.2.0`, `accelerate==1.16.0`.
+- **Execution hygiene:** All 4 runs (`Qwen3-1.7B-Base`, LoRA `r=16`, `lr=5e-5`, `beta=0.01`, `16` prompts x `8` rollouts/step x `200` steps = `25,600` completions/run, filtered GSM8K train set `3,995 / 7,473`) ran cleanly on A100 (`resumed_from = null`, `51.1-51.6 min/run`, `82.6%-84.5%` mean GPU util). `coinflip_seed42` had `6` benign trailing `"\nQuestion:"` stop artifacts (`0.023%`).
+- **Confound #9 human spot-check (`real_seed42` `step_200`, `n=1` author):** `30` real solutions, `0` lucky, `0` gamed (`21/30` LaTeX `\boxed{}`, `9/30` `####`; `orig_idx 1208` appeared twice as two independent completions).
+
+### Main Results (`step_200` vs. `step_000`, `n=500` x `8` samples per benchmark)
+
+| Run | GSM8K-500 Lenient (`Δ` [95% CI]) | Strict `####` | GSM-Symbolic All (`Δ` [100-cluster CI]) | GSM-Symbolic Non-Trunc (Trunc %) | `openH` (nats) | Clean Cosine | `starts_####` |
+| :--- | :--- | ---: | :--- | :--- | ---: | ---: | ---: |
+| `step_000` (base) | `0.7200` | `0.2747` | `0.6603` | `0.6753` (`2.67%`) | `1.4027` | `0.8824` | `4.20%` |
+| `real_seed42` | `0.8205` (`+0.1005 [+0.0838, +0.1182]`) | `0.3327` | `0.7600` (`+0.0997 [+0.0735, +0.1275]`) | `0.7962` (`5.42%`) | `0.9124` | `0.9090` | `0.10%` |
+| `real_seed1337` | `0.8240` (`+0.1040 [+0.0862, +0.1222]`) | `0.2283` | `0.7722` (`+0.1120 [+0.0870, +0.1388]`) | `0.8159` (`6.43%`) | `0.9491` | `0.9150` | `0.05%` |
+| `real_seed2026` | `0.8257` (`+0.1057 [+0.0890, +0.1232]`) | `0.7382` | `0.7805` (`+0.1203 [+0.0927, +0.1502]`) | `0.8036` (`3.15%`) | `0.5706` | `0.9224` | `0.00%` |
+| `coinflip_seed42` (`n=1` ctrl) | `0.7080` (`-0.0120 [-0.0250, +0.0015]`) | `0.1795` | `0.6295` (`-0.0308 [-0.0492, -0.0120]`) | `0.6526` (`4.15%`) | `1.4426` | `0.8818` | `3.85%` |
+
+*(Confound #8 note: 2 real seeds exceeded `5%` truncation on GSM-Symbolic, so non-truncated accuracy is reported directly alongside all-item accuracy. `coinflip_seed42` showed a transient `step_050` GSM8K bump to `0.7435` before finishing at `0.7080`, and a `-3.08`-pt GSM-Symbolic loss whose cluster 95% CI `[-4.92, -1.20]` excludes zero.)*
+
+### Separate `pass@k` Curve (`100`-Problem GSM8K Subset x `64` Samples)
+
+| Run | `pass@1` | `pass@4` | `pass@8` | `pass@16` | `pass@32` | `pass@64` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `step_000` (base) | `0.7616` | `0.9386` | `0.9650` | `0.9763` | `0.9850` | `1.000` |
+| `real_seed42` | `0.8589` | `0.9633` | `0.9772` | `0.9832` | `0.9875` | `0.990` |
+| `real_seed1337` | `0.8597` | `0.9618` | `0.9769` | `0.9841` | `0.9887` | `0.990` |
+| `real_seed2026` | `0.8588` | `0.9584` | `0.9749` | `0.9834` | `0.9885` | `0.990` |
+| `coinflip_seed42` (`n=1` ctrl) | `0.7344` | `0.9328` | `0.9672` | `0.9830` | `0.9931` | `1.000` |
+
+### Key Findings & Claim Boundaries
+- **Preregistered verdict (`PASS`):** All 3 real seeds cleared `T = +3.00 pts` with paired CIs above zero on both GSM8K-500 (`+10.05` to `+10.57` pts; real mean minus control `+11.54` pts) and GSM-Symbolic (`+9.97` to `+12.03` pts; real mean minus control `+14.15` pts).
+- **Opening-template collapse (not `####`-driven):** Real reward reduced diversity of answer openings (`openH 1.40 -> 0.57-0.95 nats`; clean cosine `0.8824 -> 0.9090-0.9224`) even as `starts_####` fell from `4.20%` to `<= 0.10%`. Top single opening bigram jumped from `24-27%` (`"step 1"` at step 0 and coin-flip control) to `38-68%` (`"let's break"` at `43.7%` on seed 42 and `67.6%` on seed 2026; `"to solve"` at `38.1%` on seed 1337). This measures reduced diversity of answer openings, not reasoning diversity in general.
+- **Format drift under format-free reward:** Strict `####` format adoption varied by seed (`22.8% / 33.3% / 73.8%`) under the same format-free reward and nearly identical lenient accuracy (`82.1-82.6%`).
+- **Training saturation (`train_log` endpoints, `step 5 -> 200`):** Real runs moved reward `0.672-0.766 -> 0.812-0.880`, KL `0.001 -> 0.020-0.026`, token entropy `0.196-0.213 -> 0.100-0.128`, and `frac_reward_zero_std` `0.237-0.362 -> 0.537-0.675`, meaning most prompt groups gave zero gradient by step 200 on the filtered set. Coin-flip control ended at reward `0.519`, KL `0.0064`, entropy `0.228`, and `frac_reward_zero_std 0.000`.
+- **Control & `pass@k` boundaries:** Only `n=1` coin-flip control seed was run; its GSM-Symbolic loss (`-3.08` pts, cluster 95% CI `[-4.92, -1.20]`) is itself a finding of noisy reward degradation on fresh variants, not a footnote. On the separate `100`-problem x `64` `pass@k` subset, real runs sit above step 0 across `k=1..32`, and `pass@64` moved from `1.000 -> 0.990` (`1` problem of `100`).

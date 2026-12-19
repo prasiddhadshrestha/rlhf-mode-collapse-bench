@@ -94,3 +94,17 @@ Lock Stage 5 as an honest preregistered **primary endpoint FAIL** based on the i
 
 ### Decision
 Report Phase 2 strictly as a small-scale format-learning diagnostic. Do not claim GRPO improved math reasoning or settled whether RL causes homogenization.
+
+## FN-08: Format-Free GRPO (`v0.4.1`) Collapsed Answer Openings, Varied Format Adoption by Seed (`23-74%`), and Degraded Coin-Flip Control on GSM-Symbolic (`-3.08` pts)
+**Experiment:** `v0.4.1` preregistered 4-run A100 study (`Qwen/Qwen3-1.7B-Base`, LoRA `r=16`, `lr=5e-5`, `beta=0.01`, `16` prompts x `8` rollouts/step x `200` steps = `25,600` completions/run, filtered train set `3,995 / 7,473`, `locked_git_commit = 9875fc0`; [v041_repro_summary.json](../../reports/v041_grpo/main_runs/v041_repro_summary.json)).
+
+### Secondary Findings & Failure Signals
+- **Opening-template collapse (not `####`-driven):** Real reward cut answer-opening entropy (`openH 1.4027 -> 0.5706-0.9491 nats`) and raised clean cosine (`0.8824 -> 0.9090-0.9224`) while `starts_####` fell from `4.20%` to `<= 0.10%`. Top single opening bigram jumped from `24-27%` (`"step 1"` at step 0 and coin flip) to `38-68%` (`"let's break"` `43.7%` on seed 42 and `67.6%` on seed 2026; `"to solve"` `38.1%` on seed 1337).
+- **Format drift under format-free reward:** Strict `####` format adoption varied by seed (`22.8% / 33.3% / 73.8%`) despite identical reward and nearly identical lenient accuracy (`82.1-82.6%`).
+- **Coin-flip control degradation (`n=1`):** Random reward finished `-1.20` pts on GSM8K-500 (`[-2.50, +0.15]`, after a transient `step_050` bump to `0.7435`) and **`-3.08` pts on GSM-Symbolic (`[-4.92, -1.20]`, CI excludes zero)**.
+- **Truncation & saturation:** GSM-Symbolic truncation exceeded `5%` on 2 real seeds (`5.42%`, `6.43%`), so non-truncated accuracy is reported alongside all-item accuracy (`0.7962 / 0.8159 / 0.8036` vs. `0.6753` step 0 and `0.6526` coin flip). `frac_reward_zero_std` reached `0.5375-0.6750` on real runs by step 200, indicating most groups carried zero gradient by the end of training on the filtered set.
+
+### Boundaries
+- Single-model, single-task (`Qwen3-1.7B-Base`, math word problems), `n=1` coin-flip control seed.
+- Opening-bigram concentration measures reduced diversity of answer openings, not reasoning diversity.
+- `pass@64` on the separate `100`-problem x `64` subset shifted `1.000 -> 0.990` (`1` problem of `100`), with real runs above step 0 across `k=1..32`.
