@@ -12,7 +12,7 @@
 
 * **License:** MIT
 * **Status:** `v0.4.1` (`v0.3.1` Stages 1-5 + `v0.4.0` Homogenization + `v0.4.1` Preregistered Format-Free GRPO vs. Coin-Flip Control: `PASS`; `60/60` automated tests, `0` ruff warnings, `0` mypy errors; telemetry archived in `reports/`)
-* **Quick Links:** [Case Study (`prasi.dev`)](https://prasi.dev/notes/rlhf-goodhart-gap) | [2-Minute Plain-English Story](docs/pras/story.md) | [Failure Nodes (`FN-01` to `FN-08`)](docs/pras/failure-nodes.md) | [Plain-English Vocab](docs/pras/vocab.md) | [`v0.4.1` Preregistration](docs/PREREG_v041.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
+* **Quick Links:** [Case Study (`prasi.dev`)](https://prasi.dev/notes/rlhf-goodhart-gap) | [Failure Log (`FN-01` to `FN-08`)](docs/FAILURE_LOG.md) | [`v0.4.1` Preregistration](docs/PREREG_v041.md) | [`v0.3.0` Preregistered Roadmap](docs/V03_ROADMAP.md)
 
 ---
 
@@ -134,7 +134,7 @@ Evaluated across `3` **generation seeds** (`42, 1337, 2026`; brackets show `[min
 | `gentle_ttt_2step` | `0.278 [0.253, 0.300]` | `10.608 [10.013, 11.030]` | `0.868 [0.866, 0.870]` | `0.553 [0.540, 0.560]` | [t4_results](reports/v02_colab_t4_results.json) |
 | `gentle_ttt_3step` | `0.287 [0.278, 0.292]` | `10.057 [9.016, 10.820]` | `0.871 [0.864, 0.876]` | `0.540 [0.520, 0.560]` | [t4_results](reports/v02_colab_t4_results.json) |
 
-*Key `v0.2.0` findings:* `context_prompting_kv` cut clichés by **63.1%** (`13.830 -> 5.098`; the 3-seed ranges do not overlap) and lifted burstiness (`0.235 -> 0.263`) at `0.960` on `Reasoning-50`. Both `gentle_ttt` (`1-3` steps @ `5e-5`, `FN-02`) and `70/30` QLoRA DPO (`50` PLOS pairs, single `train_seed=42`, `FN-03`) failed to beat `KV` prompting and nudged `Reasoning-50` accuracy down. See [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).
+*Key `v0.2.0` findings:* `context_prompting_kv` cut clichés by **63.1%** (`13.830 -> 5.098`; the 3-seed ranges do not overlap) and lifted burstiness (`0.235 -> 0.263`) at `0.960` on `Reasoning-50`. Both `gentle_ttt` (`1-3` steps @ `5e-5`, `FN-02`) and `70/30` QLoRA DPO (`50` PLOS pairs, single `train_seed=42`, `FN-03`) failed to beat `KV` prompting and nudged `Reasoning-50` accuracy down. See [`docs/FAILURE_LOG.md`](docs/FAILURE_LOG.md).
 
 ---
 
@@ -208,7 +208,7 @@ Following [`docs/V03_ROADMAP.md`](docs/V03_ROADMAP.md), Stages 1-5 are complete:
   - **Initial blind pass (primary):** Naturalness `10` vs `12` (`45.45%`, `FAIL`), Specificity `8` vs `14` (`36.36%`, `FAIL`), Sentence Flow `13` vs `8` (`61.90%`, `FAIL`).
   - **After post-unblinding 1-pair correction (`plos_0019`, accidental wrong-option click during fatiguing 30x2 sitting):** Naturalness `11` vs `11` (`50.00%`, `8` ties, Wilson 95% CI `[30.7%, 69.3%]`, `p = 1.0`, **FAIL**); Specificity `9` vs `13` (`40.91%`, `8` ties, `[23.3%, 61.3%]`, **FAIL**); Sentence Flow `13` vs `7` (`65.00%`, `10` ties, `[43.3%, 81.9%]`, `p = 0.26`, not distinguishable from `50%`).
   - **Fatigue split (post-hoc, not preregistered):** Trials 1-20 had `66.7%` Naturalness (`10-5`, `5` ties) and `20%` Flow ties (`4/20`), vs. Trials 21-30 at `14.3%` Naturalness (`1-6`, `3` ties) and `60%` Flow ties (`6/10`).
-  - **Observation & Methodological Limits:** `kv_high_burstiness` had `Flow 61.9%` initial (`65.0%` after one post-unblinding correction, not significant, `p = 0.26`), and automated stylometric gains did not produce an overall human naturalness win (`45.5%` initial, `50.0%` post-correction). Single-rater ($n=1$), small sample ($N=30$), and semantic fatigue across `60` ~175-word passages in one sitting (Trials 1-20: Naturalness `10-5`, `66.7%`, Flow ties `4/20` vs. Trials 21-30: Naturalness `1-6`, `14.3%`, Flow ties `6/10`) are logged explicitly as limitations in [`docs/pras/failure-nodes.md`](docs/pras/failure-nodes.md).
+  - **Observation & Methodological Limits:** `kv_high_burstiness` had `Flow 61.9%` initial (`65.0%` after one post-unblinding correction, not significant, `p = 0.26`), and automated stylometric gains did not produce an overall human naturalness win (`45.5%` initial, `50.0%` post-correction). Single-rater ($n=1$), small sample ($N=30$), and semantic fatigue across `60` ~175-word passages in one sitting (Trials 1-20: Naturalness `10-5`, `66.7%`, Flow ties `4/20` vs. Trials 21-30: Naturalness `1-6`, `14.3%`, Flow ties `6/10`) are logged explicitly as limitations in [`docs/FAILURE_LOG.md`](docs/FAILURE_LOG.md).
 
 ---
 
