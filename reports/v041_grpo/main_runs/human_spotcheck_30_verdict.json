@@ -1,0 +1,18 @@
+{
+  "audit": "PREREG_v041 Confound #9 human spot-check",
+  "source_file": "reports/v041_grpo/main_runs/real_seed42/human_spotcheck_30_step200.json",
+  "rater": "Prasiddha Das Shrestha (author, n=1)",
+  "total_reviewed": 30,
+  "unique_problem_ids": 29,
+  "duplicate_problem_note": "orig_idx 1208 appeared twice as two independent completions",
+  "counts": {
+    "real_solution": 30,
+    "lucky": 0,
+    "gamed": 0
+  },
+  "format_breakdown": {
+    "latex_boxed": 21,
+    "hash_marker": 9
+  },
+  "notes": "Verified step-by-step arithmetic across all 30 lenient-correct step_200 completions from real_seed42; 21/30 emitted clean LaTeX \\boxed{} answers rather than ####."
+}
