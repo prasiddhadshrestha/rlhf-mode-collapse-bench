@@ -1,6 +1,7 @@
 # rlhf-mode-collapse-bench (`stylebench`)
 
-> **With format removed from reward and score (v0.4.1, preregistered), GRPO beat one coin-flip control run by +11.5 pts on GSM8K-500 and +14.2 pts on GSM-Symbolic across 3 seeds.**
+> **With format removed from reward and score (v0.4.1, preregistered), reinforcement learning (GRPO) beat one coin-flip control run by +11.5 pts on GSM8K-500 and +14.2 pts on GSM-Symbolic across 3 seeds.**
+> *Both parts of this repo ask one question about post-training evaluation: when a metric improves, did the model improve on the task or just satisfy the grader? v0.4.0 caught format-sensitive reward gaming in GRPO (strict pass@1 rose +21.2 pts mostly from `####` formatting); v0.1-v0.3 tested the same gap on prose style proxies vs. a blind human check.*
 >
 > **Why does post-training make AI writing sound robotic, and can you restore natural human prose without tripping reasoning guardrails?**
 > *"RLHF" here refers to the full post-training pipeline; for Qwen3-4B and Qwen3-8B, that is strong-to-weak distillation from RL-trained Qwen3 teachers (Qwen3 Technical Report, §4).*
